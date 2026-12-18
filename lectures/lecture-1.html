@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rice:light-dark(#F7EEDB,#3b3222);--sh1:light-dark(#e9e6e5,#3a3334);--sh2:light-dark(#d4d0cf,#2c2627);--sh3:light-dark(#f4f2f1,#463e3f);--ballf:light-dark(#F7E3E2,#4a2a2b);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt .card{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.good{background:var(--okbg);color:var(--ok)}.badc{background:var(--badbg);color:var(--bad)}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.note{font-size:13.5px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-2.html">Lecture 2</a><a href="../index.html#homework">Homework</a></nav>
+
+<style>
+header.top{background:var(--red);color:#fff}
+header.top h1{font-size:clamp(34px,5vw,56px);color:#fff}
+header.top p{color:#fbe3e2}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}
+.plan a:hover,.plan a:focus-visible{background:rgba(255,255,255,.24)}
+.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}
+nav.links a:hover,nav.links a:focus-visible{background:var(--pink);color:var(--deep)}
+.uni{font-size:14px;color:#fbe3e2;margin-top:16px}
+</style>
+<header class="top band">
+<div class="wrap hero">
+<div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 1</p>
+<h1>How big is a particle, and what shape is it?</h1>
+<p>Course introduction, then Chapter 1 of Coulson &amp; Richardson Vol. 2: equivalent diameters, sphericity and sieve analysis. Every section has something to click, calculate or answer.</p>
+<p class="uni">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div>
+<div>
+<h3 style="color:#fff">Today’s 75 minutes</h3>
+<div class="plan" id="plan"></div>
+</div>
+</div>
+</header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.objs a:hover,.objs a:focus-visible{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs span{font-size:15.5px}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+<section class="band alt" id="objectives">
+<div class="wrap">
+<span class="tag">Learning objectives · CLO 3</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">CLO 3: analyse particle characterisation parameters and the equipment used to measure them. Tap an objective to jump to it; you will rate yourself on each one in the exit ticket.</p>
+</div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}
+.facts .card b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.grade{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:8px 0}
+.grade .bar{height:26px;background:var(--pink);border-radius:6px;overflow:hidden}
+.grade .bar i{display:block;height:100%;background:var(--red)}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.topics div{background:var(--panel);border-radius:10px;padding:12px}
+.topics div.now{background:var(--red);color:#fff}
+.topics b{font-family:"Inter Tight",sans-serif;font-size:22px;display:block}
+.q{margin:14px 0}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.q .opts button.good{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.q .opts button.badc{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+</style>
+<section class="band" id="syllabus">
+<div class="wrap">
+<span class="tag">0–12 min · Syllabus</span>
+<h2>The course in twelve minutes</h2>
+<div class="facts">
+<div class="card"><b>Course</b>CHME 422 Unit Operations · 3 credit hours · prerequisite CHME 421</div>
+<div class="card"><b>Section 1</b>Mon &amp; Wed, 2:00–3:15 PM · Al Waha Building 129</div>
+<div class="card"><b>Section 2</b>Tue &amp; Thu, 8:00–9:15 AM · Al Sidra Building 2121</div>
+<div class="card"><b>Office hours</b>Mon 12:30–1:30 PM · Thu 10:00–11:00 AM</div>
+<div class="card"><b>Textbook</b>Coulson &amp; Richardson’s Chemical Engineering, Vol. 2, 5th ed.</div>
+<div class="card"><b>Final exam</b>Tuesday 4 May 2027, 8:30–10:30 AM</div>
+</div>
+<div class="grid2">
+<div>
+<h3>Eight topics, in this order</h3>
+<div class="topics" id="topics"></div>
+<h3 style="margin-top:22px">You will be able to…</h3>
+<ol id="clos" style="padding-left:20px;margin:0"></ol>
+</div>
+<div>
+<h3>How you are graded</h3>
+<div id="grades"></div>
+<p class="note">Quizzes: best 7 of 9, no make-up. Homework: 9 assignments. Midterm date to be announced. Project in Weeks 13–15.</p>
+<h3 style="margin-top:18px">Rules that matter</h3>
+<p>Missing <b>15%</b> of classes means an <b>FA</b> grade. Always cite your sources: plagiarism penalties go up to dismissal (UAEU bylaws 136–146).</p>
+<div class="card" style="background:var(--panel)">
+<h3>Quick check: did you get the syllabus?</h3>
+<div id="sylq"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.sugar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+.sugar svg{display:block;width:100%;height:auto;flex:none;border-radius:10px;margin-bottom:12px}
+.sugar button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;text-align:left;min-height:170px;padding:18px;border-radius:14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.sugar button[aria-expanded=true]{border-color:var(--red);background:var(--pink)}
+.sugar b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;color:var(--deep)}
+.sugar span{display:block;font-weight:400;margin-top:8px}
+.sugar em[hidden]{display:none!important}
+.sugar small{font-size:15px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.sugar button span{position:relative;padding-left:18px}
+.sugar button span::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.take{margin-top:20px}.take ul{margin:0;padding-left:22px}.take li{margin:8px 0}.take li::marker{color:var(--red)}
+.sugar em{display:block;font-style:normal;font-weight:400;color:var(--soft);margin-top:8px}
+</style>
+<section class="band alt" id="hook">
+<div class="wrap">
+<span class="tag">12–15 min · Hook</span>
+<h2>Same coffee beans, three different sizes</h2>
+<p class="lede">Why does the same coffee behave so differently? Discuss, then tap each card to see the reason. The first two pictures are at the same magnification; check the scale bar on the third.</p>
+<div class="sugar" id="sugar"></div>
+<div class="card take">
+<h3>What the coffee tells us</h3>
+<ul>
+<li><b>Size changes behaviour.</b> Smaller grains give flavour faster but settle more slowly.</li>
+<li><b>We need one number for size.</b> In engineering, “particle size” means <b>particle diameter</b>.</li>
+<li><b>Three properties describe a particle:</b>
+<ul>
+<li><b>Size:</b> diameter, d</li>
+<li><b>Shape:</b> sphericity, ψ (also written Φs)</li>
+<li><b>Density:</b> ρs</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</section>
+
+<style>
+.vote{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;align-items:center}
+.opt{display:grid;grid-template-columns:44px 1fr auto auto;gap:10px;align-items:center;margin:8px 0}
+.opt .l{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--red);color:var(--deep);font-weight:800}
+.opt .c{font-variant-numeric:tabular-nums;font-weight:700;min-width:2ch;text-align:right}
+.opt .bar{grid-column:2/5;height:8px;background:var(--panel);border-radius:4px;overflow:hidden}
+.opt .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+#riceAns{display:none;margin-top:22px}
+#riceAns.on{display:block}
+.vote2{margin-top:36px}
+.key1{background:var(--pink);border-left:6px solid var(--red);border-radius:10px;padding:16px 20px;margin:20px 0 26px;font-size:19px}
+.key1 b{color:var(--deep)}
+.pic svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:12px}
+.pic p{margin:0}
+.pic .num{font-family:"Inter Tight",Inter,sans-serif;font-size:32px;font-weight:800;color:var(--deep);line-height:1.1;margin-bottom:6px}
+.says{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.says li{border-radius:10px;padding:10px 14px}
+</style>
+<section class="band" id="vote">
+<div class="wrap">
+<span class="tag">15–21 min · What does “size” mean?</span>
+<h2>A ball is easy. Rice is not.</h2>
+<div class="grid2">
+<div class="card pic"><div data-pic="ball"></div><h3>A ball has one size</h3><p>Measure it in any direction and you get the same number: its diameter.</p></div>
+<div class="card pic"><div data-pic="grain"></div><h3>A rice grain has more than one</h3><p>It is long one way and narrow the other. Which number would you write down?</p></div>
+</div>
+<div class="key1"><b>The engineer’s trick:</b> find the ball that matches the particle in one test. The diameter of that ball is the particle’s <b>equivalent diameter</b>.</div>
+<h3>Three tests we can use</h3>
+<div class="grid3">
+<div class="card pic"><div data-pic="sieve"></div><h3>1. Sieve</h3><p>A sieve is a screen with square holes. What is the smallest hole the grain drops through?</p></div>
+<div class="card pic"><div data-pic="clay"></div><h3>2. Same volume</h3><p>Imagine the grain is clay. Roll it into a ball. How wide is the ball?</p></div>
+<div class="card pic"><div data-pic="settle"></div><h3>3. Settling</h3><p>Drop the grain in water. Which ball of the same material sinks at the same speed?</p></div>
+</div>
+<h2 class="vote2">Your turn: how big is this grain of rice?</h2>
+<div class="vote">
+<svg viewBox="0 0 520 260" role="img" aria-label="A grain of rice, 6 mm long and 2.2 mm wide" style="width:100%;height:auto">
+<ellipse cx="250" cy="115" rx="200" ry="72" fill="var(--rice)" stroke="var(--ink)" stroke-width="4"/>
+<path d="M50 220H450M50 206v28M450 206v28" stroke="var(--red)" stroke-width="4"/>
+<path d="M490 43V187M476 43h28M476 187h28" stroke="var(--red)" stroke-width="4"/>
+<text x="250" y="254" text-anchor="middle" font-size="22" font-weight="700" fill="var(--deep)" font-family="Inter,Arial">6 mm long</text>
+<text x="515" y="30" text-anchor="end" font-size="20" font-weight="700" fill="var(--deep)" font-family="Inter,Arial">2.2 mm wide</text>
+</svg>
+<div>
+<p>Each team votes once. Tap <b>+1</b> to count a team’s vote.</p>
+<div id="opts"></div>
+<div class="row" style="margin-top:12px"><button id="reveal">Reveal the answer</button><button class="ghost" id="clearVotes">Clear votes</button></div>
+</div>
+</div>
+<div id="riceAns">
+<h3>Answer D: it depends on the test. One grain, two correct sizes so far.</h3>
+<div class="grid3">
+<div class="card pic"><div data-pic="sieve"></div><h3>Sieve</h3><div class="num">about 2.2 mm</div><p>It drops through a 2.36 mm hole but stops on a 2.0 mm hole. Only its width matters.</p></div>
+<div class="card pic"><div data-pic="clay"></div><h3>Same volume</h3><div class="num">about 3.1 mm</div><p>The grain holds about 15 mm³. Rolled into a ball, that is 3.1 mm wide.</p></div>
+<div class="card pic"><div data-pic="settle"></div><h3>Settling</h3><div class="num">In Chapter 3</div><p>First we need to learn how fast particles sink.</p></div>
+</div>
+<ul class="says">
+<li class="good"><b>Say this:</b> “The rice is 2.2 mm by sieving.”</li>
+<li class="badc"><b>Not this:</b> “The rice is 2.2 mm.” Nobody knows which test you used.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:start;margin-top:22px}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.dims label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}
+.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.outs span{font-size:13.5px;color:var(--soft)}
+.outs button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1.5px solid transparent;border-radius:10px;padding:10px 12px;font-weight:400}
+.outs button:hover{border-color:var(--red)}
+.outs button i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--deep);margin-top:4px}
+.outs button.key{grid-column:1/-1;background:var(--red);color:#fff}.outs button.key span,.outs button.key i{color:#fff}
+button.how{min-height:40px;padding:0 12px;background:var(--bg);color:var(--deep);border:1.5px solid var(--red);font-size:15px;text-align:left}
+.rt{border-top:1.5px solid currentColor;padding:0 3px;margin-left:1px}
+sub,sup{line-height:0;font-size:.72em}
+#pop{width:min(640px,calc(100vw - 24px));max-height:88vh;overflow:auto;border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#pop::backdrop{background:rgba(0,0,0,.55)}
+#pop .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#pop h3{font-size:26px;margin:0}
+#pop .idea{font-size:17px;margin:8px 0 14px;color:var(--soft)}
+#pop svg{display:block;width:100%;max-height:200px;background:var(--panel);border-radius:10px;margin-bottom:14px}
+#pop svg.net{max-height:260px}
+#popX{flex:none}
+#pop .row{position:sticky;bottom:-22px;background:var(--bg);padding:10px 0 14px}
+#pop .row:has(#popN[hidden]){display:none}
+#pop li{scroll-margin-bottom:76px}
+button.how{white-space:nowrap}
+#pop ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+#pop li{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--panel);border-radius:10px;padding:12px}
+#pop li[hidden]{display:none}
+#pop li>b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff}
+#pop li strong{display:block;font-weight:600}
+#pop .m{display:block;font-size:20px;font-weight:700;margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
+#pop li.end{background:var(--pink)}#pop li.end .m{color:var(--deep);font-size:24px}
+</style>
+<section class="band alt" id="diameters">
+<div class="wrap">
+<span class="tag">21–32 min · Equivalent diameters and sphericity</span>
+<h2>Six ways to give a particle a diameter</h2>
+<p class="lede">Each one is the diameter of a ball that matches the particle in <b>one</b> property. Tap a diameter to see how it works, step by step.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Diameter</th><th>Sphere (or circle) with the same…</th><th>Formula</th><th>Measured by</th></tr></thead><tbody>
+<tr><td><button type="button" class="how" data-how="dv" aria-haspopup="dialog">Volume, d<sub>v</sub> ›</button></td><td>volume</td><td>d<sub>v</sub> = <sup>3</sup>√<span class="rt">6V<sub>p</sub>/π</span></td><td>Calculation, Coulter counter</td></tr>
+<tr><td><button type="button" class="how" data-how="ds" aria-haspopup="dialog">Surface, d<sub>s</sub> ›</button></td><td>surface area</td><td>d<sub>s</sub> = √<span class="rt">S<sub>p</sub>/π</span></td><td>Calculation, gas adsorption</td></tr>
+<tr><td><button type="button" class="how" data-how="dsv" aria-haspopup="dialog">Surface–volume, d<sub>sv</sub> ›</button></td><td>surface-to-volume ratio</td><td>d<sub>sv</sub> = d<sub>v</sub>³/d<sub>s</sub>²</td><td>Permeability</td></tr>
+<tr><td><button type="button" class="how" data-how="dp" aria-haspopup="dialog">Projected area, d<sub>p</sub> ›</button></td><td>projected area (seen from above)</td><td>d<sub>p</sub> = √<span class="rt">4A<sub>p</sub>/π</span></td><td>Microscope</td></tr>
+<tr><td><button type="button" class="how" data-how="dA" aria-haspopup="dialog">Sieve, d<sub>A</sub> ›</button></td><td>smallest square hole it passes</td><td>aperture width</td><td>Sieving</td></tr>
+<tr><td><button type="button" class="how" data-how="df" aria-haspopup="dialog">Free-falling, d<sub>f</sub> ›</button></td><td>settling speed (same density and fluid)</td><td>from terminal velocity</td><td>Sedimentation</td></tr>
+</tbody></table></div>
+<div class="card take">
+<h3>Sphericity, ψ: how close is the particle to a ball?</h3>
+<ul>
+<li><b>Compare skins:</b> ψ = surface of the ball with the same volume ÷ surface of the particle = πd<sub>v</sub>² / S<sub>p</sub></li>
+<li><b>A ball:</b> ψ = 1, because a ball has the least skin for its volume.</li>
+<li><b>Any other shape:</b> ψ is less than 1. The lower it is, the more skin the particle has.</li>
+</ul>
+<button type="button" class="how" data-how="psi" aria-haspopup="dialog">Show me step by step ›</button>
+</div>
+<div class="calc">
+<div class="card">
+<h3>Particle calculator</h3>
+<p class="note">Pick a shape, change the sizes, and watch every diameter and ψ update. Start: the 2 mm cube from the worked example.</p>
+<label for="shape" style="font-weight:600">Shape</label>
+<select id="shape" style="width:100%"></select>
+<div class="dims" id="dims"></div>
+<p style="font-weight:600;margin:0 0 10px">Tap any value to see how it is calculated.</p>
+<div class="outs" id="outs"></div>
+</div>
+<div class="card">
+<h3>Particle beside the ball of the same volume</h3>
+<svg id="shapeSvg" viewBox="0 0 480 280" role="img" aria-label="The chosen particle drawn next to the sphere of equal volume" style="width:100%;height:auto"></svg>
+<p id="shapeTxt" style="margin-top:10px"></p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.sph{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.sph .bar{height:22px;background:var(--panel);border-radius:5px;overflow:hidden}
+.sph .bar i{display:block;height:100%;background:var(--red)}
+.sph.calcd .bar i{background:var(--deep)}
+#gName{font-family:"Inter Tight",sans-serif;font-size:30px;font-weight:800;color:var(--deep)}
+#guess{width:100%;min-height:44px;accent-color:var(--red)}
+button.sph{width:100%;min-height:38px;padding:4px 6px;margin:2px 0;border:0;border-radius:8px;background:transparent;color:var(--ink);font-weight:400;text-align:left;grid-template-columns:128px 1fr 40px 12px}
+button.sph:hover{background:var(--pink)}
+.sph .go{color:var(--deep);font-weight:700}
+#pop svg.ptc{max-height:270px}
+#pop .psi{font-family:"Inter Tight",Inter,sans-serif;font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+#pop .facts2{margin:12px 0;padding-left:20px;display:block;list-style:disc}#pop .facts2 li{display:list-item;background:none;padding:0;margin:8px 0}#pop .facts2 li>b{display:inline;background:none;color:inherit;width:auto;height:auto}
+</style>
+<section class="band" id="sphericity">
+<div class="wrap">
+<span class="tag">32–38 min · Sphericity game</span>
+<h2>Guess the sphericity</h2>
+<div class="grid2">
+<div class="card" style="background:var(--panel)">
+<p class="note">Teams guess, then check. Closest team wins the round.</p>
+<div id="gName">Mica flakes</div>
+<p id="gHint" class="note"></p>
+<label for="guess" style="font-weight:600">Your guess: ψ = <span id="gVal">0.50</span></label>
+<input type="range" id="guess" min="0" max="1" step="0.01" value="0.5">
+<div class="row" style="margin-top:10px"><button id="gCheck">Check</button><button class="ghost" id="gNext">Next particle</button></div>
+<p class="msg" id="gMsg" aria-live="polite"></p>
+</div>
+<div>
+<h3>Sphericity of things you know</h3>
+<p style="margin-bottom:8px">Tap any bar to see a picture.</p>
+<div id="sphList"></div>
+<ul class="note" style="padding-left:20px;margin:12px 0 0">
+<li><b>Dark bars:</b> calculated from a simple shape with typical sizes.</li>
+<li><b>Light bars:</b> measured values from the course notes (Perry’s Handbook).</li>
+<li><b>Why it matters:</b> low ψ means more contact area, so tower packings are rings and saddles, not balls.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.axis{position:relative;height:26px;margin-left:222px;margin-right:6px;font-size:13px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+button.rng{display:grid;grid-template-columns:206px 1fr;gap:10px;align-items:center;width:100%;margin:4px 0;padding:6px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;font-weight:400}
+button.rng:hover{background:var(--pink)}
+.rng b{display:block;font-size:16px}.rng small{display:block;font-size:13.5px;color:var(--soft)}
+.rng .track{position:relative;display:block;height:30px;background:var(--panel);border-radius:6px;overflow:hidden}
+.rng .track i{position:absolute;top:0;bottom:0;background:var(--red);border-radius:6px}
+.rng .track i.lt{opacity:.4;border-radius:6px 0 0 6px}
+.rng .track u{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ink)}
+.rng.no{opacity:.35}button.rng.yes{background:var(--okbg)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 14px}
+.units button{display:block;text-align:left;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.units button:hover{border-color:var(--red)}.units em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--deep)}
+.quizm{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.quizm button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600}.quizm button[aria-pressed=true]{border-color:var(--red);background:var(--pink)}.quizm button.good{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.quizm button.badc{background:var(--badbg);color:var(--bad);border-color:var(--bad)}.quizm button.miss{border:2px dashed var(--ok);color:var(--ok)}.units b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:24px;color:var(--deep)}.units span{display:block;font-size:14.5px;color:var(--soft)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick button{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:4px 14px;line-height:1.25}
+.pick button small{display:block;font-weight:400;font-size:13px}
+.pick button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:600px){button.rng{grid-template-columns:1fr;gap:4px}.axis{margin-left:6px}}
+</style>
+<section class="band alt" id="measure">
+<div class="wrap">
+<span class="tag">38–42 min · Measuring size</span>
+<h2>Each method sees a different size range</h2>
+<h3>First: which unit do we use?</h3>
+<p style="margin:0">Tap a unit to see how big it is.</p>
+<div class="units">
+<button type="button" data-unit="0" aria-haspopup="dialog">Coarse<b>mm</b><span>gravel, dates</span><em>See it ›</em></button>
+<button type="button" data-unit="1" aria-haspopup="dialog">Fine<b>mesh</b><span>sand, sugar</span><em>See it ›</em></button>
+<button type="button" data-unit="2" aria-haspopup="dialog">Very fine<b>µm or nm</b><span>cement, dust</span><em>See it ›</em></button>
+<button type="button" data-unit="3" aria-haspopup="dialog">Ultrafine<b>m²/g</b><span>activated carbon</span><em>See it ›</em></button>
+</div>
+<p><b>Long or flat particles:</b> use the <b>second-longest</b> side as the size.</p>
+<h3 style="margin-top:22px">Next: how do we measure it?</h3>
+<div class="card" style="overflow:hidden">
+<p style="font-weight:600;margin:0 0 8px">Tap a method to see how it works.</p>
+<div class="axis" id="axis"></div>
+<div id="ranges"></div>
+<p class="note" style="margin-top:10px">Each step on the scale is 100 times bigger than the one before. Pale red: only with a centrifuge. Ranges are approximate, from Coulson &amp; Richardson §1.2.2 and the course notes.</p>
+</div>
+<div class="card" style="margin-top:18px;border:2px solid var(--red)">
+<h3>Your turn: which methods can measure it?</h3>
+<p style="margin:0">1. Pick something.</p>
+<div class="pick" id="pick"></div>
+<div id="pickQ" hidden>
+<p style="margin:0" id="pickAsk"></p>
+<div class="quizm" id="quizm"></div>
+<button type="button" id="pickCheck">Check</button>
+<p class="msg" id="pickMsg" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.hows{margin:0;padding-left:22px}.hows li{margin:8px 0}.hows li::marker{font-weight:700;color:var(--red)}
+.ask{background:var(--pink);border-left:6px solid var(--red);border-radius:10px;padding:16px 20px;margin:22px 0}.ask p{margin:0 0 6px}.ask p:last-child{margin:0;font-size:20px;font-weight:700}
+button.cellb{min-height:36px;padding:0 8px;background:transparent;color:var(--deep);border:0;border-radius:6px;text-decoration:underline;text-underline-offset:3px;font-size:inherit;font-variant-numeric:tabular-nums}button.cellb:hover{background:var(--pink)}
+.sieveIn input{width:90px;min-height:38px;text-align:right}
+button.diff{display:grid;grid-template-columns:118px 1fr 58px;gap:8px;align-items:center;width:100%;min-height:40px;margin:2px 0;padding:3px 6px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;font-weight:400;text-align:left}button.diff:hover{background:var(--pink)}button.diff b{text-align:right}
+.diff .bar{height:20px;background:var(--panel);border-radius:4px;overflow:hidden}
+.diff .bar i{display:block;height:100%;background:var(--red)}
+.diff.top .bar i{background:var(--deep)}
+#cum{width:100%;height:340px;display:block}
+.big{font-family:"Inter Tight",sans-serif;font-size:40px;font-weight:800;color:var(--deep);line-height:1}
+</style>
+<section class="band" id="sieve">
+<div class="wrap">
+<span class="tag">42–50 min · Sieve analysis tool</span>
+<h2>Sieve analysis: how big are the grains in this powder?</h2>
+<div class="grid2">
+<div class="card pic"><svg id="stack" viewBox="0 0 320 250" role="img" aria-label="A stack of sieves: the biggest holes on top, the smallest at the bottom, then a solid pan"></svg><p class="note">Drawn with 4 sieves to keep it simple. The example below uses 10.</p></div>
+<div>
+<h3>How the test works</h3>
+<ol class="hows">
+<li><b>Stack</b> the sieves: biggest holes on top, solid pan at the bottom.</li>
+<li><b>Pour</b> the powder in at the top and <b>shake</b>.</li>
+<li>Each grain falls until it meets a hole that is <b>too small</b>.</li>
+<li><b>Weigh</b> what stays on each sieve.</li>
+</ol>
+<h3 style="margin-top:18px">How to read a label</h3>
+<ul class="hows">
+<li><b>14/20</b> (or −14 +20): passed the 14 mesh sieve, stayed on the 20 mesh.</li>
+<li><b>Standard series:</b> each hole has twice the area of the next smaller one, so the widths step by √2.</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:26px">Before the question: what does “median” mean?</h3>
+<div class="grid2">
+<div class="card pic"><div id="medA"></div><h3>1. Median = the middle one</h3><p>Line up five students from shortest to tallest. The one in the middle is the median: <b>168 cm</b>. Two are shorter and two are taller.</p></div>
+<div class="card pic"><div id="medB"></div><h3>2. For a powder, split by mass</h3><p>We can’t count every grain, so we weigh. Sort the powder from small to big and stop at <b>half the mass</b>. The size at that point is the median, also written <b>D<sub>50</sub></b>.</p></div>
+</div>
+<p style="margin-top:14px"><b>Be careful:</b> it is half the <b>mass</b>, not half the <b>number</b> of grains. Many small grains weigh the same as a few big ones.</p>
+<div class="ask"><p><b>Worked example.</b> We shook <b>491 g</b> of powder through 10 sieves and weighed each one. The masses are in the table.</p><p>Question: what is the median size, D<sub>50</sub>, of this powder?</p></div>
+<div class="card pic" style="margin-bottom:22px">
+<h3>The idea first, in grams</h3>
+<p style="margin-bottom:12px">Half of 491 g is <b>245.5 g</b>. Start with the smallest grains and keep adding until you reach 245.5 g.</p>
+<div id="medC" style="max-width:720px"></div>
+<ol class="hows">
+<li><b>Grains under 0.60 mm</b> weigh 174.5 g. That is not half yet.</li>
+<li><b>Add the next group</b>, 0.60 to 0.85 mm: 174.5 + 235.4 = 409.9 g. Now we have passed half, so the median is <b>inside this group</b>.</li>
+<li><b>How much of this group do we need?</b> 245.5 − 174.5 = 71 g. That is 71 / 235.4 = 0.30, or 30 % of it.</li>
+<li><b>Go 30 % of the way</b> from 0.60 to 0.85 mm: 0.60 + 0.30 × 0.25 = <b>0.675 mm</b>.</li>
+</ol>
+<p style="margin-top:12px">This assumes the grains are spread evenly inside the group. The table below does the same thing with percentages, so half becomes 50 %.</p>
+</div>
+<div class="grid2">
+<div class="card">
+<h3>Step 1. Turn grams into percentages</h3>
+<p class="note"><b>% retained</b> = stayed on this sieve. <b>% under</b> = smaller than its holes. Tap any underlined number to see how it is calculated.</p>
+<div class="scroll"><table class="sieveIn"><thead><tr><th>Mesh</th><th class="n">Opening (mm)</th><th class="n">Mass (g)</th><th class="n">% retained</th><th class="n">% under</th></tr></thead><tbody id="sieveBody"></tbody></table></div>
+<div class="row" style="margin-top:12px"><button class="ghost" id="sieveReset">Reset to lecture data</button><span class="note" id="sieveTot"></span></div>
+<p style="margin:12px 0 0"><b>Try it:</b> add 200 g to the 20 mesh sieve. Will the median go up or down?</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:18px">
+<h3>Step 2. Which size is most common?</h3>
+<ul class="hows" style="margin-bottom:12px">
+<li><b>Each bar is one group of grains:</b> they fell through one sieve and stopped on the next.</li>
+<li><b>The longer the bar, the more mass</b> is in that group.</li>
+<li>The bars add up to 100 %.</li>
+</ul>
+<p id="diffTxt" style="font-weight:600"></p>
+<p class="note">Tap a bar to see how it is calculated. In the textbook this is the <b>differential</b> analysis.</p>
+<div id="diff"></div>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><h3>Step 3. Read the median</h3><div><span class="note">Answer: median</span><div class="big" id="median">–</div></div></div>
+<button type="button" class="ghost" data-how="sv" data-w="m" data-i="0" aria-haspopup="dialog" style="margin:8px 0">Show steps ›</button>
+<svg id="cum" role="img" aria-label="Cumulative percent undersize and oversize against screen opening, crossing at the median"></svg>
+<label for="cutR" style="font-weight:600">Move the slider to pick a size</label>
+<input type="range" id="cutR" min="0.11" max="1.4" step="0.01" value="0.85" style="width:100%;accent-color:var(--red)">
+<p id="cutTxt" aria-live="polite" style="font-size:18px"></p>
+<h3 style="margin-top:16px">How to read the median</h3>
+<ol class="hows">
+<li>Start at <b>50 %</b> on the left side.</li>
+<li>Go <b>across</b> until you touch the red line.</li>
+<li>Go <b>down</b> and read the size. That is the median.</li>
+</ol>
+<p style="margin-top:12px"><b>Why do the lines cross there?</b> At every size, the % smaller and the % bigger add up to 100. They are equal only when both are 50.</p>
+<p class="note">In the textbook this is the <b>cumulative</b> analysis.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.solstep{border-top:1px solid var(--line);padding:16px 0}.solstep:first-of-type{border-top:0}.solstep[hidden]{display:none}
+.solstep h4{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;margin:0 0 8px;color:var(--deep)}
+.calcl{font-size:19px;font-weight:700;margin:6px 0;line-height:1.5}
+#solTbl td{font-variant-numeric:tabular-nums}#solTbl tr.hl td{background:var(--pink);font-weight:700}
+#chalPlot{width:100%;height:360px;display:block}
+#chalTbl input{width:96px;min-height:38px;text-align:right}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.dec{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.dec label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}
+.dec input{min-height:auto;accent-color:var(--red)}
+</style>
+<section class="band alt" id="challenge">
+<div class="wrap">
+<span class="tag">50–70 min · Group challenge</span>
+<h2>Is this sand right for the water filter?</h2>
+<div class="grid2">
+<div>
+<p>A supplier sends crushed sand for a water-treatment filter bed. Your spec: <b>median size 1.5–2.0 mm</b>. Their screen analysis is below (course notes, Example 1).</p>
+<ol style="padding-left:20px">
+<li>Fill in the <b>average size</b> of each fraction (mean of the two apertures; pan = half the last aperture).</li>
+<li>Fill in the <b>cumulative fraction smaller</b> than each opening.</li>
+<li>Read the <b>median</b> from your table or a plot.</li>
+<li><b>Accept or reject</b> the sand.</li>
+</ol>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><div><span class="note">Team timer</span><div id="timer">20:00</div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<div class="scroll"><table id="chalTbl"><thead><tr><th>Mesh</th><th class="n">Opening (mm)</th><th class="n">x retained</th><th class="n">Average size (mm)</th><th class="n">Fraction smaller</th></tr></thead><tbody id="chalBody"></tbody></table></div>
+<div class="grid2" style="margin-top:16px">
+<div>
+<label for="medIn" style="font-weight:600">Median size (mm)</label><br>
+<input id="medIn" inputmode="decimal" style="width:140px">
+<div class="dec" role="radiogroup" aria-label="Decision"><label><input type="radio" name="dec" value="acc">Accept</label><label><input type="radio" name="dec" value="rej">Reject</label></div>
+</div>
+<div>
+<div class="row"><button id="chalCheck">Check our answers</button><button class="ghost" id="chalDraw">Draw our plot</button><button class="ghost" id="chalShow">Show the solution</button><button class="ghost" id="chalClear">Clear</button></div>
+<p class="msg" id="chalMsg" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<div class="card" id="plotCard" style="margin-top:18px" hidden>
+<h3>Plot of the table</h3>
+<svg id="chalPlot" role="img" aria-label="Fraction of the mass smaller and bigger than each sieve opening, with the median and the 1.5 to 2.0 mm target"></svg>
+<p id="plotTxt" aria-live="polite" style="font-weight:600;margin:8px 0 0"></p>
+</div>
+<div class="card" id="solCard" style="margin-top:18px" hidden>
+<h3>Solution, step by step</h3>
+<div class="solstep"><h4>1. Average size: the middle of two holes</h4>
+<p>Add the hole above and this hole, then divide by 2. The pan has no holes, so use half of the last hole.</p>
+<p class="calcl">6 mesh: (4.699 + 3.327) / 2 = 4.013 mm</p></div>
+<div class="solstep" hidden><h4>2. Fraction smaller: keep subtracting</h4>
+<p>Start at 1. On each sieve, subtract the fraction that stayed there. What is left fell through.</p>
+<div class="scroll"><table id="solTbl"><thead><tr><th>Mesh</th><th>Average size (mm)</th><th>Fraction smaller</th></tr></thead><tbody id="solBody"></tbody></table></div></div>
+<div class="solstep" hidden><h4>3. Median: where the fraction smaller is 0.5</h4>
+<p>0.5 is between the two pink rows: <b>0.5292</b> at 1.651 mm and <b>0.2722</b> at 1.168 mm. Start from the smaller hole.</p>
+<p>How far is 0.5 between them?</p><p class="calcl">(0.5 − 0.2722) / (0.5292 − 0.2722) = 0.886</p>
+<p>Go that far between the two holes.</p><p class="calcl">1.168 + 0.886 × (1.651 − 1.168) = 1.60 mm</p>
+<p>The plot above gives the same answer: go across from 0.5 to the red line, then down.</p></div>
+<div class="solstep" hidden><h4>4. Decide</h4>
+<p>We need a median from 1.5 to 2.0 mm, and 1.60 mm is inside it.</p><p class="calcl" style="color:var(--ok)">Accept the sand.</p>
+<p>One thing to watch: about 1 % is finer than 0.104 mm, and these fines could wash out of the filter.</p></div>
+<div class="row" id="solBtns"><button type="button" id="solNext">Next step</button><button type="button" class="ghost" id="solAll">Show all</button></div>
+</div>
+</div>
+</section>
+
+<style>
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+</style>
+<section class="band" id="exit">
+<div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="ex">
+<div class="q"><b>1. A particle has volume 8 mm³ and surface area 24 mm². Find dv and ψ.</b>
+<div class="row" style="margin-top:8px"><label>dv (mm) <input id="e1a" inputmode="decimal" style="width:110px"></label><label>ψ <input id="e1b" inputmode="decimal" style="width:110px"></label><button id="e1c">Check</button></div>
+<p class="msg" id="e1m" aria-live="polite"></p></div>
+<div id="exq"></div>
+</div>
+<div class="card" style="margin-top:22px">
+<h3>Self-check: which objectives can you do now?</h3>
+<p class="note">Tick honestly. Anything left unticked is what to review before Lecture 2.</p>
+<div id="selfck"></div>
+<p class="msg" id="selfMsg" aria-live="polite"></p>
+</div>
+<div class="grid2" style="margin-top:22px">
+<div class="card"><h3>Read before Lecture 2</h3><p>Coulson &amp; Richardson Vol. 2, §1.2.3–1.2.4 (size distribution, mean particle size) and §1.3–1.4 (solids in bulk, blending).</p></div>
+<div class="card" style="background:var(--pink)"><h3>Next lecture</h3><p>Mean diameters from a screen analysis (Sauter, mass, volume, arithmetic), then how powders pack, flow out of hoppers and mix.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band" style="background:var(--red);color:#fff">
+<div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–';
+
+// plan + nav
+const plan=[['0–12','Syllabus','syllabus'],['12–15','Hook: three coffees','hook'],['15–21','What is size? Rice vote','vote'],['21–32','Diameters and sphericity','diameters'],['32–38','Sphericity game','sphericity'],['38–50','Measuring and sieve analysis','sieve'],['50–70','Group challenge','challenge'],['70–75','Exit ticket','exit']];
+$('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+const navs=[['objectives','Objectives'],['syllabus','Syllabus'],['hook','Hook'],['vote','Vote'],['diameters','Diameters'],['sphericity','Sphericity'],['measure','Methods'],['sieve','Sieve tool'],['challenge','Challenge'],['exit','Exit ticket']];
+$('nav').innerHTML=navs.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+
+// objectives
+const objs=[['Describe how CHME 422 runs: topics, assessment and the key rules.','syllabus','Syllabus'],
+ ['Explain why particle size and shape control how a solid behaves in a process.','hook','Hook'],
+ ['Define the six equivalent diameters and say which test measures each one.','diameters','Diameters'],
+ ['Calculate dv, ds and dsv for a regular particle, such as a cube or cylinder.','diameters','Calculator'],
+ ['Calculate the sphericity of a particle and explain what its value means.','sphericity','Sphericity'],
+ ['Choose a size-measurement method for a given size range.','measure','Methods'],
+ ['Turn a screen analysis into differential and cumulative distributions and read the median.','sieve','Sieve tool']];
+$('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>Covered in: ${o[2]}</em></span></a>`).join('');
+$('selfck').innerHTML=objs.map((o,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;font-weight:400"><input type="checkbox" id="ob${i}" style="width:22px;height:22px;min-height:auto;margin-top:2px;accent-color:var(--red)"><span><b>${i+1}.</b> ${o[0]} <a href="#${o[1]}" style="color:var(--deep);font-size:13.5px">Review</a></span></label>`).join('');
+$('selfck').addEventListener('change',()=>{const n=objs.filter((_,i)=>$('ob'+i).checked).length;$('selfMsg').textContent=n===objs.length?'All 7 — you are ready for Lecture 2.':`${n} of ${objs.length} ticked. Review the rest before next lecture.`;$('selfMsg').style.color=n===objs.length?'var(--ok)':'var(--ink)';});
+
+// syllabus
+const topics=['Particulate solids','Size reduction','Particles in a fluid','Packed beds','Sedimentation','Fluidisation','Filtration','Size enlargement'];
+$('topics').innerHTML=topics.map((t,i)=>`<div${i===0?' class="now"':''}><b>${i+1}</b>${t}${i===0?' · today':''}</div>`).join('');
+const clos=['Calculate drag force and terminal settling velocity for single particles.','Design fluidised and packed bed operations.','Analyse particle characterisation parameters and the equipment to measure them — today.','Estimate size reduction energy and select and size equipment.','Analyse filtration data and calculate the filtration area needed.'];
+$('clos').innerHTML=clos.map(c=>`<li style="margin-bottom:6px">${c}</li>`).join('');
+const grades=[['Final exam',30],['Midterm',25],['Quizzes',20],['Homework',15],['Project',10]];
+$('grades').innerHTML=grades.map(g=>`<div class="grade"><span>${g[0]}</span><div class="bar"><i style="width:${g[1]/30*100}%"></i></div><b>${g[1]}%</b></div>`).join('');
+
+function quiz(el,qs){
+  el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-q]');if(!b)return;
+    const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;
+    b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));
+    b.classList.add(ok?'good':'badc');
+    const m=$(el.id+'m'+b.dataset.q);m.textContent=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';
+  });
+}
+quiz($('sylq'),[
+ {q:'How many quizzes count toward your grade?',o:['All 9','Best 7 of 9','Best 5 of 9'],a:1,why:'The best 7 of 9 count, and there are no make-ups.'},
+ {q:'Missing what share of classes gives an FA grade?',o:['10%','15%','25%'],a:1,why:'15% of classes.'},
+ {q:'Which assessment carries the most weight?',o:['Midterm','Final exam','Quizzes'],a:1,why:'The final exam is 30%.'}
+]);
+
+// sugar
+const sugarPics=(()=>{
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const frame=(g,label,bar,len)=>`<svg viewBox="0 0 240 150" role="img" aria-label="${label}"><rect width="240" height="150" fill="#f0e2cf"/>${g}<rect y="120" width="240" height="30" fill="#4a2c1c"/><path d="M14 135h${len}M14 130v10M${14+len} 130v10" stroke="#fff" stroke-width="2"/><text x="${24+len}" y="140" font-size="14" font-weight="700" fill="#fff" font-family="Inter,Arial">${bar}</text></svg>`;
+  let icing='',gran='',spk='';
+  for(let y=4;y<120;y+=7)for(let x=4;x<240;x+=7)icing+=`<circle cx="${(x+r()*3-1.5).toFixed(1)}" cy="${(y+r()*3-1.5).toFixed(1)}" r="${(2.3+r()*1.2).toFixed(1)}"/>`;
+  for(let j=0;j<2;j++)for(let i=0;i<4;i++){const p=[];for(let k=0;k<9;k++){const a=k/9*6.283,q=21+r()*8;p.push((30+60*i+q*Math.cos(a)).toFixed(1)+' '+(31+58*j+q*Math.sin(a)).toFixed(1));}gran+=`<path d="M${p.join('L')}Z" fill="${['#5a3521','#6b4128','#4d2c1b'][(i+j)%3]}"/><path d="M${18+60*i} ${26+58*j}l10 -8l12 3" fill="none" stroke="#9a6b4a" stroke-width="2"/>`;}
+  spk='<g transform="rotate(-12 120 60)"><ellipse cx="120" cy="60" rx="50" ry="34" fill="#5a3521"/><path d="M82 42q22 -14 52 -10" fill="none" stroke="#9a6b4a" stroke-width="4" stroke-linecap="round"/><path d="M71 62C92 48 104 74 122 61S152 50 169 59" fill="none" stroke="#2e180d" stroke-width="5" stroke-linecap="round"/></g>';
+  return [frame(`<g fill="#5a3521">${icing}</g>`,'Turkish-style ground coffee, magnified: hundreds of grains, each about 0.1 mm','1 mm',60),
+    frame(gran,'Coarse gahwa grind at the same magnification: eight grains, each about 1 mm','1 mm',60),
+    frame(spk,'One roasted coffee bean, about 10 mm long','5 mm',50)];
+})();
+const sugars=[['Very fine','Turkish-style coffee','Grains about 0.1 mm',['Flavours the water fastest','Sinks slowly and leaves mud in the cup'],'Tiny grains have a huge surface area, and small particles settle slowly.'],['Coarse','Gahwa (Arabic coffee)','Grains about 1 mm',['Needs longer simmering to give its flavour','Sinks quickly in the dallah, so it pours clearer'],'Bigger grains have less surface area, and big particles settle fast.'],['Whole','Roasted beans','About 10 mm long',['Barely flavour the water','Must be ground before brewing'],'Very little surface area: most of the coffee is locked inside the bean.']];
+$('sugar').innerHTML=sugars.map((s,i)=>`<button aria-expanded="false" data-i="${i}">${sugarPics[i]}<b>${s[0]}</b>${s[1]}<small>${s[2]}</small>${s[3].map(t=>`<span>${t}</span>`).join('')}<em hidden><strong>Why?</strong> ${s[4]}</em></button>`).join('');
+$('sugar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.querySelector('em').hidden=!on;});
+
+// size pictures
+{const G='fill="var(--rice)" stroke="var(--ink)" stroke-width="3"',B='fill="var(--ballf)" stroke="var(--red)" stroke-width="3"',A='fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',T='font-family="Inter,Arial" font-weight="700" font-size="15" fill="var(--deep)" text-anchor="middle"';
+const P={
+ ball:['A ball with one arrow across it: its diameter','0 0 360 170',`<circle cx="180" cy="72" r="54" ${B}/><path d="M126 142H234M126 135v14M234 135v14" ${A}/><text x="180" y="164" ${T}>diameter</text>`],
+ grain:['A rice grain with two arrows: length and width','22 0 360 170',`<ellipse cx="165" cy="72" rx="120" ry="44" ${G}/><path d="M45 142H285M45 135v14M285 135v14M308 28V116M301 28h14M301 116h14" ${A}/><text x="165" y="164" ${T}>length?</text><text x="345" y="77" ${T}>width?</text>`],
+ sieve:['A rice grain dropping end-first through a hole in a sieve','0 0 240 160',`<path d="M8 84H90M150 84H232" stroke="var(--soft)" stroke-width="10" stroke-linecap="round"/><ellipse cx="120" cy="76" rx="22" ry="60" ${G}/><path d="M190 108v34M180 132l10 10l10 -10" ${A}/><text x="46" y="112" ${T}>sieve</text>`],
+ clay:['A rice grain rolled into a ball of the same volume','0 0 240 160',`<ellipse cx="62" cy="76" rx="50" ry="18.3" ${G}/><path d="M124 76h34M148 66l10 10l-10 10" ${A}/><circle cx="198" cy="76" r="25.6" ${B}/><text x="120" y="138" ${T}>same amount of rice</text>`],
+ settle:['A rice grain and a ball sinking side by side in water at the same speed','0 0 240 160',`<rect x="22" y="30" width="196" height="122" fill="light-dark(#dcecf5,#1d3340)"/><path d="M22 12V152H218V12" fill="none" stroke="var(--soft)" stroke-width="4"/><ellipse cx="76" cy="70" rx="38" ry="14" ${G}/><circle cx="168" cy="70" r="18" ${B}/><path d="M76 94v26M67 111l9 9l9 -9M168 94v26M159 111l9 9l9 -9" ${A}/><text x="122" y="142" ${T}>same speed</text>`]};
+document.querySelectorAll('[data-pic]').forEach(e=>{const p=P[e.dataset.pic];e.innerHTML=`<svg viewBox="${p[1]}" role="img" aria-label="${p[0]}">${p[2]}</svg>`;});}
+
+// vote
+const opts=[['A','6 mm — its length'],['B','2.2 mm — its width'],['C','Something in between'],['D','It depends on the test']];
+const votes=[0,0,0,0];
+function drawVotes(){const t=Math.max(1,votes.reduce((a,b)=>a+b,0));
+  $('opts').innerHTML=opts.map((o,i)=>`<div class="opt"><span class="l">${o[0]}</span><span>${o[1]}</span><span class="c">${votes[i]}</span><button class="ghost" data-v="${i}" aria-label="Add a vote for ${o[0]}">+1</button><div class="bar"><i style="width:${votes[i]/t*100}%"></i></div></div>`).join('');}
+drawVotes();
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;votes[+b.dataset.v]++;drawVotes();});
+$('reveal').addEventListener('click',()=>$('riceAns').classList.add('on'));
+$('clearVotes').addEventListener('click',()=>{votes.fill(0);drawVotes();$('riceAns').classList.remove('on');});
+
+// particle calculator
+const PI=Math.PI;
+const shapes={
+ cube:{n:'Cube',d:[['a','Side a (mm)',2]],g:v=>({V:v.a**3,S:6*v.a**2})},
+ sphere:{n:'Sphere',d:[['d','Diameter d (mm)',2]],g:v=>({V:PI*v.d**3/6,S:PI*v.d**2})},
+ cyl:{n:'Cylinder',d:[['D','Diameter D (mm)',2],['L','Length L (mm)',2]],g:v=>({V:PI*v.D**2*v.L/4,S:PI*v.D**2/2+PI*v.D*v.L})},
+ box:{n:'Flake or block (a × b × c)',d:[['a','Length a (mm)',3],['b','Width b (mm)',3],['c','Thickness c (mm)',0.3]],g:v=>({V:v.a*v.b*v.c,S:2*(v.a*v.b+v.b*v.c+v.a*v.c)})},
+ rice:{n:'Rice grain (prolate ellipsoid)',d:[['L','Length (mm)',6],['W','Width (mm)',2.2]],g:v=>{const a=Math.max(v.L,v.W)/2,b=Math.min(v.L,v.W)/2;const V=4/3*PI*a*b*b;if(a-b<1e-9)return{V,S:4*PI*a*a};const e=Math.sqrt(1-(b*b)/(a*a));return{V,S:2*PI*b*b*(1+a/(b*e)*Math.asin(e))};}}
+};
+$('shape').innerHTML=Object.entries(shapes).map(([k,s])=>`<option value="${k}">${s.n}</option>`).join('');
+function buildDims(){const s=shapes[$('shape').value];$('dims').innerHTML=s.d.map(d=>`<label for="dm_${d[0]}">${d[1]}<input id="dm_${d[0]}" type="number" min="0.01" step="0.1" value="${d[2]}" inputmode="decimal"></label>`).join('');calc();}
+let cur=null;
+function calc(){
+  const k=$('shape').value,s=shapes[k],v={};
+  for(const d of s.d){const x=parseFloat($('dm_'+d[0]).value);v[d[0]]=x>0?x:NaN;}
+  const {V,S}=s.g(v);const dv=Math.cbrt(6*V/PI),ds=Math.sqrt(S/PI),dsv=dv**3/ds**2,psi=PI*dv*dv/S;
+  cur=Number.isFinite(V)&&Number.isFinite(S)?{k,v,V,S,dv,ds,dsv,psi}:null;
+  const out=[['V','Volume V<sub>p</sub>',V,'mm³'],['S','Surface S<sub>p</sub>',S,'mm²'],['dv','d<sub>v</sub> (same volume)',dv,'mm'],['ds','d<sub>s</sub> (same surface)',ds,'mm'],['dsv','d<sub>sv</sub> (same S/V)',dsv,'mm'],['sv','Specific surface S<sub>p</sub>/V<sub>p</sub>',S/V,'mm⁻¹']];
+  $('outs').innerHTML=out.map(o=>`<button type="button" data-how="${o[0]}" aria-haspopup="dialog"><b>${f(o[2],3)}</b><span>${o[1]}, ${o[3]}</span><i>Show steps ›</i></button>`).join('')+`<button type="button" class="key" data-how="psi" aria-haspopup="dialog"><b>ψ = ${f(psi,3)}</b><span>sphericity = π d<sub>v</sub>² / S<sub>p</sub></span><i>Show steps ›</i></button>`;
+  drawShape(k,v,dv,S,psi);
+}
+function drawShape(k,v,dv,S,psi){
+  const svg=$('shapeSvg');const dims=Object.values(v).filter(Number.isFinite);if(!dims.length||!Number.isFinite(dv)){svg.innerHTML='';$('shapeTxt').textContent='Enter positive sizes.';return;}
+  const maxD=Math.max(...dims,dv);const sc=190/maxD;const ink='var(--ink)',fill='var(--sh1)';
+  let p='';const cx=130,cy=140;
+  if(k==='cube'){const a=v.a*sc,o=a*0.28;p=`<path d="M${cx-a/2} ${cy-a/2+o/2}l${o} ${-o}h${a}l${-o} ${o}z" fill="${fill}" stroke="${ink}" stroke-width="3"/><path d="M${cx+a/2} ${cy-a/2+o/2}l${o} ${-o}v${a}l${-o} ${o}z" fill="var(--sh2)" stroke="${ink}" stroke-width="3"/><rect x="${cx-a/2}" y="${cy-a/2+o/2}" width="${a}" height="${a}" fill="${fill}" stroke="${ink}" stroke-width="3"/>`;}
+  else if(k==='sphere'){p=`<circle cx="${cx}" cy="${cy}" r="${v.d*sc/2}" fill="${fill}" stroke="${ink}" stroke-width="3"/>`;}
+  else if(k==='cyl'){const w=v.D*sc,h=v.L*sc,ry=w*0.16;p=`<path d="M${cx-w/2} ${cy-h/2}v${h}a${w/2} ${ry} 0 0 0 ${w} 0v${-h}" fill="${fill}" stroke="${ink}" stroke-width="3"/><ellipse cx="${cx}" cy="${cy-h/2}" rx="${w/2}" ry="${ry}" fill="var(--sh3)" stroke="${ink}" stroke-width="3"/>`;}
+  else if(k==='box'){const a=v.a*sc,c=Math.max(v.c*sc,3),o=v.b*sc*0.3;p=`<path d="M${cx-a/2} ${cy-c/2}l${o} ${-o}h${a}l${-o} ${o}z" fill="${fill}" stroke="${ink}" stroke-width="3"/><rect x="${cx-a/2}" y="${cy-c/2}" width="${a}" height="${c}" fill="var(--sh2)" stroke="${ink}" stroke-width="3"/>`;}
+  else {p=`<ellipse cx="${cx}" cy="${cy}" rx="${v.L*sc/2}" ry="${v.W*sc/2}" fill="var(--rice)" stroke="${ink}" stroke-width="3"/>`;}
+  svg.innerHTML=p+`<circle cx="360" cy="${cy}" r="${dv*sc/2}" fill="var(--ballf)" stroke="var(--red)" stroke-width="3"/><text x="130" y="272" text-anchor="middle" font-size="17" fill="var(--soft)" font-family="Inter,Arial">particle surface: ${f(S,2)} mm²</text><text x="360" y="272" text-anchor="middle" font-size="17" fill="var(--deep)" font-family="Inter,Arial">ball surface: ${f(PI*dv*dv,2)} mm²</text>`;
+  $('shapeTxt').innerHTML=`The ball needs <b>${f(PI*dv*dv,2)} mm²</b> of skin; the particle needs <b>${f(S,2)} mm²</b>. Ratio ψ = <b>${f(psi,3)}</b>, so the particle has ${f(1/psi,2)}× the surface of a ball holding the same material.`;
+}
+$('shape').addEventListener('change',buildDims);
+$('dims').addEventListener('input',calc);
+buildDims();
+
+// step-by-step pop-up
+{const d=document.createElement('dialog');d.id='pop';d.setAttribute('aria-labelledby','popT');document.body.appendChild(d);
+const n=x=>x!==0&&Math.abs(x)<0.1?(+x.toPrecision(3)).toString():(+x.toFixed(3)).toString();
+const s=(a,b)=>`${a}<sub>${b}</sub>`,rt=(x,c)=>`${c?'<sup>3</sup>':''}√<span class="rt">${x}</span>`;
+const Vp=s('V','p'),Sp=s('S','p'),Dv=s('d','v'),Ds=s('d','s'),Dsv=s('d','sv'),Dp=s('d','p'),Ap=s('A','p');
+const vol={
+ cube:v=>[['A cube is side × side × side.',`${Vp} = a³`],['Put in the side.',`${n(v.a)} × ${n(v.a)} × ${n(v.a)}`]],
+ sphere:v=>[['Use the volume of a ball.',`${Vp} = πd³ / 6`],['Put in the diameter.',`π × ${n(v.d)}³ / 6`]],
+ cyl:v=>[['Area of the round end × length.',`${Vp} = (πD² / 4) × L`],['Put in the sizes.',`(π × ${n(v.D)}² / 4) × ${n(v.L)}`]],
+ box:v=>[['Length × width × thickness.',`${Vp} = a × b × c`],['Put in the sizes.',`${n(v.a)} × ${n(v.b)} × ${n(v.c)}`]],
+ rice:v=>{const L=Math.max(v.L,v.W),W=Math.min(v.L,v.W);return [['Treat the grain as a stretched ball (an ellipsoid).',`${Vp} = πLW² / 6`],['Put in the sizes.',`π × ${n(L)} × ${n(W)}² / 6`]];}};
+const sur={
+ cube:v=>[['A cube has 6 square faces. Find one face.',`a² = ${n(v.a)}² = ${n(v.a**2)} mm²`],['Multiply by 6 faces.',`6 × ${n(v.a**2)}`]],
+ sphere:v=>[['Use the surface of a ball.',`${Sp} = πd²`],['Put in the diameter.',`π × ${n(v.d)}²`]],
+ cyl:v=>[['Two round ends.',`2 × πD² / 4 = ${n(PI*v.D**2/2)} mm²`],['The side, unrolled into a rectangle.',`πD × L = ${n(PI*v.D*v.L)} mm²`],['Add them.',`${n(PI*v.D**2/2)} + ${n(PI*v.D*v.L)}`]],
+ box:v=>[['A block has 3 pairs of faces. Find one of each.',`ab = ${n(v.a*v.b)}, bc = ${n(v.b*v.c)}, ac = ${n(v.a*v.c)} mm²`],['Add them, then double for the opposite faces.',`2 × (${n(v.a*v.b)} + ${n(v.b*v.c)} + ${n(v.a*v.c)})`]],
+ rice:v=>{const L=Math.max(v.L,v.W),W=Math.min(v.L,v.W);if(L-W<1e-9)return [['Length equals width, so it is a ball.',`${Sp} = πL²`]];const e=Math.sqrt(1-W*W/L/L);return [['Find how stretched the grain is.',`e = ${rt('1 − W²/L²')} = ${n(e)}`],['Use the ellipsoid surface formula (you don’t need to memorise it).',`${Sp} = (πW²/2) × [1 + L·sin⁻¹(e) / (W·e)]`],['Put in the numbers, with the angle in radians.',`${n(PI*W*W/2)} × [1 + ${n(L/W/e*Math.asin(e))}]`]];}};
+const pic=k=>document.querySelector(`[data-pic=${k}] svg`)?.outerHTML||'';
+const now=V=>{let g=$('shapeSvg').innerHTML;if(V)g=g.replace(/particle surface: [^<]*/,`particle volume: ${n(V)} mm³`).replace(/ball surface: [^<]*/,`ball volume: ${n(V)} mm³`);return `<svg viewBox="0 0 480 280" role="img" aria-label="The particle beside the ball of the same volume">${g}</svg>`;};
+const net=c=>{const v=c.v,T=(x,y,t,z=15,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="var(--deep)"${o}>${t}</text>`,F='fill="var(--ballf)" stroke="var(--red)" stroke-width="2.5"',wrap=(l,g)=>`<svg class="net" viewBox="0 0 480 240" role="img" aria-label="${l}">${g}</svg>`;
+ const R=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${F}/>`;
+ if(c.k==='cube'){const q=n(v.a**2),u=56;let g=`<g fill="var(--sh1)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"><path d="M22 84l22 -22h76l-22 22z"/><path d="M98 84l22 -22v76l-22 22z" fill="var(--sh2)"/><rect x="22" y="84" width="76" height="76"/></g>${T(60,180,n(v.a)+' mm')}<path d="M140 110h42M172 100l10 10l-10 10" fill="none" stroke="var(--red)" stroke-width="3"/>${T(161,92,'unfold',14)}`;
+  [[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].forEach(([i,j],m)=>{const x=212+i*u,y=14+j*u;g+=R(x,y,u,u)+T(x+u/2,y+26,q,q.length>5?13:17)+T(x+u/2,y+43,'mm²',12);});
+  return wrap(`A cube unfolded into 6 square faces of ${q} square mm each`,g+T(240,222,`6 faces × ${q} mm² = ${n(c.S)} mm²`,19));}
+ if(c.k==='box'){const z=74/Math.max(v.a,v.b,v.c),p=[['top and bottom',v.a,v.b],['front and back',v.a,v.c],['two sides',v.b,v.c]];
+  return wrap('A block split into 3 pairs of faces',p.map(([l,w,h],i)=>{const x=80+i*160,W=Math.max(w*z,5),H=Math.max(h*z,5);return [52,134].map(y=>R(x-W/2,y-H/2,W,H)).join('')+T(x,188,l,14)+T(x,208,`2 × ${n(w*h)} mm²`,15);}).join('')+T(240,233,`Total = ${n(c.S)} mm²`,17));}
+ if(c.k==='cyl'){const w=PI*v.D,z=Math.min(230/w,130/v.L,130/v.D/2),r=v.D*z/2,W=w*z,H=Math.max(v.L*z,5);
+  return wrap('A cylinder split into two round ends and an unrolled side',[80-r-5,80+r+5].map(y=>`<circle cx="100" cy="${y}" r="${r}" ${F}/>`).join('')+R(330-W/2,80-H/2,W,H)+T(100,172,'two round ends',14)+T(100,193,n(PI*v.D**2/2)+' mm²')+T(330,172,'side, unrolled',14)+T(330,193,n(w*v.L)+' mm²')+T(240,226,`Total = ${n(c.S)} mm²`,18));}
+ return '';};
+const tx=(x,y,t,z=15)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="var(--deep)">${t}</text>`,ar='fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',bl='fill="var(--ballf)" stroke="var(--red)" stroke-width="3"',gr='fill="var(--sh1)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"',big=(l,g)=>`<svg class="net" viewBox="0 0 480 240" role="img" aria-label="${l}">${g}</svg>`;
+const same=c=>{const z=190/Math.max(...Object.values(c.v),c.dv),d3=c.dsv,g=$('shapeSvg').innerHTML.split('<circle cx="360"')[0];
+ return big('The particle and the ball that has the same surface divided by volume',`<g transform="translate(26 -8) scale(.72)">${g}</g><circle cx="360" cy="93" r="${d3*z*.36}" ${bl}/>${tx(120,186,'particle',14)+tx(120,206,`${n(c.S)} mm² ÷ ${n(c.V)} mm³`,14)+tx(120,228,`= ${n(c.S/c.V)} mm⁻¹`,17)+tx(360,186,`ball, ${n(d3)} mm wide`,14)+tx(360,206,`${n(PI*d3**2)} mm² ÷ ${n(PI*d3**3/6)} mm³`,14)+tx(360,228,`= ${n(6/d3)} mm⁻¹`,17)}`);};
+const seen=()=>big('A 2 mm cube seen from above is a square of 4 square mm, the same area as a circle 2.257 mm wide',`<g ${gr}><path d="M24 110l20 -20h60l-20 20z" style="fill:var(--ballf)"/><path d="M84 110l20 -20v60l-20 20z"/><path d="M24 110h60v60h-60z"/></g><path d="M64 46v34M55 71l9 9l9 -9M122 130h30M143 121l9 9l-9 9M274 130h30M295 121l9 9l-9 9" ${ar}/>${tx(64,34,'look down')+tx(54,192,'2 mm')}<rect x="174" y="90" width="80" height="80" ${gr}/>${tx(214,136,'4 mm²',17)+tx(214,192,'2 mm × 2 mm')}<circle cx="376" cy="130" r="45.1" ${bl}/>${tx(376,136,'4 mm²',17)}<path d="M331 190h90M331 184v12M421 184v12" ${ar}/>${tx(376,215,'2.257 mm')+tx(240,52,'same area, different shape',16)}`);
+const holes=()=>big('A 2 mm cube over three square holes: it passes 2.36 mm, just fits 2.00 mm and stays on 1.70 mm',[[2.36,'passes'],[2,'just fits'],[1.7,'stays on top']].map(([h,t],i)=>{const x=80+i*160,y=92,q=h*38/2;return `<path fill-rule="evenodd" d="M${x-64} ${y-64}h128v128h-128zM${x-q} ${y-q}v${2*q}h${2*q}v${-2*q}z" fill="var(--soft)"/><rect x="${x-38}" y="${y-38}" width="76" height="76" fill="var(--ballf)" stroke="var(--red)" stroke-width="3"/>${h<2?`<rect x="${x-q}" y="${y-q}" width="${2*q}" height="${2*q}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`:''}${tx(x,y+5,'2 mm',14)+tx(x,180,h.toFixed(2)+' mm hole')+tx(x,203,t,17)}`;}).join('')+tx(240,230,'seen from above',13));
+const sink=()=>big('A sand grain and a 0.05 mm ball both sink 45 mm in 20 seconds',`<rect x="112" y="24" width="256" height="200" fill="light-dark(#dcecf5,#1d3340)"/><path d="M112 8V224H368V8" fill="none" stroke="var(--soft)" stroke-width="4"/><path d="M114 62H366M114 188H366" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/><path d="M163 45l20 -6l17 10l4 19l-15 13l-24 -2l-11 -16z" ${gr}/><circle cx="296" cy="62" r="17" ${bl}/><path d="M182 92v84M173 167l9 9l9 -9M296 92v84M287 167l9 9l9 -9M90 62V188M82 62h16M82 188h16" ${ar}/>${tx(46,130,'45 mm',17)+tx(240,134,'20 s',19)+tx(182,212,'sand grain',14)+tx(296,212,'ball',14)+tx(424,58,'ball width',14)+tx(424,78,'0.05 mm',17)}`);
+const how={
+ V:c=>({t:`Volume, ${Vp}`,i:'How much material is in the particle?',s:[...vol[c.k](c.v),['Answer',`${Vp} = ${n(c.V)} mm³`]]}),
+ S:c=>({t:`Surface area, ${Sp}`,i:'How much “skin” covers the particle?',p:net(c),s:[...sur[c.k](c.v),['Answer',`${Sp} = ${n(c.S)} mm²`]]}),
+ dv:c=>({t:`Volume diameter, ${Dv}`,i:'Roll the particle into a ball like clay. How wide is the ball?',p:now(c.V),s:[['Start with the particle’s volume.',`${Vp} = ${n(c.V)} mm³`],['A ball’s volume is πd³/6. Make the two volumes equal.',`π${Dv}³ / 6 = ${n(c.V)}`],[`Rearrange to get ${Dv}³.`,`${Dv}³ = 6 × ${n(c.V)} / π = ${n(c.dv**3)}`],['Take the cube root.',`${Dv} = ${rt(n(c.dv**3),1)}`],['Answer',`${Dv} = ${n(c.dv)} mm`]]}),
+ ds:c=>({t:`Surface diameter, ${Ds}`,i:'Which ball has the same amount of skin as the particle?',p:net(c),s:[...sur[c.k](c.v),['So this is the particle’s surface.',`${Sp} = ${n(c.S)} mm²`],['A ball’s surface is πd². Make the two surfaces equal.',`π${Ds}² = ${n(c.S)}`],[`Rearrange to get ${Ds}².`,`${Ds}² = ${n(c.S)} / π = ${n(c.S/PI)}`],['Take the square root.',`${Ds} = ${rt(n(c.S/PI))}`],['Answer',`${Ds} = ${n(c.ds)} mm`]]}),
+ sv:c=>({t:`Specific surface, ${Sp}/${Vp}`,i:'How much skin does each 1 mm³ of material have? More skin means faster dissolving, drying and reaction.',s:[['Surface of the particle.',`${Sp} = ${n(c.S)} mm²`],['Volume of the particle.',`${Vp} = ${n(c.V)} mm³`],['Divide surface by volume.',`${n(c.S)} / ${n(c.V)}`],['Answer',`${n(c.S/c.V)} mm² per mm³ (mm⁻¹)`]]}),
+ dsv:c=>({t:`Surface–volume diameter, ${Dsv}`,i:'Which ball has the same skin for each mm³ as the particle?',p:same(c),s:[['Find the particle’s surface.',`${sur[c.k](c.v).at(-1)[1]} = ${n(c.S)} mm²`],['Find the particle’s volume.',`${vol[c.k](c.v).at(-1)[1]} = ${n(c.V)} mm³`],['Divide surface by volume.',`${n(c.S)} / ${n(c.V)} = ${n(c.S/c.V)} mm⁻¹`],['For a ball, surface ÷ volume is πd² ÷ (πd³/6).','= 6 / d'],['Make the two equal.',`6 / ${Dsv} = ${n(c.S/c.V)}`],['Rearrange.',`${Dsv} = 6 / ${n(c.S/c.V)}`],['Check with the table formula.',`${Dv}³ / ${Ds}² = ${n(c.dv**3)} / ${n(c.ds**2)}`],['Answer',`${Dsv} = ${n(c.dsv)} mm`]]}),
+ psi:c=>({t:'Sphericity, ψ',i:'How close is the particle to a ball? Compare the skin of a ball holding the same material with the skin of the particle.',p:now(),s:[['Find the ball with the same volume.',`${Dv} = ${n(c.dv)} mm`],['Find the skin of that ball.',`π${Dv}² = π × ${n(c.dv)}² = ${n(PI*c.dv**2)} mm²`],['Find the skin of the particle.',`${Sp} = ${n(c.S)} mm²`],['Divide: ball ÷ particle.',`ψ = ${n(PI*c.dv**2)} / ${n(c.S)}`],['Answer',`ψ = ${n(c.psi)}`],['What it means.',c.psi>0.9995?'It is a perfect ball: ψ = 1.':`The particle has ${n(1/c.psi)} times the skin of the ball.`]]}),
+ dp:()=>({t:`Projected-area diameter, ${Dp}`,ex:1,i:'Look down a microscope at the particle. Which circle covers the same area?',p:seen(),s:[['From above, a cube lying flat is a square.',`${Ap} = 2 × 2 = 4 mm²`],['A circle’s area is πd²/4. Make the two areas equal.',`π${Dp}² / 4 = 4`],['Rearrange.',`${Dp}² = 4 × 4 / π = ${n(16/PI)}`],['Take the square root.',`${Dp} = ${rt(n(16/PI))}`],['Answer',`${Dp} = ${n(Math.sqrt(16/PI))} mm`]]}),
+ dA:()=>({t:`Sieve diameter, ${s('d','A')}`,ex:1,i:'Which is the smallest square hole the particle can drop through?',p:pic('sieve'),s:[['Turn the particle so its smallest face meets the hole.','2 mm × 2 mm face'],['The hole must be just as wide as that face.','hole width = 2 mm'],['Real sieves come in fixed sizes, so you get a range.','passes 2.36 mm, stays on 1.70 mm'],['Answer',`${s('d','A')} = 2 mm`]]}),
+ df:()=>({t:`Free-falling diameter, ${s('d','f')}`,ex:'Example: a sand grain in water at 20 °C. Sand density 2650 kg/m³, water density 1000 kg/m³, water viscosity 0.001 Pa·s.',i:'Which ball, made of the same material, sinks at the same speed?',p:sink(),s:[['Let the grain sink and time it.','45 mm in 20 s'],['Find its speed.','45 / 20 = 2.25 mm/s = 0.00225 m/s'],['A tiny ball that sinks slowly follows Stokes’ law. You will derive it in Chapter 3.',`${s('d','f')} = ${rt(`18μu / [(ρ<sub>s</sub> − ρ)g]`)}`],['Top of the fraction: 18 × viscosity × speed.','18 × 0.001 × 0.00225 = 0.0000405'],['Bottom of the fraction: density difference × gravity.','(2650 − 1000) × 9.81 = 16 187'],['Divide, then take the square root.',`${rt('0.0000405 / 16 187')} = 0.00005 m`],['Answer',`${s('d','f')} = 0.05 mm`],['What it means.','This uneven grain sinks like a ball 0.05 mm wide.']]})};
+let shown=1;
+const draw=()=>{const li=[...d.querySelectorAll('li')];li.forEach((e,i)=>e.hidden=i>=shown);const done=shown>=li.length;d.querySelector('#popN').hidden=done;d.querySelector('#popA').hidden=done;};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(!b)return;
+ const k=b.dataset.how,fixed=['dp','dA','df','sv'].includes(k);
+ if(!fixed&&!cur){$('shapeTxt').textContent='Enter positive sizes first.';return;}
+ const h=k==='sv'?sieveHow(b):how[k](cur),from=fixed?(h.ex===1?'Example: a cube with 2 mm sides.':h.ex):'Using: '+shapes[cur.k].n.replace(/ \(.*/,'').toLowerCase()+', '+shapes[cur.k].d.map(q=>`${q[1].replace(' (mm)','')} = ${n(cur.v[q[0]])} mm`).join(', ')+'.';
+ d.innerHTML=`<div class="hd"><h3 id="popT">${h.t}</h3><button class="ghost" id="popX">Close</button></div><p class="idea">${h.i}</p>${h.p||''}${from?`<p class="note">${from}</p>`:''}<ol aria-live="polite">${h.s.map((x,i)=>`<li${x[0]==='Answer'?' class="end"':''}><b>${i+1}</b><div><strong>${x[0]}</strong><span class="m">${x[1]}</span></div></li>`).join('')}</ol><div class="row"><button id="popN" autofocus>Next step</button><button class="ghost" id="popA">Show all</button></div>${fixed?'':'<p class="note" style="margin:12px 0 0">Numbers are rounded on screen; the calculator keeps the full values.</p>'}`;
+ shown=1;draw();d.showModal();d.scrollTop=0;});
+d.addEventListener('click',e=>{if(e.target===d||e.target.id==='popX')d.close();
+ else if(e.target.id==='popN'){shown++;draw();d.querySelectorAll('li')[shown-1].scrollIntoView({block:'nearest'});if(!d.querySelector('#popN').hidden)d.querySelector('#popN').scrollIntoView({block:'nearest'});else d.querySelector('#popX').focus({preventScroll:true});}
+ else if(e.target.id==='popA'){shown=99;draw();d.querySelector('#popX').focus({preventScroll:true});}});}
+
+// sphericity list + game
+// [name, ψ, calculated?, what it is, where students meet it, sizes used]
+const sph=[
+ ['Football',1.00,1,'A ball: the same width in every direction.','Any sports pitch. In a plant: glass beads and ball-mill balls.','a perfect ball'],
+ ['Date',0.93,1,'A slightly stretched ball.','Every majlis table, next to the gahwa.','40 mm long, 20 mm wide'],
+ ['Catalyst pellet',0.874,1,'A small cylinder, as tall as it is wide.','Packed inside refinery reactors.','length = diameter'],
+ ['Rice grain',0.867,1,'A longer, thinner stretched ball.','Your lunch, and the vote at the start of this lecture.','6 mm long, 2.2 mm wide'],
+ ['Soft-drink can',0.846,1,'A cylinder, taller than it is wide.','Any baqala fridge.','66 mm wide, 115 mm tall'],
+ ['Rounded sand',0.83,0,'Sand grains with worn, smooth edges.','Wind and water round sand grains. Pick up a handful and look closely.'],
+ ['Sugar cube',0.806,1,'Six flat faces and sharp corners.','Next to your tea.','all sides equal'],
+ ['Coal dust',0.73,0,'Fine, uneven pieces of ground coal.','Burned as a powder in coal power stations and cement kilns.'],
+ ['Crushed glass',0.65,0,'Sharp, angular pieces.','Recycling plants crush bottles into this.'],
+ ['Raschig rings',0.58,0,'Short hollow tubes. Gas and liquid touch the inside and the outside.','Packed in towers that clean gases.'],
+ ['Coin',0.429,1,'A thin, flat disc.','Your pocket.','24 mm wide, 2 mm thick'],
+ ['Berl saddles',0.30,0,'Pieces shaped like a horse saddle, so they cannot stack tightly.','Packed in towers, like Raschig rings, but with more surface.'],
+ ['Mica flakes',0.28,0,'A mineral that peels into thin sheets.','The sparkle in some paints and make-up.'],
+ ['Regag bread',0.058,1,'A very wide, very thin disc: almost all skin.','Emirati breakfast. Being so thin, it cooks in about a minute.','300 mm wide, 1 mm thick']];
+const hints=Object.fromEntries(sph.map(s=>[s[0],s[3]]));
+const sphPic=(()=>{const K='stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+ const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${K} ${x}/>`,E=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${K} ${o}/>`,at=(x,y,r,g)=>`<g transform="translate(${x} ${y}) rotate(${r})">${g}</g>`;
+ const cyl=(w,h,f,t)=>P(`M${-w} ${-h}V${h}A${w} ${w*.32} 0 0 0 ${w} ${h}V${-h}`,f)+E(0,-h,w,w*.32,t);
+ const blob=(x,y,r,f,k,j)=>{const p=[];for(let i=0;i<k;i++){const a=i/k*6.283+j,q=r*(0.78+0.32*Math.abs(Math.sin(i*2.3+j*3)));p.push((x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1));}return P('M'+p.join('L')+'Z',f);};
+ const pent=[0,1,2,3,4].map(i=>{const a=-1.571+i*1.2566;return [Math.cos(a),Math.sin(a)];});
+ const ring=at(0,0,0,cyl(34,30,'#d9b48a','#e9cda8')+E(0,-30,21,6.5,'#7a5a3c'));
+ const sad='<path d="M-52 22C-50 -18 -26 -34 0 -8C26 -34 50 -18 52 22C40 2 22 2 0 24C-22 2 -40 2 -52 22Z" fill="#e6d3b8" '+K+'/><path d="M-52 22C-40 2 -22 2 0 24C22 2 40 2 52 22C36 16 20 22 0 40C-20 22 -36 16 -52 22Z" fill="#bfa27c" '+K+'/>';
+ return {
+ 'Football':E(120,78,58,58,'#fff')+P('M'+pent.map(q=>`${120+20*q[0]} ${78+20*q[1]}`).join('L')+'Z','#2b2626')+pent.map(q=>`<path d="M${120+20*q[0]} ${78+20*q[1]}L${120+41*q[0]} ${78+41*q[1]}" stroke="#2b2626" stroke-width="3"/>`).join('')+pent.map((q,i)=>{const a=-1.571+i*1.2566,c=(r,t)=>`${(120+r*Math.cos(a+t)).toFixed(1)} ${(78+r*Math.sin(a+t)).toFixed(1)}`;return `<path d="M${c(41,0)}L${c(49,.28)}L${c(57,.22)}A58 58 0 0 0 ${c(57,-.22)}L${c(49,-.28)}Z" fill="#2b2626"/><path d="M${c(49,.28)}L${c(49,.977)}" stroke="#2b2626" stroke-width="3"/>`;}).join(''),
+ 'Date':at(120,80,-14,E(0,0,78,39,'#7a3f1d')+'<path d="M-52 -12Q-10 -26 40 -16M-58 6Q0 -6 56 4M-44 20Q6 12 46 18" fill="none" stroke="#4d2410" stroke-width="3" stroke-linecap="round"/><path d="M-30 -24Q0 -32 26 -27" fill="none" stroke="#c98a5a" stroke-width="5" stroke-linecap="round"/>'+P('M-78 -9L-90 -12L-92 8L-78 9Q-70 0 -78 -9Z','#d9b56c')),
+ 'Catalyst pellet':at(70,88,0,cyl(28,24,'#b9b4ae','#dcd8d3'))+at(134,62,58,cyl(28,24,'#b9b4ae','#dcd8d3'))+at(186,104,-20,cyl(28,24,'#b9b4ae','#dcd8d3')),
+ 'Rice grain':[[70,48,20],[150,40,-25],[110,86,-6],[186,92,35],[58,118,-18],[140,124,12]].map(q=>at(...q,E(0,0,36,13.2,'#fbf4e2'))).join(''),
+ 'Soft-drink can':at(120,78,0,P('M-32 -50V50A32 8 0 0 0 32 50V-50Z','#BE403E')+P('M-32 -50L-27 -60H27L32 -50A32 8 0 0 1 -32 -50Z','#c9c9c9')+E(0,-60,27,6,'#e8e8e8')+'<path d="M-32 -8Q0 14 32 -14V10Q0 36 -32 16Z" fill="#fff"/><path d="M-20 -36V48" stroke="#e58f8d" stroke-width="5" stroke-linecap="round"/><ellipse cx="4" cy="-60" rx="8" ry="2.5" fill="#777"/>'),
+ 'Rounded sand':[[50,48,24],[104,42,21],[160,50,26],[206,94,21],[78,100,27],[138,104,24],[188,38,14],[30,106,16]].map((q,i)=>E(q[0],q[1],q[2],q[2]*.82,['#e3c08a','#d8ad70','#edd2a4'][i%3],`transform="rotate(${i*37%90} ${q[0]} ${q[1]})"`)).join(''),
+ 'Sugar cube':P('M70 56l26 -26h74l-26 26z','#fff')+P('M144 56l26 -26v74l-26 26z','#d9c8c5')+P('M70 56h74v74h-74z','#f6efec')+'<g fill="#c9b3b0">'+Array.from({length:60},(_,i)=>`<circle cx="${74+(i*29)%67}" cy="${60+(i*47)%67}" r="1.5"/>`).join('')+'</g>',
+ 'Coal dust':[[40,44,20],[86,36,15],[130,50,23],[180,40,17],[214,78,15],[62,92,24],[108,104,17],[154,100,22],[198,118,16],[28,122,13]].map((q,i)=>blob(...q,['#3a3638','#4b4648','#2a2728'][i%3],7,i)).join('').replaceAll('var(--ink)','#8a8385'),
+ 'Crushed glass':['M30 60L72 22L86 74Z','M96 30L150 18L128 66L104 58Z','M160 62L214 34L206 88Z','M40 92L96 84L74 134Z','M108 82L156 76L170 126L122 118Z','M182 104L222 100L200 136Z'].map(q=>P(q,'#a9dccb')).join('')+'<path d="M50 56L70 34M112 36L138 28M180 60L204 46M60 98L84 94M122 90L148 86" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ 'Raschig rings':at(62,84,0,ring)+at(176,86,0,ring)+at(119,62,74,ring),
+ 'Coin':P('M50 72V86A70 42 0 0 0 190 86V72','#a9a9a9')+E(120,72,70,42,'#dcdcdc')+`<ellipse cx="120" cy="72" rx="58" ry="33" fill="none" stroke="#8d8d8d" stroke-width="2"/><text x="120" y="86" text-anchor="middle" font-size="40" font-weight="800" fill="#6d6d6d" font-family="Inter,Arial">1</text>`,
+ 'Berl saddles':at(72,56,-12,sad)+at(166,92,10,sad),
+ 'Mica flakes':[0,1,2,3,4].map(i=>P(`M${34+i*5} ${118-i*15}L${92+i*5} ${92-i*15}L${194+i*5} ${98-i*15}L${146+i*5} ${126-i*15}Z`,['#d8c9a0','#e8dcb9'][i%2],'fill-opacity=".92"')).join(''),
+ 'Regag bread':E(120,80,104,46,'#b98542')+E(120,77,104,46,'#f0d3a0')+[[60,70,9],[92,52,6],[120,84,11],[150,58,8],[182,80,9],[90,98,7],[148,104,8],[38,82,5],[116,60,5],[170,98,5]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="${q[2]}" ry="${q[2]*.5}" fill="#b5702d" opacity=".75"/>`).join('')};})();
+$('sphList').innerHTML=sph.map((s,i)=>`<button type="button" class="sph${s[2]?' calcd':''}" data-ptc="${i}" aria-haspopup="dialog"><span>${s[0]}</span><div class="bar"><i style="width:${s[1]*100}%"></i></div><b>${s[1].toFixed(2)}</b><span class="go">›</span></button>`).join('');
+function showPtc(i){const s=sph[i],d=$('pop'),t=1/s[1];
+ d.innerHTML=`<div class="hd"><h3 id="popT">${s[0]}</h3><button class="ghost" id="popX">Close</button></div><p class="idea">${s[3]}</p><svg class="ptc" viewBox="0 0 240 150" role="img" aria-label="Drawing: ${s[0]}">${sphPic[s[0]]}</svg><div class="psi">ψ = ${s[1].toFixed(2)}</div><ul class="facts2"><li><b>What it means:</b> ${s[1]===1?'this is the ball, so it has the least skin possible.':`it has about ${t<10?t.toFixed(1):t.toFixed(0)} times the skin of a ball made from the same amount of material.`}</li><li><b>Where you see it:</b> ${s[4]}</li><li><b>Where ψ comes from:</b> ${s[2]?`calculated for a simple shape (${s[5]}).`:'measured value, from the table in the course notes (Perry’s Handbook).'}</li></ul><div class="row"><button class="ghost" data-ptc="${(i+sph.length-1)%sph.length}">Previous</button><button data-ptc="${(i+1)%sph.length}">Next particle</button></div>`;
+ if(!d.open)d.showModal();d.scrollTop=0;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ptc]');if(b)showPtc(+b.dataset.ptc);});
+let order=sph.map((_,i)=>i).sort(()=>Math.random()-0.5),gi=0;
+function showG(){const s=sph[order[gi]];$('gName').textContent=s[0];$('gHint').textContent=hints[s[0]]||'';$('gMsg').textContent='';}
+$('guess').addEventListener('input',()=>$('gVal').textContent=(+$('guess').value).toFixed(2));
+$('gCheck').addEventListener('click',()=>{const s=sph[order[gi]],g=+$('guess').value,err=Math.abs(g-s[1]);$('gMsg').textContent=`Actual ψ = ${s[1].toFixed(2)}. You were ${err<0.05?'spot on':err<0.15?'close':'off'} by ${err.toFixed(2)}.`;$('gMsg').style.color=err<0.15?'var(--ok)':'var(--bad)';});
+$('gNext').addEventListener('click',()=>{gi=(gi+1)%order.length;showG();});
+showG();
+
+// measurement ranges (log scale, µm)
+const lo=-3,hi=5;const X=um=>(Math.log10(um)-lo)/(hi-lo)*100;
+$('axis').innerHTML=[['1 nm',0.001],['0.1 µm',0.1],['10 µm',10],['1 mm',1000],['100 mm',100000]].map((t,i,a)=>`<span style="left:${X(t[1])}%;${i===0?'transform:none':i===a.length-1?'transform:translateX(-100%)':''}">${t[0]}</span>`).join('');
+// [name, from µm, to µm, range text, idea, size it gives, everyday example, centrifuge from]
+const rngs=[['Sieving',38,76000,'38 µm to 76 mm','Shake the powder through screens with smaller and smaller holes. Each screen stops the grains that are too big.','sieve diameter, d<sub>A</sub>','Sifting flour in the kitchen.'],
+ ['Light microscope',1,100,'1 to 100 µm','Look at the grains through a lens and measure the area you see.','projected-area diameter, d<sub>p</sub>','A school biology microscope.'],
+ ['Electron microscope',0.001,1,'1 nm to 1 µm','Use electrons in place of light. Electrons can show much smaller things than light can.','projected-area diameter, d<sub>p</sub>','The close-up pictures of viruses in the news.'],
+ ['Settling in a liquid',1,100,'1 to 100 µm','Let the grains sink and time them. Big grains sink faster than small ones.','free-falling diameter, d<sub>f</sub>','Muddy water slowly turning clear in a glass.',0.05],
+ ['Laser diffraction',0.1,600,'0.1 to 600 µm','Shine a laser through the grains. Small grains spread the light wide; big grains spread it only a little.','a size based on volume','The ring of light around a street lamp in fog.'],
+ ['Light scattering (PCS)',0.001,2,'1 nm to 2 µm','Tiny grains jiggle in a liquid, and small ones jiggle faster. A laser measures how fast they move.','the ball that jiggles at the same speed','Dust dancing in a beam of sunlight looks similar.']];
+$('ranges').innerHTML=rngs.map((r,i)=>{const a=X(r[1]),b=X(r[2]),c=r[7]?X(r[7]):0;return `<button type="button" class="rng" data-mth="${i}" aria-haspopup="dialog"><span><b>${r[0]} ›</b><small>${r[3]}</small></span><span class="track">${c?`<i class="lt" style="left:${c}%;width:${a-c+1}%"></i>`:''}<i style="left:${a}%;width:${b-a}%"></i></span></button>`;}).join('');
+const picks=[['Virus',0.1,'0.1 µm'],['Bacteria',1,'1 µm'],['Hair (width)',70,'70 µm'],['Gahwa grain',1000,'1 mm'],['Date',20000,'20 mm wide']];
+$('pick').innerHTML=picks.map((p,i)=>`<button type="button" aria-pressed="false" data-pk="${i}">${p[0]}<small>${p[2]}</small></button>`).join('');
+$('quizm').innerHTML=rngs.map((r,i)=>`<button type="button" aria-pressed="false" data-qm="${i}">${r[0]}</button>`).join('');
+let pk=-1;const canM=(r,u)=>u>=(r[7]||r[1])&&u<=r[2];
+const clearM=()=>{$('quizm').querySelectorAll('button').forEach(b=>b.className='');$('ranges').querySelectorAll('.rng').forEach(r=>{r.classList.remove('yes','no');r.querySelector('u')?.remove();});$('pickMsg').textContent='';};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;pk=+b.dataset.pk;
+ $('pick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));clearM();$('quizm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ $('pickAsk').textContent=`2. ${picks[pk][0]}, ${picks[pk][2]}. Tap every method that works, then check. Use the chart above.`;$('pickQ').hidden=false;});
+$('quizm').addEventListener('click',e=>{const b=e.target.closest('[data-qm]');if(!b)return;clearM();b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
+$('pickCheck').addEventListener('click',()=>{const u=picks[pk][1];clearM();let ok=0,all=0,bad=0;
+ $('quizm').querySelectorAll('button').forEach((b,i)=>{const yes=canM(rngs[i],u),on=b.getAttribute('aria-pressed')==='true';if(yes)all++;if(yes&&on)ok++;if(on&&!yes)bad++;b.className=on?(yes?'good':'badc'):(yes?'miss':'');
+  const row=$('ranges').children[i];row.classList.add(yes?'yes':'no');row.querySelector('.track').insertAdjacentHTML('beforeend',`<u style="left:${X(u)}%"></u>`);});
+ const m=$('pickMsg');m.textContent=(ok===all&&!bad?'All correct!':`You found ${ok} of ${all}.${ok<all?' Dashed green: missed.':''}${bad?' Red: outside its range.':''}`)+(u<1?' Settling works here only with a centrifuge.':'');m.style.color=ok===all&&!bad?'var(--ok)':'var(--ink)';});
+// units
+const units=[['Millimetre, mm','Big enough to measure with a ruler.',['<b>Remember:</b> 10 mm = 1 cm, and 1000 mm = 1 m.','<b>Use it for:</b> gravel, dates, coffee beans.']],
+ ['Mesh','Count the holes in one inch of the sieve. One inch is 25.4 mm.',['<b>Remember:</b> a higher mesh number means smaller holes.','<b>Examples:</b> 14 mesh has 1.40 mm holes, 40 mesh has 0.425 mm holes, and 100 mesh has 0.150 mm holes.','<b>Use it for:</b> sand, sugar, gahwa grounds.']],
+ ['Micrometre, µm, and nanometre, nm','Too small for a ruler. Compare it with one hair.',['<b>Remember:</b> 1 mm = 1000 µm, and 1 µm = 1000 nm.','<b>Compare:</b> a hair is about 70 µm wide, bacteria about 1 µm, and a virus about 0.1 µm, which is 100 nm.','<b>Use it for:</b> cement, dust, pigments.']],
+ ['Square metres per gram, m²/g','The grains are too small to measure one by one, so we measure the total skin of 1 gram.',['<b>Picture it:</b> 1 gram of activated carbon has about 1000 m² of skin, most of it inside tiny holes. That is about 4 tennis courts.','<b>Remember:</b> more m²/g means finer grains or more tiny holes.','<b>Use it for:</b> activated carbon in water filters, and catalysts.']]];
+const unitPic=(()=>{const t=(x,y,s,z=11)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="var(--deep)">${s}</text>`,I='stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"',R='stroke="var(--red)" stroke-width="2.5" fill="none" stroke-linecap="round"';
+ const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const grid=(x,n)=>`<rect x="${x}" y="22" width="80" height="80" fill="var(--bg)" stroke="var(--ink)" stroke-width="${n<6?5:3}"/>`+seq(n-1,i=>{const q=(i+1)*80/n,w=n<6?5:3;return `<path d="M${x+q} 22v80M${x} ${22+q}h80" stroke="var(--ink)" stroke-width="${w}"/>`;})+`<path d="M${x} 114h80M${x} 110v8M${x+80} 110v8" ${R}/>`+t(x+40,130,'1 inch')+t(x+40,144,n+' mesh',12);
+ const court=(x,y)=>`<rect x="${x}" y="${y}" width="62" height="38" fill="#4f8f6b" stroke="#fff" stroke-width="2"/><path d="M${x+31} ${y-2}v42M${x} ${y+6}h62M${x} ${y+32}h62M${x+15} ${y+6}v26M${x+47} ${y+6}v26M${x+15} ${y+19}h32" stroke="#fff" stroke-width="1.5"/>`;
+ return [
+ `<ellipse cx="100" cy="50" rx="80" ry="36" fill="#7a3f1d" ${I}/><path d="M44 40Q90 24 150 38M38 56Q100 44 160 58" fill="none" stroke="#4d2410" stroke-width="2.5" stroke-linecap="round"/><rect x="12" y="96" width="216" height="38" rx="3" fill="#f2dc9b" ${I}/>${seq(51,i=>`<path d="M${20+i*4} 96v${i%10?i%5?7:11:16}" stroke="#3b2f12" stroke-width="1"/>`)}${seq(6,i=>`<text x="${20+i*40}" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#3b2f12" font-family="Inter,Arial">${i*10}</text>`)}<path d="M20 50V94M180 50V94" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 4"/>${t(206,50,'40 mm',12)}${t(206,90,'ruler, mm',10)}`,
+ grid(24,4)+grid(136,10),
+ `<circle cx="66" cy="66" r="49" fill="#6b4a35" ${I}/><circle cx="66" cy="66" r="40" fill="none" stroke="#8d6a50" stroke-width="2"/><circle cx="152" cy="66" r="7" fill="#b9b4ae" ${I}/><circle cx="208" cy="66" r=".9" fill="var(--red)"/><circle cx="208" cy="66" r="9" ${R} stroke-dasharray="3 4"/>${t(66,132,'hair')}${t(66,146,'70 µm',12)}${t(148,132,'cement')}${t(148,146,'10 µm',12)}${t(208,132,'bacteria')}${t(208,146,'1 µm',12)}`,
+ `<path d="M14 92Q44 44 74 92Z" fill="#2b2829" stroke="#8a8385" stroke-width="2"/>${t(44,112,'1 gram')}${t(44,126,'carbon')}${t(92,84,'=',20)}${court(108,28)}${court(174,28)}${court(108,74)}${court(174,74)}${t(172,132,'about 1000 m² of skin',12)}`];})();
+function showUnit(i){const u=units[i],d=$('pop');
+ d.innerHTML=`<div class="hd"><h3 id="popT">${u[0]}</h3><button class="ghost" id="popX">Close</button></div><p class="idea">${u[1]}</p><svg class="ptc" viewBox="0 0 240 150" role="img" aria-label="Drawing of the size of ${u[0]}">${unitPic[i]}</svg><ul class="facts2">${u[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><button class="ghost" data-unit="${(i+3)%4}">Previous</button><button data-unit="${(i+1)%4}">Next unit</button></div>`;
+ if(!d.open)d.showModal();d.scrollTop=0;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-unit]');if(b)showUnit(+b.dataset.unit);});
+const mthPic=(()=>{const R='stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"',I='stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"',S='fill="#e3c08a" '+I,t=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" font-weight="700" font-family="Inter,Arial" fill="var(--deep)">${s}</text>`,c=(x,y,r,f=S)=>`<circle cx="${x}" cy="${y}" r="${r}" ${f}/>`,W='fill="light-dark(#dcecf5,#1d3340)"';
+ const scr=(y,g)=>`<path d="M62 ${y}H178" stroke="var(--ink)" stroke-width="4" stroke-dasharray="${g}"/>`,fan=(y,k)=>[-1,0,1].map(q=>`<path d="M118 ${y}L206 ${y+q*k}" ${R}/>`).join('');
+ return [
+ `<path d="M60 14V136H180V14" fill="none" ${I}/>${scr(50,'6 16')}${scr(90,'6 9')}${c(86,36,11)}${c(114,36,12)}${c(146,37,11)}${c(80,81,6)}${c(102,80,7)}${c(128,81,6)}${c(154,80,7)}${[74,84,95,106,118,130,141,152,164].map(x=>c(x,130,3)).join('')}${t(188,48,'big','start')}${t(188,88,'medium','start')}${t(188,130,'small','start')}`,
+ `<circle cx="120" cy="75" r="62" fill="var(--bg)" ${I}/>${c(92,56,15)}${c(146,42,10)}${c(144,88,18)}${c(98,106,9)}<path d="M126 88H162M126 82v12M162 82v12" ${R}/>${t(140,120,'25 µm')}`,
+ `<rect x="98" y="8" width="44" height="22" rx="3" fill="var(--soft)"/><path d="M120 32L88 112M120 32V112M120 32L152 112" ${R} stroke-dasharray="5 5"/><rect x="48" y="118" width="144" height="8" fill="var(--soft)"/>${c(92,112,5)}${c(112,113,4)}${c(134,112,5)}${c(152,113,4)}${t(166,24,'electrons','start')}${t(120,144,'very small grains')}`,
+ `<rect x="62" y="30" width="116" height="108" ${W}/><path d="M62 12V138H178V12" fill="none" ${I}/>${c(92,84,13)}${c(148,46,5)}<path d="M92 102v24M84 118l8 8l8 -8M148 55v10M142 60l6 6l6 -6" ${R}/>${t(54,82,'big:','end')}${t(54,96,'fast','end')}${t(186,46,'small:','start')}${t(186,60,'slow','start')}`,
+ `<path d="M20 42H96M20 108H96" stroke="var(--red)" stroke-width="4"/>${c(108,42,5)}${c(108,108,15)}${fan(42,28)}${[-1,0,1].map(q=>`<path d="M126 108L206 ${108+q*9}" ${R}/>`).join('')}<path d="M210 8V142" stroke="var(--ink)" stroke-width="5"/>${t(30,32,'laser','start')}${t(60,66,'small: wide')}${t(60,140,'big: narrow')}`,
+ `<rect x="54" y="20" width="132" height="112" ${W} ${I}/>${c(92,62,4)}${c(146,90,11)}<path d="M92 62l12 -14l8 20l14 -24l6 18l16 -8" ${R} stroke-width="2"/><path d="M146 106l5 8l-9 4l6 6" ${R} stroke-width="2"/>${t(92,38,'small: fast')}${t(96,108,'big: slow')}`];})();
+function showMth(i){const r=rngs[i],d=$('pop');
+ d.innerHTML=`<div class="hd"><h3 id="popT">${r[0]}</h3><button class="ghost" id="popX">Close</button></div><p class="idea">${r[4]}</p><svg class="ptc" viewBox="0 0 240 150" role="img" aria-label="Drawing of ${r[0].toLowerCase()}">${mthPic[i]}</svg><ul class="facts2"><li><b>Measures:</b> ${r[3]}${r[7]?', or down to 0.05 µm with a centrifuge, which spins the sample to make tiny grains sink faster':''}</li><li><b>Size it gives:</b> ${r[5]}</li><li><b>Think of:</b> ${r[6]}</li></ul><div class="row"><button class="ghost" data-mth="${(i+rngs.length-1)%rngs.length}">Previous</button><button data-mth="${(i+1)%rngs.length}">Next method</button></div>`;
+ if(!d.open)d.showModal();d.scrollTop=0;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mth]');if(b)showMth(+b.dataset.mth);});
+
+// sieve tool
+const sv={mesh:['14','16','18','20','30','40','50','70','100','140','Pan'],ap:[1.4,1.18,1.0,0.85,0.6,0.425,0.3,0.212,0.15,0.106,null],base:[0,9.12,32.12,39.82,235.42,89.14,54.42,22.02,7.22,1.22,0.50]};
+let mass=sv.base.slice();
+function sieveTable(){$('sieveBody').innerHTML=sv.mesh.map((m,i)=>`<tr><td>${m}</td><td class="n">${sv.ap[i]==null?'—':sv.ap[i].toFixed(3)}</td><td class="n"><input id="sm${i}" type="number" min="0" step="0.01" value="${mass[i]}" inputmode="decimal" aria-label="Mass on ${m} mesh"></td><td class="n"><button type="button" class="cellb" id="sp${i}" data-how="sv" data-w="p" data-i="${i}" aria-haspopup="dialog"></button></td>${sv.ap[i]==null?`<td class="n" id="su${i}"></td>`:`<td class="n"><button type="button" class="cellb" id="su${i}" data-how="sv" data-w="u" data-i="${i}" aria-haspopup="dialog"></button></td>`}</tr>`).join('');}
+function sieveCalc(){
+  const M=mass.reduce((a,b)=>a+b,0);$('sieveTot').textContent=`Total ${M.toFixed(2)} g`;
+  let run=0;const pts=[];
+  mass.forEach((m,i)=>{const p=M>0?m/M*100:0;run+=p;$('sp'+i).textContent=p.toFixed(2);if(sv.ap[i]!=null){const u=100-run;$('su'+i).textContent=u.toFixed(2);pts.push([sv.ap[i],u]);}else $('su'+i).textContent='';});
+  const bands=[];for(let i=1;i<sv.mesh.length;i++){const avg=sv.ap[i]==null?sv.ap[i-1]/2:(sv.ap[i-1]+sv.ap[i])/2;bands.push([sv.ap[i]==null?`under ${sv.ap[i-1]} mm`:`${sv.ap[i]} to ${sv.ap[i-1]} mm`,avg,M>0?mass[i]/M:0]);}
+  const mx=Math.max(...bands.map(b=>b[2]),1e-9);
+  $('diff').innerHTML=bands.map((b,i)=>`<button type="button" class="diff${b[2]===mx?' top':''}" data-how="sv" data-w="d" data-i="${i+1}" aria-haspopup="dialog"><span>${b[0]}</span><span class="bar" style="display:block"><i style="width:${b[2]/mx*100}%"></i></span><b>${(b[2]*100).toFixed(1)} %</b></button>`).join('');
+  {const b=bands.find(q=>q[2]===mx);$('diffTxt').textContent=b?`The longest bar is ${b[0]}, with ${(b[2]*100).toFixed(1)} % of the mass. So the most common size group is around ${b[1].toFixed(3)} mm.`:'';}
+  sieveCum=pts;drawCum();
+}
+let sieveCum=[];
+function median(pts){for(let i=0;i<pts.length-1;i++){const [d1,c1]=pts[i],[d2,c2]=pts[i+1];if(c1>=50&&c2<=50&&c1!==c2)return d2+(50-c2)/(c1-c2)*(d1-d2);}return NaN;}
+function drawCum(){
+  const svg=$('cum'),W=svg.clientWidth||600,H=340,L=44,R=14,T=34,B=44;const xm=1.5;
+  const x=d=>L+d/xm*(W-L-R),y=c=>T+(100-c)/100*(H-T-B);
+  const pts=sieveCum.slice().sort((a,b)=>a[0]-b[0]);
+  const under=pts.map(p=>`${x(p[0])},${y(p[1])}`).join(' '),over=pts.map(p=>`${x(p[0])},${y(100-p[1])}`).join(' ');
+  const md=median(sieveCum);$('median').textContent=Number.isFinite(md)?md.toFixed(3)+' mm':'–';
+  let g=`<g font-family="Inter,Arial" font-size="13" fill="var(--soft)">`;
+  for(const c of [0,50,100])g+=`<line x1="${L}" x2="${W-R}" y1="${y(c)}" y2="${y(c)}" stroke="var(--line)"/><text x="${L-8}" y="${y(c)+4}" text-anchor="end">${c}</text>`;
+  for(let d=0;d<=1.5;d+=0.25)g+=`<text x="${x(d)}" y="${H-B+18}" text-anchor="middle">${d.toFixed(2)}</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">Screen opening (mm)</text></g>`;
+  g+=`<polyline points="${under}" fill="none" stroke="var(--red)" stroke-width="3.5"/><polyline points="${over}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 6"/>`;
+  const tl=(a,b,s,c,k='middle')=>`<text x="${a}" y="${b}" text-anchor="${k}" font-size="14" font-weight="700" font-family="Inter,Arial" fill="${c}">${s}</text>`,num=(a,b,s)=>`<circle cx="${a}" cy="${b}" r="11" fill="var(--deep)"/>`+tl(a,b+5,s,'var(--bg)');
+  g+=tl(4,16,'% of the mass','var(--soft)','start')+tl(x(1.2),y(84),'% smaller','var(--red)')+tl(x(1.2),y(14),'% bigger','var(--ink)');
+  if(Number.isFinite(md))g+=`<path d="M${L} ${y(50)}H${x(md)}V${y(0)}" fill="none" stroke="var(--deep)" stroke-dasharray="5 4" stroke-width="2.5"/><circle cx="${x(md)}" cy="${y(50)}" r="6" fill="var(--deep)"/>`+num(L+14,y(50),1)+num((L+14+x(md))/2,y(50),2)+num(x(md),y(20),3);
+  const cd=+$('cutR').value,q=pts.findIndex(p=>p[0]>=cd),cu=q<0?100:q===0?pts[0][1]:pts[q-1][1]+(cd-pts[q-1][0])/(pts[q][0]-pts[q-1][0])*(pts[q][1]-pts[q-1][1]);
+  g+=`<line x1="${x(cd)}" x2="${x(cd)}" y1="${y(100)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x(cd)}" cy="${y(cu)}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(cd)}" cy="${y(100-cu)}" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+  $('cutTxt').innerHTML=`At <b>${cd.toFixed(2)} mm</b>: <b style="color:var(--red)">${cu.toFixed(1)} %</b> of the mass is smaller, and <b>${(100-cu).toFixed(1)} %</b> is bigger.`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+{const t=(x,y,s,z=13,f='var(--deep)')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="${f}">${s}</text>`,v=(l,g)=>`<svg viewBox="0 0 340 180" role="img" aria-label="${l}">${g}</svg>`;
+$('medA').innerHTML=v('Five students in order of height; the middle one, 168 cm, is the median',[155,160,168,175,182].map((h,i)=>{const x=50+i*60,H=(h-110)*1.45,y=146-H,m=i===2,c=m?'var(--red)':'var(--soft)';return `<circle cx="${x}" cy="${y+11}" r="11" fill="${c}"/><path d="M${x-15} 146V${y+40}a15 15 0 0 1 30 0V146Z" fill="${c}"/>${t(x,164,h+' cm',12)}`;}).join('')+t(170,22,'median',15)+'<path d="M170 28v24M163 46l7 7l7 -7" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>');
+const R=[9,9,9.5,10,10,10.5,11,11,11.5,12,12,12.5,13,13],c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#c98f55" stroke="var(--ink)" stroke-width="1.5"/>`;
+$('medB').innerHTML=v('Fourteen small grains weigh 245.5 g, the same as three big grains',R.map((r,k)=>c(22+(k>>1)*27,(k%2?118:118-28)-r+13,r)).join('')+c(230,114.5,16.5)+c(267,112.5,18.5)+c(308,110.5,20.5)+`<path d="M8 133H332" stroke="var(--ink)" stroke-width="3"/><path d="M207 40V146" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 5"/>`+t(207,30,'median, D50',15)+t(104,154,'245.5 g',15)+t(104,171,'smaller')+t(270,154,'245.5 g',15)+t(270,171,'bigger'));}
+{const t=(x,y,s,z=12,f='var(--deep)')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="${f}">${s}</text>`,k=300/491,a=174.52*k,b=235.42*k,e=81.06*k,m=20+245.5*k;
+$('medC').innerHTML=`<svg viewBox="0 0 340 138" role="img" aria-label="491 g of powder as one bar: 174.5 g under 0.60 mm, 235.4 g from 0.60 to 0.85 mm, 81.1 g over 0.85 mm. Half the mass, 245.5 g, falls inside the middle group.">${[[20,a,'#e6c79c','174.5 g','under 0.60 mm'],[20+a,b,'#c98f55','235.4 g','0.60 to 0.85 mm'],[20+a+b,e,'#8a5a33','81.1 g','over 0.85 mm']].map(([x,w,c,g,l],i)=>`<rect x="${x}" y="46" width="${w}" height="46" fill="${c}" stroke="var(--ink)" stroke-width="2"/>${t(x+w/2+(i===1?18:0),74,g,13,i===2?'#fff':'#2b1a0d')}${t(x+w/2,110,l,11)}`).join('')}<path d="M${m} 36V98" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 4"/>${t(m,16,'half the mass: 245.5 g',13)}${t(m,31,'median is here',12)}${t(50,130,'small',11)}${t(290,130,'big',11)}<path d="M76 126H268M261 121l7 5l-7 5" fill="none" stroke="var(--soft)" stroke-width="2"/></svg>`;}
+$('stack').innerHTML=(()=>{const t=(x,y,s,z=13,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="var(--deep)">${s}</text>`,I='stroke="var(--ink)" stroke-width="2"';
+ const L=[['14 mesh','1.40 mm',[9,9],'9 13'],['20 mesh','0.85 mm',[7,7,7,7],'7 9'],['40 mesh','0.425 mm',[5,5,5,5,5,5],'5 6'],['100 mesh','0.15 mm',[3,3,3,3,3,3,3],'3 3'],['pan','no holes',[1.6,1.6,1.6,1.6,1.6],'']];
+ return t(105,16,'pour in, then shake',13,'middle')+L.map((l,i)=>{const y=26+i*44;return `<path d="M30 ${y}V${y+38}M180 ${y}V${y+38}" ${I} stroke-linecap="round"/><path d="M30 ${y+36}H180" stroke="var(--ink)" stroke-width="5"${l[3]?` stroke-dasharray="${l[3]}"`:''}/>`+l[2].map((r,k)=>`<circle cx="${105+(k-(l[2].length-1)/2)*(r*2+5)}" cy="${y+33-r}" r="${r}" fill="#c98f55" stroke="var(--ink)" stroke-width="1.2"/>`).join('')+t(194,y+20,l[0],14)+t(194,y+36,l[1],12);}).join('');})();
+function sieveHow(b){const w=b.dataset.w,i=+b.dataset.i,M=mass.reduce((a,c)=>a+c,0),g=x=>x.toFixed(2),pc=mass.map(m=>m/M*100);
+ if(!(M>0))return {t:'Sieve analysis',i:'Enter some masses first.',s:[['The table is empty.','Total = 0 g']]};
+ const nm=i<10?sv.mesh[i]+' mesh':'the pan',ap=sv.ap[i]?.toFixed(3);
+ if(w==='d'){const lo=sv.ap[i],hi=sv.ap[i-1],x=mass[i]/M;return {t:lo==null?`Grains under ${hi} mm`:`Grains from ${lo} to ${hi} mm`,i:'How much of the powder is in this size group?',s:[['These grains fell through one sieve and stopped on the next.',lo==null?`passed ${hi} mm, stopped in the pan`:`passed ${hi} mm, stopped on ${lo} mm`],[lo==null?'The pan has no holes, so use half of the last hole size.':'Use the middle of the two hole sizes as their size.',lo==null?`${hi} / 2 = ${(hi/2).toFixed(3)} mm`:`(${hi} + ${lo}) / 2 = ${((hi+lo)/2).toFixed(3)} mm`],['Divide their mass by the total mass.',`${g(mass[i])} / ${g(M)} = ${x.toFixed(3)}`],['Answer',`${x.toFixed(3)} of the mass, or ${(x*100).toFixed(1)} %`]]};}
+ if(w==='p')return {t:`% retained on ${nm}`,i:'Out of every 100 g of powder, how many grams stayed here?',s:[['Mass that stayed here.',`${g(mass[i])} g`],['Add all the masses to get the total.',`${g(M)} g`],['Divide by the total, then multiply by 100.',`${g(mass[i])} / ${g(M)} × 100`],['Answer',`${g(pc[i])} %`],['What it means.',i===0?`${g(pc[0])} % of the mass is bigger than ${ap} mm.`:i===10?'This part passed every sieve, so it is the finest powder.':`${g(pc[i])} % of the mass is between ${ap} and ${sv.ap[i-1].toFixed(3)} mm.`]]};
+ if(w==='u'){const up=pc.slice(0,i+1),o=up.reduce((a,c)=>a+c,0);return {t:`% under ${ap} mm`,i:`How much of the powder is smaller than the ${nm} holes?`,s:[['Add the % retained on this sieve and every sieve above it. These grains are too big.',`${up.map(g).join(' + ')} = ${g(o)} %`],['Everything else fell through, so subtract from 100.',`100 − ${g(o)}`],['Answer',`${g(100-o)} %`],['What it means.',`${g(100-o)} % of the mass is smaller than ${ap} mm.`]]};}
+ const k=sieveCum.findIndex((p,q)=>q<sieveCum.length-1&&p[1]>=50&&sieveCum[q+1][1]<=50&&p[1]!==sieveCum[q+1][1]);
+ if(k<0)return {t:'Median size',i:'Half of the mass is bigger, half is smaller.',s:[['Find where “% under” reaches 50.','It is outside these sieves, so we cannot read it']]};
+ const [D,U]=sieveCum[k],[d,u]=sieveCum[k+1],f1=(50-u)/(U-u);
+ return {t:'Median size',i:'Half of the mass is bigger than this size, and half is smaller. So we look for 50 % in the “% under” column.',s:[['Find the two sieves on each side of 50 %.',`${D.toFixed(3)} mm: ${g(U)} %<br>${d.toFixed(3)} mm: ${g(u)} %`],['How far is 50 between them? Start from the smaller one.',`(50 − ${g(u)}) / (${g(U)} − ${g(u)}) = ${f1.toFixed(3)}`],['Go the same fraction of the way between the two hole sizes.',`${f1.toFixed(3)} × (${D.toFixed(3)} − ${d.toFixed(3)}) = ${(f1*(D-d)).toFixed(3)} mm`],['Add it to the smaller hole.',`${d.toFixed(3)} + ${(f1*(D-d)).toFixed(3)}`],['Answer',`median = ${(d+f1*(D-d)).toFixed(3)} mm`]]};}
+sieveTable();sieveCalc();
+$('sieveBody').addEventListener('input',e=>{const i=+e.target.id.slice(2);const v=parseFloat(e.target.value);mass[i]=v>=0?v:0;sieveCalc();});
+$('sieveReset').addEventListener('click',()=>{mass=sv.base.slice();sieveTable();sieveCalc();});
+$('cutR').addEventListener('input',drawCum);
+const cumObs=new ResizeObserver(drawCum);cumObs.observe($('cum'));
+
+// challenge (old Example 1)
+const ch={mesh:['4','6','8','10','14','20','28','35','48','65','100','150','200','Pan'],ap:[4.699,3.327,2.362,1.651,1.168,0.833,0.589,0.417,0.295,0.208,0.147,0.104,0.074,null],x:[0,0.0251,0.1250,0.3207,0.2570,0.1590,0.0538,0.0210,0.0102,0.0077,0.0058,0.0041,0.0031,0.0075]};
+const ans={avg:[],cum:[]};let run=0;
+ch.x.forEach((x,i)=>{run+=x;ans.cum.push(Math.max(0,1-run));ans.avg.push(i===0?null:(ch.ap[i]==null?ch.ap[i-1]/2:(ch.ap[i-1]+ch.ap[i])/2+1e-9));});
+$('chalBody').innerHTML=ch.mesh.map((m,i)=>`<tr><td>${m}</td><td class="n">${ch.ap[i]==null?'—':ch.ap[i].toFixed(3)}</td><td class="n">${ch.x[i].toFixed(4)}</td><td class="n">${i===0?'—':`<input id="ca${i}" inputmode="decimal" aria-label="Average size for ${m} mesh">`}</td><td class="n"><input id="cc${i}" inputmode="decimal" aria-label="Fraction smaller for ${m} mesh"></td></tr>`).join('');
+const medAns=1.596;
+function mark(el,ok){el.classList.remove('good','badc');if(el.value.trim()!=='')el.classList.add(ok?'good':'badc');}
+$('chalCheck').addEventListener('click',()=>{
+  let right=0,filled=0,total=0;
+  ch.mesh.forEach((_,i)=>{
+    if(i>0){const e=$('ca'+i),v=parseFloat(e.value);total++;if(e.value.trim()){filled++;const ok=Math.abs(v-ans.avg[i])<=0.003;mark(e,ok);if(ok)right++;}}
+    const c=$('cc'+i),w=parseFloat(c.value);total++;if(c.value.trim()){filled++;const ok=Math.abs(w-ans.cum[i])<=0.0015;mark(c,ok);if(ok)right++;}
+  });
+  const mv=parseFloat($('medIn').value),mok=Math.abs(mv-medAns)<=0.06;mark($('medIn'),mok);
+  const dec=document.querySelector('input[name=dec]:checked');
+  let msg=`${right} of ${total} table cells correct`+(filled<total?` (${total-filled} still empty)`:'')+'. ';
+  msg+=Number.isFinite(mv)?(mok?'Median correct. ':'Median: check your interpolation. '):'';
+  msg+=dec?(dec.value==='acc'?'Decision: accept — correct.':'Decision: the median is inside the spec, so think again.'):'';
+  $('chalMsg').textContent=msg;$('chalMsg').style.color=right===total&&mok&&dec&&dec.value==='acc'?'var(--ok)':'var(--ink)';
+});
+$('chalShow').addEventListener('click',()=>{
+  ch.mesh.forEach((_,i)=>{if(i>0){$('ca'+i).value=ans.avg[i].toFixed(3);mark($('ca'+i),true);}$('cc'+i).value=ans.cum[i].toFixed(4);mark($('cc'+i),true);});
+  $('medIn').value='1.60';mark($('medIn'),true);document.querySelector('input[name=dec][value=acc]').checked=true;
+  $('chalMsg').textContent='Median = 1.168 + (0.5 − 0.2722)/(0.5292 − 0.2722) × (1.651 − 1.168) = 1.60 mm, inside 1.5–2.0 mm: accept. About 1% is finer than 0.104 mm — fines that could wash out of the filter.';
+  $('chalMsg').style.color='var(--ok)';
+});
+$('chalClear').addEventListener('click',()=>{document.querySelectorAll('#chalBody input,#medIn').forEach(e=>{e.value='';e.classList.remove('good','badc');});document.querySelectorAll('input[name=dec]').forEach(r=>r.checked=false);$('chalMsg').textContent='';});
+
+// challenge: plot and worked solution
+$('solBody').innerHTML=ch.mesh.map((m,i)=>i===0?`<tr><td>4</td><td>–</td><td>1.0000</td></tr>`:`<tr${i===3||i===4?' class="hl"':''}><td>${m}</td><td>${ch.ap[i]==null?`${ch.ap[i-1].toFixed(3)} / 2`:`(${ch.ap[i-1].toFixed(3)} + ${ch.ap[i].toFixed(3)}) / 2`} = ${ans.avg[i].toFixed(3)}</td><td>${ans.cum[i-1].toFixed(4)} − ${ch.x[i].toFixed(4)} = ${ans.cum[i].toFixed(4)}</td></tr>`).join('');
+function drawChal(){
+  if($('plotCard').hidden)return;
+  const svg=$('chalPlot'),W=svg.clientWidth||600,H=360,L=44,R=14,T=36,B=46,x=d=>L+d/5*(W-L-R),y=c=>T+(1-c)*(H-T-B);
+  const pts=ch.ap.map((d,i)=>[d,parseFloat($('cc'+i).value)]).filter(p=>p[0]!=null&&p[1]>=0&&p[1]<=1).sort((a,b)=>a[0]-b[0]);
+  const t=(a,b,s,c='var(--soft)',k='middle',z=13,w=400)=>`<text x="${a}" y="${b}" text-anchor="${k}" font-size="${z}" font-weight="${w}" font-family="Inter,Arial" fill="${c}">${s}</text>`;
+  let g=`<rect x="${x(1.5)}" y="${y(1)}" width="${x(2)-x(1.5)}" height="${y(0)-y(1)}" fill="var(--okbg)"/>`+t(x(1.75),y(1)+18,'target','var(--ok)','middle',13,700)+t(4,16,'fraction of the mass','var(--soft)','start',13,700);
+  for(const c of [0,0.5,1])g+=`<line x1="${L}" x2="${W-R}" y1="${y(c)}" y2="${y(c)}" stroke="var(--line)"/>`+t(L-8,y(c)+4,c,'var(--soft)','end');
+  for(let d=0;d<=5;d++)g+=t(x(d),H-B+18,d);
+  g+=t((L+W-R)/2,H-6,'Sieve opening (mm)');
+  if(pts.length<2){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;$('plotTxt').textContent='Fill in at least two “Fraction smaller” boxes, then draw the plot again.';return;}
+  const line=f=>pts.map(p=>`${x(p[0])},${y(f(p[1]))}`).join(' ');
+  g+=`<polyline points="${line(c=>1-c)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="8 6"/><polyline points="${line(c=>c)}" fill="none" stroke="var(--red)" stroke-width="3.5"/>`+pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="var(--red)"/>`).join('')+t(x(3.6),y(.86),'smaller','var(--red)','middle',14,700)+t(x(3.6),y(.12),'bigger','var(--ink)','middle',14,700);
+  const md=median(pts.slice().reverse().map(p=>[p[0],p[1]*100]));
+  if(Number.isFinite(md))g+=`<path d="M${L} ${y(.5)}H${x(md)}V${y(0)}" fill="none" stroke="var(--deep)" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="${x(md)}" cy="${y(.5)}" r="7" fill="var(--deep)"/>`+t(x(2.1),y(.5)-10,`median ${md.toFixed(2)} mm`,'var(--deep)','start',15,700);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+  $('plotTxt').textContent=Number.isFinite(md)?`Your table gives a median of ${md.toFixed(2)} mm. That is ${md>=1.5&&md<=2?'inside':'outside'} the 1.5 to 2.0 mm target.`:'The red line does not cross 0.5 yet. Fill in more rows.';
+}
+new ResizeObserver(drawChal).observe($('chalPlot'));
+$('chalBody').addEventListener('input',drawChal);
+$('chalDraw').addEventListener('click',()=>{$('plotCard').hidden=false;drawChal();$('plotCard').scrollIntoView({block:'nearest'});});
+let sol=1;const solSteps=[...document.querySelectorAll('.solstep')];
+const drawSol=()=>{solSteps.forEach((s,i)=>s.hidden=i>=sol);$('solBtns').style.display=sol>=solSteps.length?'none':'';};
+$('solNext').addEventListener('click',()=>{sol++;drawSol();solSteps[sol-1].scrollIntoView({block:'nearest'});});
+$('solAll').addEventListener('click',()=>{sol=99;drawSol();});
+$('chalShow').addEventListener('click',()=>{$('plotCard').hidden=false;$('solCard').hidden=false;sol=1;drawSol();drawChal();$('solCard').scrollIntoView({block:'start'});});
+$('chalClear').addEventListener('click',()=>{$('plotCard').hidden=true;$('solCard').hidden=true;});
+
+// timer
+let left=1200,tick=null;
+const showT=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+$('tStart').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null;$('tStart').textContent='Start';return;}$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,left-1);showT();if(!left){clearInterval(tick);tick=null;$('tStart').textContent='Start';$('timer').textContent='Time!';}},1000);});
+$('tReset').addEventListener('click',()=>{clearInterval(tick);tick=null;left=1200;$('tStart').textContent='Start';showT();});
+
+// exit ticket
+$('e1c').addEventListener('click',()=>{const a=parseFloat($('e1a').value),b=parseFloat($('e1b').value);const oa=Math.abs(a-2.481)<=0.02,ob=Math.abs(b-0.806)<=0.01;mark($('e1a'),oa);mark($('e1b'),ob);
+  $('e1m').textContent=oa&&ob?'Correct: dv = ∛(6 × 8/π) = 2.48 mm and ψ = π × 2.48²/24 = 0.81. It is the 2 mm cube.':'Hint: dv = ∛(6Vp/π), then ψ = π dv² / Sp.';$('e1m').style.color=oa&&ob?'var(--ok)':'var(--bad)';});
+const ex=document.createElement('div');ex.id='exq2';$('exq').appendChild(ex);
+quiz(ex,[
+ {q:'2. A powder is labelled “−20 +30 mesh”. What does that mean?',o:['It is exactly 20–30 µm','It passed 20 mesh and was held on 30 mesh','It passed 30 mesh and was held on 20 mesh'],a:1,why:'Between 0.60 and 0.85 mm, average about 0.73 mm.'},
+ {q:'3. Why can a sieve and a microscope report different sizes for the same powder?',o:['One of them is broken','They measure different equivalent diameters','Sieves only work on spheres'],a:1,why:'A sieve sees the second-largest dimension; a microscope the projected area.'}
+]);
+}
+</script>
+</body>
+</html>

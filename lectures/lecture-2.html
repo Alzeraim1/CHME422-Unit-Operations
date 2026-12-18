@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rice:light-dark(#F7EEDB,#3b3222);--sh1:light-dark(#e9e6e5,#3a3334);--sh2:light-dark(#d4d0cf,#2c2627);--sh3:light-dark(#f4f2f1,#463e3f);--ballf:light-dark(#F7E3E2,#4a2a2b);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt .card{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.good{background:var(--okbg);color:var(--ok)}.badc{background:var(--badbg);color:var(--bad)}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.note{font-size:13.5px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-1.html">Lecture 1</a><a href="lecture-3.html">Lecture 3</a><a href="../index.html#homework">Homework</a></nav>
+
+<style>
+header.top{background:var(--red);color:#fff}
+header.top h1{font-size:clamp(34px,5vw,56px);color:#fff}
+header.top p{color:#fbe3e2}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}
+.plan a:hover,.plan a:focus-visible{background:rgba(255,255,255,.24)}
+.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}
+nav.links a:hover,nav.links a:focus-visible{background:var(--pink);color:var(--deep)}
+.uni{font-size:14px;color:#fbe3e2;margin-top:16px}
+.q{margin:14px 0}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.q .opts button.good{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.q .opts button.badc{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}
+.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fbe3e2}
+td input{width:92px;min-height:38px;text-align:right}
+</style>
+<header class="top band">
+<div class="wrap hero">
+<div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 2</p>
+<h1>One number for a whole powder, and how powders pack and flow</h1>
+<p>Chapter 1, second half: average particle size, surface area and number of particles, then how powders pack and flow. Course-notes Examples 3, 4 and 5.</p>
+<p class="uni">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div>
+<div>
+<h3 style="color:#fff">Today’s 75 minutes</h3>
+<div class="plan" id="plan"></div>
+</div>
+</div>
+</header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0 28px}
+.objs>*{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.objs a:hover,.objs a:focus-visible{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs.old b{background:var(--pink);color:var(--deep)}
+.objs span{font-size:15.5px}.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.sc{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0}.sc input{flex:none;width:22px;height:22px;min-height:auto;margin-top:2px;accent-color:var(--red)}.sc a{color:var(--deep);font-size:13.5px;white-space:nowrap}
+</style>
+<section class="band" id="outcomes">
+<div class="wrap">
+<span class="tag">Chapter 1 learning outcomes · CLO 3</span>
+<h2>By the end of Chapter 1 you will be able to…</h2>
+<h3>From Lecture 1</h3>
+<div class="objs old" id="objOld"></div>
+<h3>Today, in Lecture 2</h3>
+<div class="objs" id="objNew"></div>
+<p class="note" style="margin:0">CLO 3: analyse particle characterisation parameters and the equipment used to measure them. Tap an outcome for today to jump to it. You will rate yourself on all 12 in the exit ticket.</p>
+</div>
+</section>
+
+<section class="band alt" id="recap">
+<div class="wrap">
+<span class="tag">0–8 min · Recap</span>
+<h2>Last time: one particle. Today: millions of them.</h2>
+<div class="grid2">
+<div>
+<ul class="fl" style="font-size:18px"><li><b>Size and shape:</b> Lecture 1 gave each particle a diameter and a sphericity, ψ.</li><li><b>Sieve analysis:</b> we turned grams on each sieve into a size distribution and a median.</li><li><b>Today:</b> a design equation needs <b>one size for the whole powder</b>. Which one? It depends on what you are designing.</li></ul>
+</div>
+<div class="card">
+<h3>Warm-up: answer in your team</h3>
+<div id="warm"></div>
+</div>
+</div>
+<div class="card" id="feret" style="margin-top:28px">
+<h3 style="font-size:26px">One more diameter: Feret’s diameter</h3>
+<p>Lecture 1 gave you six diameters. This one is for particles seen under a <b>microscope</b>.</p>
+<div class="grid2 two">
+<div class="pic"><div id="ferA"></div>
+<label for="ferR" style="font-weight:600">Turn the date: <span id="ferDeg"></span></label>
+<input type="range" id="ferR" min="0" max="90" step="5" value="30" style="width:100%;accent-color:var(--red)">
+<p id="ferTxt" aria-live="polite" style="font-size:18px"></p></div>
+<div><h3>How it works</h3>
+<ul class="fl"><li>Draw two <b>parallel lines</b> that just touch the particle.</li><li>Always draw them in the <b>same direction</b>. Do not turn them to fit the particle.</li><li>The distance between the lines is <b>Feret’s diameter</b>.</li></ul>
+<p>One particle gives a different number each time you turn it. So we measure <b>many particles</b> and take the <b>mean</b>.</p></div>
+</div>
+<div class="pic" style="margin-top:20px"><h3>Worked example: three dates on a tray</h3><p style="margin-bottom:12px">Each date is 40 mm long and 20 mm wide. What is the mean Feret’s diameter?</p><div id="ferB" style="max-width:720px"></div>
+<button type="button" data-fs="1" aria-haspopup="dialog">Show steps ›</button>
+<p class="note" style="margin-top:10px">Definition from the course notes and Coulson &amp; Richardson §1.2. The date sizes are made up for teaching.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.pic svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:12px}.pic p{margin:0}
+.fl{margin:0 0 12px;padding-left:22px}.fl li{margin:8px 0}.fl li::marker{color:var(--red)}
+#means sub,#means sup,#pop sub,#pop sup,#surface sub,#ex3 sub{line-height:0;font-size:.68em}
+.key1{background:var(--pink);border-left:6px solid var(--red);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:19px}.key1 b{color:var(--deep)}
+.mtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.mtabs button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:8px 10px;line-height:1.25}.mtabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.mtabs small{display:block;font-weight:400;font-size:13.5px}
+.mpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:center;border:2px solid var(--red)}
+.mpanel svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px}
+.mpanel h3{font-size:28px;margin-bottom:6px}.mpanel .ask1{font-size:18px;margin-bottom:14px}
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 24px/1.3 "Inter Tight",Inter,sans-serif;color:var(--deep);background:var(--pink);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.fr{display:inline-grid;text-align:center;vertical-align:middle}.fr>span{padding:2px 8px}.fr>span+span{border-top:2px solid currentColor}
+.bar1{border-top:2px solid currentColor;padding-top:1px}.br{display:inline-flex;align-items:center;border:2px solid currentColor;border-width:2px 0;position:relative;padding:4px 8px}.br::before,.br::after{content:"";position:absolute;top:-2px;bottom:-2px;width:7px;border:solid currentColor}.br::before{left:0;border-width:2px 0 2px 2px}.br::after{right:0;border-width:2px 2px 2px 0}.br{border-color:transparent}.br::before,.br::after{border-color:var(--deep)}
+.ans{font:800 38px/1.1 "Inter Tight",Inter,sans-serif;color:var(--deep);margin-bottom:14px}.ans small{font:400 15px Inter,Arial,sans-serif;color:var(--soft)}
+@media(min-width:601px){.use td{padding:10px}}
+.outs button{display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1.5px solid transparent;padding:10px 12px;font-weight:400}.outs button:hover{border-color:var(--red)}.outs button i{font-style:normal;font-size:13px;font-weight:700;color:var(--deep);margin-top:4px}.outs button.key{background:var(--red);color:#fff}.outs button.key span,.outs button.key i{color:#fff}
+button.cellb{min-height:36px;padding:0 4px;background:transparent;color:var(--deep);border:0;border-radius:6px;font-weight:400;text-decoration:underline;text-underline-offset:3px;font-size:inherit;font-variant-numeric:tabular-nums}button.cellb:hover{background:var(--pink)}.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+@media(max-width:600px){.mtabs{grid-template-columns:1fr 1fr}.fm{font-size:21px;padding:12px}.mpanel{padding:12px;gap:18px}}
+#pop{width:min(640px,calc(100vw - 24px));max-height:88vh;overflow:auto;border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#pop::backdrop{background:rgba(0,0,0,.55)}
+#pop .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}#pop h3{font-size:26px;margin:0}#popX{flex:none}
+#pop .idea{font-size:17px;margin:8px 0 14px;color:var(--soft)}
+#pop .row{position:sticky;bottom:-22px;background:var(--bg);padding:10px 0 14px}#pop .row[hidden]{display:none}
+#pop ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+#pop li{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--panel);border-radius:10px;padding:12px;scroll-margin-bottom:76px}#pop li[hidden]{display:none}
+#pop li>b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff}#pop li strong{display:block;font-weight:600}
+#pop .m{display:block;font-size:20px;font-weight:700;margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
+#pop li.end{background:var(--pink)}#pop li.end .m{color:var(--deep);font-size:24px}
+.axis2{position:relative;height:130px;margin:10px 8px 0;border-bottom:2px solid var(--ink)}
+.axis2 .mk{position:absolute;bottom:0;width:3px;background:var(--red)}
+.axis2 .mk span{position:absolute;bottom:100%;left:-1px;white-space:nowrap;font-size:13.5px;font-weight:700;color:var(--deep);padding-bottom:2px}
+.ticks{position:relative;height:22px;margin:0 8px;font-size:13px;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+</style>
+<section class="band" id="means">
+<div class="wrap">
+<span class="tag">8–25 min · Average particle size</span>
+<h2>Four averages, four different answers</h2>
+<p class="lede">One powder can have more than one average. Let’s see why with sugar cubes.</p>
+<div class="grid2 two">
+<div class="card pic"><h3>Our powder: 9 sugar cubes</h3><div id="mixPic"></div><p><b>8 small cubes make 1 big cube.</b> So the small group and the big group have the same mass.</p></div>
+<div class="card"><h3>Write it as a sieve table</h3>
+<table><thead><tr><th>Group</th><th>Size, D<sub>i</sub></th><th>Share of mass, x<sub>i</sub></th></tr></thead><tbody><tr><td>Small</td><td><b>1 cm</b></td><td><b>0.5</b> (half)</td></tr><tr><td>Big</td><td><b>2 cm</b></td><td><b>0.5</b> (half)</td></tr></tbody></table>
+<p class="note" style="margin:12px 0 0">Σ means “add all the groups”. These numbers are made up for teaching.</p></div>
+</div>
+<div class="key1"><b>What is the average size?</b> It depends on your question. Here are four questions.</div>
+<div class="mtabs" id="mTabs" role="group" aria-label="Choose an average"></div>
+<div class="card mpanel" id="mPanel" aria-live="polite"></div>
+<h3 style="margin-top:30px">Same 9 cubes, four answers</h3>
+<div class="card pic grid2" style="align-items:center"><div id="linePic"></div><p><b>From small to big, the order is always the same:</b> arithmetic, volume, Sauter, mass. They are equal only when all the grains are one size.</p></div>
+<h3 id="useit" style="margin-top:30px">Which one do I use?</h3>
+<div class="scroll"><table class="stack use"><thead><tr><th>Average</th><th>Use it for</th><th>Name in Coulson &amp; Richardson</th></tr></thead><tbody>
+<tr><td><b>Arithmetic</b></td><td>Counting grains: microscope, dust in air</td><td>Mean length, or arithmetic mean</td></tr>
+<tr><td><b>Mass</b></td><td>Finding where most of the tonnes are: crusher feed and product</td><td><b>Volume mean</b>, or mass mean</td></tr>
+<tr><td><b>Volume</b></td><td>Finding how many grains are in 1 gram</td><td><b>Mean volume</b> diameter</td></tr>
+<tr><td><b>Sauter</b> (most used)</td><td>Anything at the surface: dissolving, drying, reactions, flow through beds</td><td>Surface mean, or Sauter mean</td></tr>
+</tbody></table></div>
+<p class="note" style="margin:10px 0 30px"><b>Be careful:</b> our “volume mean” and the book’s “volume mean” are different. Check the formula, not the name.</p>
+</div>
+</section>
+
+<section class="band alt" id="ex3">
+<div class="wrap">
+<span class="tag">25–35 min · Worked example (course notes, Example 3)</span>
+<h2>The four averages of a real powder</h2>
+<div class="key1" style="margin-top:0"><b>Question:</b> we sieved 491 g of powder in Lecture 1. Find its four average sizes.</div>
+<div class="grid3 g3" style="margin-bottom:18px">
+<div class="card"><h3>1. Fill in the columns</h3><p style="margin:0">For each group, use its x<sub>i</sub> and D<sub>i</sub>. Tap any underlined number to see how.</p></div>
+<div class="card"><h3>2. Add each column</h3><p style="margin:0">The totals are in the last row, marked Σ.</p></div>
+<div class="card"><h3>3. Use the formulas</h3><p style="margin:0">Put the totals in. Tap an answer to see the steps.</p></div>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<h3 style="margin:0">Sieve table</h3>
+<button type="button" class="ghost" id="mReset">Reset to lecture data</button>
+</div>
+<p class="note" style="margin-top:8px">All numbers are from the course notes, slides 38 and 39.</p>
+<div style="margin-top:8px">
+<div class="scroll"><table><thead><tr><th>Band</th><th class="n">Dᵢ (mm)</th><th class="n">xᵢ</th><th class="n">xᵢ/Dᵢ</th><th class="n">xᵢDᵢ</th><th class="n">xᵢ/Dᵢ²</th><th class="n">xᵢ/Dᵢ³</th></tr></thead><tbody id="mBody"></tbody><tfoot><tr id="mSum"></tr></tfoot></table></div>
+<div style="margin-top:18px">
+<div class="outs" id="mOuts"></div>
+<h3 style="margin-top:20px">Where each mean falls</h3>
+<div class="axis2" id="mAxis"></div>
+<div class="ticks" id="mTicks"></div>
+<p class="note" style="margin-top:14px"><b>Try it:</b> change any Dᵢ or xᵢ and watch the averages move.</p>
+</div>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Which mean would you use?</h3>
+<div id="whichq"></div>
+</div>
+</div>
+</section>
+
+<style>
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.duo{display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.duo .bb{display:grid;grid-template-columns:1fr 52px;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.duo .bar{height:18px;background:var(--panel);border-radius:4px;overflow:hidden}.duo .bar i{display:block;height:100%}
+.duo .m i{background:var(--soft)}.duo .c i{background:var(--red)}.duo.hl{background:var(--pink);border-radius:8px;font-weight:700}
+.sy{margin:0;padding:0;list-style:none}.sy li{margin:8px 0}
+</style>
+<section class="band" id="surface">
+<div class="wrap">
+<span class="tag">35–50 min · Surface area and number of particles</span>
+<h2>How much skin and how many grains are in 1 gram?</h2>
+<div class="grid2">
+<div class="card pic"><h3>The idea: cut one sugar cube into 8</h3><div id="cutPic"></div><p><b>The mass is the same,</b> but the skin doubles and there are 8 times more grains. So fine powders dissolve, dry and react faster.</p></div>
+<div class="card"><h3>Two formulas for a powder</h3>
+<p style="margin:0 0 4px"><b>Skin in 1 gram</b> (specific surface)</p><div class="fm" id="fmA"></div>
+<p style="margin:0 0 4px"><b>Number of grains in 1 gram</b></p><div class="fm" id="fmN"></div>
+<button type="button" class="ghost" data-sx="why" aria-haspopup="dialog">Where do they come from? ›</button>
+</div>
+</div>
+<div class="card" style="margin-top:18px"><h3>What the letters mean</h3><ul class="sy grid3" style="gap:4px 24px">
+<li><b>ρ</b> = density of the particle, in g/mm³</li><li><b>Φ<sub>s</sub></b> = sphericity (Lecture 1 also calls it ψ)</li><li><b>a</b> = volume shape factor: one grain has volume a × D³. Cube 1, short cylinder 0.785, sphere 0.5236.</li></ul></div>
+<h3 style="margin-top:30px;font-size:26px">Worked example (course notes, Example 5)</h3>
+<div class="key1" style="margin-top:0"><b>Question:</b> for the crushed quartz sand from the Lecture 1 challenge, find the skin and the number of grains in 1 gram. Which group has the most grains?<br>Density 2650 kg/m³, Φ<sub>s</sub> = 0.571, a = 0.8. Leave out the pan.</div>
+<div class="grid2">
+<div class="card"><h3>Answers: tap to see the steps</h3><div class="outs" id="sOuts"></div>
+<p style="margin:14px 0 0"><b>Watch the units:</b> 2650 kg/m³ = 0.00265 g/mm³.</p></div>
+<div class="card"><h3>Mass or number? Compare each group</h3>
+<div class="duo" style="font-weight:700"><span>D (mm)</span><span>Share of mass</span><span style="color:var(--deep)">Share of grains</span></div><div id="duo"></div>
+<p style="margin:12px 0 0"><b>The smallest group (pink)</b> has only 0.3 % of the mass but 50 % of the grains.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.tools label{font-weight:600;font-size:14.5px}
+.tools input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.big{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;color:var(--deep);line-height:1.05}
+#hop{width:100%;height:auto;display:block}
+#mixc{width:100%;height:220px;display:block}
+</style>
+<section class="band alt" id="bulk">
+<div class="wrap">
+<span class="tag">50–58 min · Powders in bulk</span>
+<h2>How powders pack and flow</h2>
+<div class="tools">
+<div class="card pic">
+<h3>Voidage, e: how much is empty?</h3>
+<p style="margin-bottom:10px">Between the grains there is air. <b>e</b> is the empty share of the box.</p>
+<div id="voidPic"></div>
+<label for="eV">Voidage e = <span id="eOut"></span></label>
+<input type="range" id="eV" min="0.2" max="0.8" step="0.01" value="0.4">
+<label for="rhoS">Particle density (kg/m³)</label>
+<input type="number" id="rhoS" value="2650" style="width:130px" inputmode="decimal">
+<p style="margin:12px 0 4px">Bulk density = (1 − e) × particle density</p>
+<div class="big" id="bulkOut"></div>
+<button type="button" data-sx="bulk" aria-haspopup="dialog" style="margin-top:12px">Show steps ›</button>
+</div>
+<div class="card">
+<h3>Angle of repose: will it flow?</h3>
+<p style="margin-bottom:10px">Pour the powder into a heap and measure the slope. <b>Flat heap: flows well. Steep heap: flows badly.</b></p>
+<label for="rep">Angle = <span id="repOut"></span>°</label>
+<input type="range" id="rep" min="15" max="85" step="1" value="35">
+<svg viewBox="0 0 300 130" style="width:100%;height:auto" role="img" aria-label="Heap of powder at the chosen angle of repose"><path id="heap" fill="var(--rice)" stroke="var(--ink)" stroke-width="2"/><line x1="10" y1="120" x2="290" y2="120" stroke="var(--ink)" stroke-width="2"/></svg>
+<div class="big" id="repClass" style="font-size:26px"></div>
+<p class="note" style="margin-top:10px">Textbook §1.3.4: about 20° flows freely, about 60° flows badly, nearly 90° when the grains stick in lumps. The bands in between are a common guide.</p>
+</div>
+</div>
+<div class="card pic" style="margin-top:18px">
+<h3>Out of a hopper: good flow and two problems</h3>
+<div class="grid3 g3" id="hopPics"></div>
+<p style="margin-top:12px"><b>Why do fine powders get stuck?</b> Small grains (under about 10 µm), moisture, static electricity and long shapes make grains stick together.</p>
+<p class="note" style="margin-top:8px">Coulson &amp; Richardson §1.3. Tall, narrow hoppers with smooth walls flow better.</p>
+</div>
+</div>
+</section>
+
+<style>
+#puz input{width:100px}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.letter{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
+</style>
+<section class="band" id="challenge">
+<div class="wrap">
+<span class="tag">58–70 min · Group challenge (course notes, Example 4)</span>
+<h2>Detective work: rebuild a damaged screen analysis</h2>
+<div class="grid2">
+<div>
+<p>A lab notebook got wet and ten numbers, <b>A to J</b>, are unreadable (course notes, Example 4). Use what you know about screen analysis to recover them:</p>
+<ul style="padding-left:20px">
+<li>Average size = mean of a screen’s opening and the opening above it.</li>
+<li>Fraction smaller than a screen = fraction smaller than the screen above − mass held on this screen.</li>
+<li>The screen above 14 mesh is 10 mesh, opening 1.651 mm.</li>
+</ul>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><div><span class="note">Team timer</span><div id="timer">12:00</div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<div class="scroll"><table id="puz"><thead><tr><th>Mesh</th><th class="n">Opening (mm)</th><th class="n">xᵢ retained</th><th class="n">Avg size (mm)</th><th class="n">Fraction smaller</th></tr></thead><tbody id="pBody"></tbody></table></div>
+<div class="row" style="margin-top:14px"><button id="pCheck">Check our answers</button><button class="ghost" id="pShow">Show the solution</button><button class="ghost" id="pClear">Clear</button></div>
+<p class="msg" id="pMsg" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<style>
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+</style>
+<section class="band alt" id="exit">
+<div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="ex">
+<div class="q"><b>1. A powder is 50% by mass at 10 µm and 50% at 100 µm. Find its mass mean and Sauter mean.</b>
+<div class="row" style="margin-top:8px"><label>Mass mean (µm) <input id="e1a" inputmode="decimal" style="width:110px"></label><label>Sauter mean (µm) <input id="e1b" inputmode="decimal" style="width:110px"></label><button id="e1c">Check</button></div>
+<p class="msg" id="e1m" aria-live="polite"></p></div>
+<div class="q"><b>2. 10 g of uniform glass spheres, 1 mm across, ρp = 2500 kg/m³. What is their total surface area?</b>
+<div class="row" style="margin-top:8px"><label>A (mm²) <input id="e2a" inputmode="decimal" style="width:110px"></label><button id="e2c">Check</button></div>
+<p class="msg" id="e2m" aria-live="polite"></p></div>
+<div id="exq"></div>
+</div>
+<div class="card" id="selfck" style="margin-top:22px">
+<h3>Self-check: which Chapter 1 outcomes can you do now?</h3>
+<p class="note">Tick honestly. Anything left unticked is what to review before Chapter 2.</p>
+<div class="grid2"><div><b style="color:var(--deep)">Lecture 1</b><div id="selfA"></div></div><div><b style="color:var(--deep)">Lecture 2</b><div id="selfB"></div></div></div>
+<p class="msg" id="selfMsg" aria-live="polite"></p>
+</div>
+<div class="grid2" style="margin-top:22px">
+<div class="card"><h3>Homework 1: Example 2</h3><p>Use the crushed quartz sieve data on your assignment sheet (4 mesh to 200 mesh). Find:</p><ol class="fl" type="a"><li>the median, d<sub>50</sub></li><li>the volume mean diameter</li><li>the mass mean diameter</li><li>the Sauter mean diameter</li><li>the surface area and number of particles per gram</li></ol><p style="margin:0">The data is on the <a href="../index.html#homework" style="color:var(--deep);font-weight:700">Homework page</a>. It has <b>new numbers</b>, not the ones on the slide. Where to look: <b>a</b> in Lecture 1, <b>b to d</b> in Example 3, <b>e</b> in Example 5.</p></div>
+<div class="card" style="background:var(--pink)"><h3>Next lecture</h3><p>Chapter 2, size reduction: why we crush and grind, and the energy laws of Kick, Rittinger and Bond (Coulson &amp; Richardson §2.1–2.2).</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="home">
+<div class="wrap">
+<span class="tag">At home · not for class time</span>
+<h2>Extra: hopper height and mixing</h2>
+<p class="lede">From Coulson &amp; Richardson §1.3.4 and §1.4. Read the section, then try the tools.</p>
+<div class="card" style="max-width:560px">
+<h3>Hopper critical height</h3>
+<p class="note">Below Lc the floor pressure rises with height. Above it, wall friction carries the extra weight: Lc = dt tan α.</p>
+<div class="row"><label>Diameter dt (m) <input id="dt" type="number" value="1.2" step="0.1" inputmode="decimal" style="width:100px"></label><label>Angle of friction α (°) <input id="alpha" type="number" value="35" inputmode="decimal" style="width:90px"></label></div>
+<div class="big" id="lcOut" style="margin-top:10px"></div>
+<svg id="hop" viewBox="0 0 300 176" role="img" aria-label="Floor pressure rising with fill height and levelling off above the critical height"></svg>
+</div>
+<div class="card" style="margin-top:18px">
+<div class="grid2">
+<div>
+<h3 id="mixing">Is it mixed yet? The mixing index</h3>
+<p>Take samples and measure the variance s² of the key component. Compare with the two limits:</p>
+<p><b>Unmixed:</b> s₀² = p(1 − p)  ·  <b>Random:</b> sᵣ² = p(1 − p)/n<br><b>Mixing index:</b> b = (s₀² − s²)/(s₀² − sᵣ²), from 0 (unmixed) to 1 (random)</p>
+<div class="row"><label>p <input id="pp" type="number" value="0.2" step="0.05" inputmode="decimal" style="width:90px"></label><label>Particles per sample n <input id="nn" type="number" value="100" inputmode="decimal" style="width:100px"></label></div>
+<p class="note" style="margin-top:8px">Textbook Example 1.3. Edit the variances to try your own blend.</p>
+</div>
+<div>
+<div class="scroll"><table><thead><tr><th class="n">Time (s)</th><th class="n">s²</th><th class="n">b</th></tr></thead><tbody id="mixBody"></tbody></table></div>
+<svg id="mixc" role="img" aria-label="Mixing index against time"></svg>
+<p class="msg" id="mixMsg"></p>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="band" style="background:var(--red);color:#fff">
+<div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–';
+const num=id=>parseFloat($(id).value);
+
+// plan + nav
+const plan=[['0–8','Recap and Feret’s diameter','recap'],['8–25','Four averages','means'],['25–35','Worked example: Example 3','ex3'],['35–50','Surface and number: Example 5','surface'],['50–58','How powders pack and flow','bulk'],['58–70','Group challenge: Example 4','challenge'],['70–75','Exit ticket','exit']];
+$('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+$('nav').innerHTML=[['outcomes','Outcomes'],['recap','Recap'],['means','Four averages'],['ex3','Example 3'],['surface','Example 5'],['bulk','Pack and flow'],['challenge','Example 4'],['exit','Exit ticket'],['home','At home']].map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+
+function quiz(el,qs){
+  el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-q]');if(!b)return;
+    const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;
+    b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));
+    b.classList.add(ok?'good':'badc');
+    const m=$(el.id+'m'+b.dataset.q);m.textContent=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';
+  });
+}
+// Chapter 1 learning outcomes: 1-6 from Lecture 1, 7-12 today
+{const O=[['Explain why particle size and shape control how a solid behaves in a process.'],
+ ['Define the six equivalent diameters and say which test measures each one.'],
+ ['Calculate d<sub>v</sub>, d<sub>s</sub> and d<sub>sv</sub> for a regular particle, such as a cube or cylinder.'],
+ ['Calculate the sphericity of a particle and explain what its value means.'],
+ ['Choose a size-measurement method for a given size range.'],
+ ['Turn a screen analysis into differential and cumulative distributions and read the median.'],
+ ['Measure Feret’s diameter and explain why we take the mean of many particles.','feret','Feret’s diameter'],
+ ['Calculate the four average sizes of a powder from its sieve analysis.','ex3','Example 3'],
+ ['Choose the right average for a job, such as Sauter for drying.','useit','Which one do I use?'],
+ ['Calculate the surface area and the number of particles in 1 gram of powder.','surface','Surface and number'],
+ ['Calculate bulk density from voidage, and use the angle of repose to judge how a powder flows.','bulk','Pack and flow'],
+ ['Use the mixing index to say how well a powder is mixed.','mixing','At home']];
+$('objOld').innerHTML=O.slice(0,6).map((o,i)=>`<div><b>${i+1}</b><span>${o[0]}</span></div>`).join('');
+$('objNew').innerHTML=O.slice(6).map((o,i)=>`<a href="#${o[1]}"><b>${i+7}</b><span>${o[0]}<em>${o[2]==='At home'?'':'Covered in: '}${o[2]}</em></span></a>`).join('');
+const row=(o,i)=>`<label class="sc"><input type="checkbox" id="ob${i}"><span><b>${i+1}.</b> ${o[0]} ${o[1]?`<a href="#${o[1]}">Review</a>`:''}</span></label>`;
+$('selfA').innerHTML=O.slice(0,6).map(row).join('');$('selfB').innerHTML=O.slice(6).map((o,i)=>row(o,i+6)).join('');
+$('selfck').addEventListener('change',()=>{const n=O.filter((_,i)=>$('ob'+i).checked).length,m=$('selfMsg');m.textContent=n===12?'All 12 ticked. You are ready for Chapter 2.':`${n} of 12 ticked. Review the rest before Chapter 2.`;m.style.color=n===12?'var(--ok)':'var(--ink)';});}
+
+quiz($('warm'),[
+ {q:'A powder labelled “−20 +30 mesh” is…',o:['finer than 30 mesh','between 0.60 and 0.85 mm','coarser than 20 mesh'],a:1,why:'It passed 20 mesh (0.85 mm) and was held on 30 mesh (0.60 mm).'},
+ {q:'The median of a sample is where…',o:['the undersize and oversize curves cross','the tallest differential bar is','the pan fraction is'],a:0,why:'50% of the mass is smaller and 50% larger.'}
+]);
+
+let kit;
+// Feret's diameter: a 40 x 20 mm date (made up for teaching) between fixed vertical lines
+{const w=a=>2*Math.hypot(20*Math.cos(a*Math.PI/180),10*Math.sin(a*Math.PI/180)),T=(x,y,s,z)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="var(--deep)">${s}</text>`,
+ // date at cx,cy; k = pixels per mm; lines from y0 to y1, arrow at ya
+ one=(cx,cy,k,a,y0,y1,ya,z)=>{const h=w(a)*k/2;return `<g transform="translate(${cx} ${cy}) rotate(${-a})"><ellipse rx="${20*k}" ry="${10*k}" fill="#7a3f1d" stroke="var(--ink)" stroke-width="2.5"/><path d="M${-13*k} ${-3*k}Q0 ${-6*k} ${12*k} ${-3*k}M${-13*k} ${3*k}Q0 ${k} ${13*k} ${3*k}" fill="none" stroke="#c98a5a" stroke-width="2.5" stroke-linecap="round"/></g><path d="M${cx-h} ${y0}V${y1}M${cx+h} ${y0}V${y1}" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 5"/><path d="M${cx-h+3} ${ya}H${cx+h-3}M${cx-h+11} ${ya-7}l-8 7l8 7M${cx+h-11} ${ya-7}l8 7l-8 7" fill="none" stroke="var(--red)" stroke-width="3"/>`+T(cx,ya+z+8,`${w(a).toFixed(1)} mm`,z);};
+const draw=()=>{const a=+$('ferR').value;$('ferDeg').textContent=a+'°';
+ $('ferA').innerHTML=`<svg viewBox="0 0 400 270" role="img" aria-label="A date between two vertical lines that are ${w(a).toFixed(1)} mm apart">${one(200,112,4.6,a,8,226,222,24)}</svg>`;
+ $('ferTxt').innerHTML=`Feret’s diameter = <b>${w(a).toFixed(1)} mm</b>`+(a===0?' (its length)':a===90?' (its width)':'');};
+$('ferR').addEventListener('input',draw);draw();
+$('ferB').innerHTML=`<svg viewBox="0 0 480 190" role="img" aria-label="Three dates lying at 0, 45 and 90 degrees have Feret diameters 40.0, 31.6 and 20.0 mm">${[[90,0],[250,45],[400,90]].map(q=>one(q[0],66,2.7,q[1],6,134,130,21)).join('')}</svg>`;}
+
+// four averages: 8 cubes of 1 cm and 1 cube of 2 cm (made up for teaching)
+{const t=(x,y,s,z=20,c='var(--deep)',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="700" font-family="Inter,Arial" fill="${c}">${s}</text>`,
+ svg=(l,h,g)=>`<svg viewBox="0 0 480 ${h}" role="img" aria-label="${l}">${g}</svg>`,
+ ar=d=>`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ // cube standing on y, left edge x, side s; r = a "same size" replacement cube
+ cube=(x,y,s,r)=>{const o=s*.28,k=`stroke="var(--${r?'red':'ink'})" stroke-width="2.5" stroke-linejoin="round"`,F=r?'var(--ballf)':'var(--sh3)';return `<path d="M${x} ${y-s}l${o} ${-o}h${s}l${-o} ${o}z" fill="${F}" ${k}/><path d="M${x+s} ${y-s}l${o} ${-o}v${s}l${-o} ${o}z" fill="${r?'var(--ballf)':'var(--sh2)'}" ${k}/><rect x="${x}" y="${y-s}" width="${s}" height="${s}" fill="${F}" ${k}/>`;},
+ big=(x,y,s)=>cube(x,y,s)+`<path d="M${x+s/2} ${y-s}v${s}M${x} ${y-s/2}h${s}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>`,
+ heap=(x,y,u)=>[0,1].map(j=>[0,1,2,3].map(i=>cube(x+i*u*1.5,y-j*u*1.5,u)).join('')).join('');
+$('mixPic').innerHTML=svg('Eight 1 cm cubes pushed together make one 2 cm cube, so both have the same sugar',200,heap(24,130,36)+ar('M252 92h56M296 80l12 12l-12 12')+big(345,130,72)+t(130,162,'8 small cubes',21)+t(130,188,'1 cm each',20,'var(--soft)')+t(391,162,'1 big cube',21)+t(391,188,'2 cm',20,'var(--soft)')+t(278,66,'push',17)+t(278,130,'together',17));
+const Dn=s=>`<span><span class="bar1">D</span><sub>${s}</sub></span>`,fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,x='x<sub>i</sub>',D='D<sub>i</sub>';
+const M=[
+ {n:'Arithmetic mean',k:'N',v:'1.11',a:'Count',q:'What is the size of an <b>average cube</b>?',f:`${Dn('N')} = ${fr(`Σ(${x} / ${D}²)`,`Σ(${x} / ${D}³)`)}`,u:'Most cubes are small, so the answer is close to 1 cm.',
+  p:svg('Nine cubes in a row. Their sizes add to 10 cm. 10 divided by 9 is 1.11 cm.',215,[0,1,2,3,4,5,6,7].map(i=>cube(14+i*43,90,31)+t(30+i*43,116,'1')).join('')+cube(370,90,62)+t(401,116,'2')+t(240,158,'sizes add up to 10 cm',22)+t(240,194,'10 ÷ 9 cubes = 1.11 cm',26)),
+  s:[['Bottom of the formula: x / D³ for each group, then add.','0.5 / 1³ + 0.5 / 2³ = 0.5625'],['Top of the formula: x / D² for each group, then add.','0.5 / 1² + 0.5 / 2² = 0.625'],['Divide top by bottom.','0.625 / 0.5625'],['Answer','1.11 cm'],['Same as counting the cubes.','10 cm ÷ 9 = 1.11 cm']]},
+ {n:'Mass mean',k:'W',v:'1.50',a:'Weigh',q:'What is the size of an <b>average gram</b>?',f:`${Dn('W')} = <span>Σ(${x} ${D})</span>`,u:'Half the sugar is in the big cube, so the answer moves up to the middle.',
+  p:svg('A balance: half of the sugar is at 1 cm and half at 2 cm. The middle is 1.50 cm.',215,heap(40,94,23)+cube(350,94,46)+'<path d="M24 100H456" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M240 103l-18 30h36z" fill="var(--red)"/>'+t(104,128,'half the sugar')+t(104,152,'1 cm',22)+t(376,128,'half the sugar')+t(376,152,'2 cm',22)+t(240,194,'the middle = 1.50 cm',26)),
+  s:[['Multiply share × size for each group, then add.','0.5 × 1 + 0.5 × 2'],['Answer','1.50 cm'],['Same as the picture.','half-way between 1 and 2 cm']]},
+ {n:'Volume mean',k:'V',v:'1.21',a:'Melt and share',q:'Melt all the sugar and make <b>9 equal cubes</b>. How big is each one?',f:`${Dn('V')} = <span class="br">${fr('1',`Σ(${x} / ${D}³)`)}</span><sup style="align-self:flex-start">1/3</sup>`,u:'The number of cubes and the amount of sugar stay the same.',
+  p:svg('16 cubic cm of sugar made into nine equal cubes, each 1.21 cm wide',215,heap(14,112,22)+cube(152,112,44)+ar('M222 84h42M254 74l10 10l-10 10')+[0,1,2].map(j=>[0,1,2].map(i=>cube(300+i*44,112-j*36,26.7,1)).join('')).join('')+t(112,146,'16 cm³ of sugar')+t(364,146,'9 equal cubes')+t(240,194,'each one is 1.21 cm',26)),
+  s:[['Bottom of the formula: x / D³ for each group, then add.','0.5 / 1³ + 0.5 / 2³ = 0.5625'],['Divide 1 by it.','1 / 0.5625 = 1.778'],['Take the cube root.','∛1.778'],['Answer','1.21 cm'],['Same as sharing the sugar.','16 cm³ ÷ 9 = 1.778 cm³ each<br>∛1.778 = 1.21 cm']]},
+ {n:'Sauter mean',k:'S',v:'1.33',a:'Compare the skin',star:1,q:'Which <b>one size</b> has the same skin for each cm³ of sugar? (Skin = surface area.)',f:`${Dn('S')} = ${fr('1',`Σ(${x} / ${D})`)}`,u:'The most used average, because dissolving, drying and reactions happen at the surface.',
+  p:svg('The mixed cubes have 4.5 square cm of skin for each cubic cm. A 1.33 cm cube also has 4.5.',215,heap(14,104,22)+cube(152,104,44)+t(240,164,'=',28)+cube(350,104,29.3,1)+t(112,138,'our mixed cubes')+t(112,164,'4.5 cm² per cm³')+t(368,138,'all one size')+t(368,164,'4.5 cm² per cm³')+t(240,202,'that size is 1.33 cm',26)),
+  s:[['Bottom of the formula: x / D for each group, then add.','0.5 / 1 + 0.5 / 2 = 0.75'],['Divide 1 by it.','1 / 0.75'],['Answer','1.33 cm'],['Where does 4.5 come from? Add the skin: one cube has 6 faces.','small: 8 × 6 = 48 cm²<br>big: 6 × 4 = 24 cm²<br>total = 72 cm²'],['Divide by the sugar.','72 cm² ÷ 16 cm³ = 4.5'],['For any cube, skin ÷ volume = 6 ÷ side.','6 ÷ 4.5 = 1.33 cm']]}];
+const F={n:'Mean Feret’s diameter',q:'How far apart are the two lines for each date?',nt:'Each date is 40 mm long and 20 mm wide. The lines are always vertical.',
+ s:[['First date: it lies flat, so the lines touch its two ends.','length = 40.0 mm'],['Third date: it stands up, so the lines touch its two sides.','width = 20.0 mm'],['Second date: it is turned 45°. Measure it on the picture, or calculate it for this oval shape.','√[(40 × cos 45°)² + (20 × sin 45°)²]<br>= √(800 + 200) = 31.6 mm'],['Add the three and divide by 3.','(40.0 + 31.6 + 20.0) / 3'],['Answer','30.5 mm'],['What it means.','It is between the width (20 mm) and the length (40 mm).']]};
+let cm=0;
+function showMean(i){cm=i;const m=M[i];
+ $('mTabs').innerHTML=M.map((q,j)=>`<button type="button" data-mt="${j}" aria-pressed="${j===i}">${j+1}. ${q.n.replace(' mean','')}<small>${q.a}</small></button>`).join('');
+ $('mPanel').innerHTML=`<div>${m.p}</div><div><h3>${i+1}. ${m.n}</h3><p class="ask1">${m.q}</p><div class="ans">${m.v} cm</div><p>${m.u}</p><p class="note" style="margin-bottom:4px">For a real powder, use the formula:</p><div class="fm">${m.f}</div><div class="row"><button type="button" data-ms="${i}" aria-haspopup="dialog">Show steps ›</button><button type="button" class="ghost" data-mt="${(i+1)%4}" data-nx="1">${i<3?'Next: '+M[i+1].n.replace('mean','').trim():'Back to the first'}</button></div></div>`;}
+showMean(0);
+$('linePic').innerHTML=(()=>{const X=v=>70+(v-1)*350;let g='<path d="M70 150H420" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>';
+ for(const [v,l] of [[1,'1 cm'],[2,'2 cm']])g+=`<path d="M${X(v)} 140v20" stroke="var(--ink)" stroke-width="4"/>`+t(X(v),184,l)+t(X(v),206,v===1?'small cubes':'big cube',19,'var(--soft)');
+ [['Arithmetic',10/9,28],['Volume',Math.cbrt(16/9),58],['Sauter',4/3,88],['Mass',1.5,118]].forEach(([n,v,y])=>{g+=`<path d="M${X(v)} ${y+2}V150" stroke="var(--red)" stroke-width="3"/><circle cx="${X(v)}" cy="150" r="7" fill="var(--red)"/>`+t(X(v)+8,y+8,`${n} ${v.toFixed(2)}`,21,'var(--deep)','start');});
+ return svg('Number line from 1 to 2 cm: arithmetic 1.11, volume 1.21, Sauter 1.33, mass 1.50',220,g);})();
+const d=document.createElement('dialog');d.id='pop';d.setAttribute('aria-labelledby','popT');document.body.appendChild(d);let shown=1;
+const draw=()=>{const li=[...d.querySelectorAll('li')];li.forEach((e,i)=>e.hidden=i>=shown);d.querySelector('.row').hidden=shown>=li.length;};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mt],[data-ms],[data-fs]');if(!b)return;
+ if(b.dataset.mt){const nx=b.dataset.nx;showMean(+b.dataset.mt);$('mTabs').children[cm].focus({preventScroll:true});if(nx)$('mTabs').scrollIntoView({block:'start'});return;}
+ show(b.dataset.fs?F:M[+b.dataset.ms]);});
+const show=m=>{
+ d.innerHTML=`<div class="hd"><h3 id="popT">${m.n}</h3><button type="button" class="ghost" id="popX">Close</button></div><p class="idea">${m.q}</p>${m.f?`<div class="fm">${m.f}</div>`:''}<p class="note">${m.nt||`Using our 9 sugar cubes: x<sub>1</sub> = 0.5 at D<sub>1</sub> = 1 cm, and x<sub>2</sub> = 0.5 at D<sub>2</sub> = 2 cm.`}</p><ol aria-live="polite">${m.s.map((q,i)=>`<li${q[0]==='Answer'?' class="end"':''}><b>${i+1}</b><div><strong>${q[0]}</strong><span class="m">${q[1]}</span></div></li>`).join('')}</ol><div class="row"><button type="button" id="popN" autofocus>Next step</button><button type="button" class="ghost" id="popA">Show all</button></div>`;
+ shown=1;draw();d.showModal();d.scrollTop=0;};
+kit={pop:show,fm:Object.fromEntries(M.map(m=>[m.k,m.f])),svg,t,cube,heap,ar,fr};
+d.addEventListener('click',e=>{if(e.target===d||e.target.id==='popX')d.close();else if(e.target.id==='popN'||e.target.id==='popA'){shown=e.target.id==='popA'?99:shown+1;draw();if(shown<99)d.querySelectorAll('li')[shown-1].scrollIntoView({block:'nearest'});if(d.querySelector('.row').hidden)d.querySelector('#popX').focus({preventScroll:true});}});}
+
+// mean diameters
+const presets={
+ lec1:{n:'course notes Example 3, the 491 g sample from Lecture 1',D:[1.290,1.090,0.925,0.725,0.513,0.363,0.256,0.181,0.128,0.098],x:[0.0186,0.0654,0.0811,0.4795,0.1815,0.1108,0.0448,0.0147,0.0025,0.0011],b:['14/16','16/18','18/20','20/30','30/40','40/50','50/70','70/100','100/140','140/pan']},
+ sand:{n:'Crushed quartz from the Lecture 1 challenge (course notes Example 5), pan left out',D:[4.013,2.845,2.007,1.409,1.001,0.711,0.503,0.356,0.252,0.178,0.126,0.089],x:[0.0251,0.125,0.3207,0.257,0.159,0.0538,0.021,0.0102,0.0077,0.0058,0.0041,0.0031],b:['4/6','6/8','8/10','10/14','14/20','20/28','28/35','35/48','48/65','65/100','100/150','150/200']}
+};
+let cur={},mS=[];
+function loadPreset(){const p=presets.lec1;cur={D:p.D.slice(),x:p.x.slice(),b:p.b};
+  $('mBody').innerHTML=cur.b.map((b,i)=>`<tr><td>${b}</td><td class="n"><input id="mD${i}" type="number" step="0.001" value="${cur.D[i]}" aria-label="Size for ${b}"></td><td class="n"><input id="mx${i}" type="number" step="0.0001" value="${cur.x[i]}" aria-label="Mass fraction for ${b}"></td><td class="n" id="c1_${i}"></td><td class="n" id="c0_${i}"></td><td class="n" id="c2_${i}"></td><td class="n" id="c3_${i}"></td></tr>`).join('');meanCalc();}
+function meanCalc(){
+  let S0=0,S1=0,S2=0,S3=0,X=0;
+  cur.b.forEach((_,i)=>{const D=num('mD'+i),x=num('mx'+i);const ok=D>0&&x>=0;const a=ok?x/D:0,b0=ok?x*D:0,c=ok?x/D**2:0,d=ok?x/D**3:0;S0+=b0;S1+=a;S2+=c;S3+=d;X+=ok?x:0;
+    $('c1_'+i).innerHTML=`<button type="button" class="cellb" data-cell="1,${i}" aria-haspopup="dialog">${f(a,4)}</button>`;$('c0_'+i).innerHTML=`<button type="button" class="cellb" data-cell="0,${i}" aria-haspopup="dialog">${f(b0,4)}</button>`;$('c2_'+i).innerHTML=`<button type="button" class="cellb" data-cell="2,${i}" aria-haspopup="dialog">${f(c,4)}</button>`;$('c3_'+i).innerHTML=`<button type="button" class="cellb" data-cell="3,${i}" aria-haspopup="dialog">${f(d,4)}</button>`;});
+  $('mSum').innerHTML=`<td><b>Σ</b></td><td></td><td class="n"><b>${f(X,4)}</b></td><td class="n"><b>${f(S1,4)}</b></td><td class="n"><b>${f(S0,4)}</b></td><td class="n"><b>${f(S2,4)}</b></td><td class="n"><b>${f(S3,4)}</b></td>`;
+  mS=[S0,S1,S2,S3];const m=[['Arithmetic',S2/S3,'N'],['Mass',S0,'W'],['Volume',Math.cbrt(1/S3),'V'],['Sauter',1/S1,'S']];
+  $('mOuts').innerHTML=m.map((r,i)=>`<button type="button"${i===3?' class="key"':''} data-mean="${r[2]}" aria-haspopup="dialog"><b>${f(r[1],3)} mm</b><span>${r[0]} mean</span><i>Show steps ›</i></button>`).join('');
+  const ds=cur.b.map((_,i)=>num('mD'+i)).filter(v=>v>0);const mx=Math.max(...ds,...m.map(r=>r[1]).filter(Number.isFinite))*1.08;
+  const P=v=>v/mx*100;
+  $('mAxis').innerHTML=m.filter(r=>Number.isFinite(r[1])).sort((p,q)=>p[1]-q[1]).map((r,i,a)=>`<div class="mk" style="left:${P(r[1])}%;height:${30+(a.length-1-i)*24}px"><span>${r[0]} ${f(r[1],3)}</span></div>`).join('');
+  const step=mx>2?1:mx>0.5?0.25:mx>0.2?0.05:0.025;let t='';for(let v=0;v<=mx;v+=step)t+=`<span style="left:${P(v)}%">${+v.toFixed(3)}</span>`;$('mTicks').innerHTML=t;
+}
+$('mReset').addEventListener('click',loadPreset);
+$('mBody').addEventListener('input',meanCalc);
+loadPreset();
+quiz($('whichq'),[
+ {q:'Designing a catalyst bed where reaction happens on the particle surface.',o:['Mass mean','Sauter mean','Arithmetic mean'],a:1,why:'Surface per volume matters, so use the Sauter mean.'},
+ {q:'Counting particles in stack emissions with an optical counter.',o:['Arithmetic mean','Mass mean','Volume mean'],a:0,why:'A count gives the number (arithmetic) mean.'},
+ {q:'Estimating where most of the tonnes of crusher product sit.',o:['Sauter mean','Mass mean','Arithmetic mean'],a:1,why:'Mass-weighted: the mass mean.'}
+]);
+
+// Example 3: tappable cells and answers
+{const C={1:['x / D','It tells us how much skin is in this group.',(x,D)=>`${x} / ${D}`],0:['x × D','It is this group’s part of the mass mean.',(x,D)=>`${x} × ${D}`],2:['x / D²','It is the number of grains × their size.',(x,D)=>`${x} / ${D}²`],3:['x / D³','It tells us how many grains are in this group.',(x,D)=>`${x} / ${D}³`]};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cell],[data-mean],[data-sx]');if(!b)return;const g=(x,d=4)=>f(x,d);
+ if(b.dataset.cell){const [c,i]=b.dataset.cell.split(',').map(Number),x=num('mx'+i),D=num('mD'+i);
+  kit.pop({n:`${C[c][0]} for group ${cur.b[i]}`,q:C[c][1],nt:`Group ${cur.b[i]}: passed ${cur.b[i].split('/')[0]} mesh and stopped ${cur.b[i].endsWith('pan')?'in the pan':'on '+cur.b[i].split('/')[1]+' mesh'}.`,s:[['Its share of the mass.',`x = ${x}`],['Its average size.',`D = ${D} mm`],['Put them in.',C[c][2](x,D)],['Answer',b.textContent]]});}
+ else if(b.dataset.mean){const k=b.dataset.mean,S=mS,nt='Totals from the last row of the table.',T={
+  N:['Arithmetic mean','Count the grains.',[['Total of the x / D² column.',g(S[2])],['Total of the x / D³ column.',g(S[3])],['Divide the first by the second.',`${g(S[2])} / ${g(S[3])}`],['Answer',g(S[2]/S[3],3)+' mm']]],
+  W:['Mass mean','Weigh the groups.',[['Total of the x × D column.',g(S[0])],['That is already the answer.','Σ(x × D)'],['Answer',g(S[0],3)+' mm']]],
+  V:['Volume mean','Same number of grains, same volume.',[['Total of the x / D³ column.',g(S[3])],['Divide 1 by it.',`1 / ${g(S[3])} = ${g(1/S[3],5)}`],['Take the cube root.',`∛${g(1/S[3],5)}`],['Answer',g(Math.cbrt(1/S[3]),3)+' mm']]],
+  S:['Sauter mean','Same skin for each mm³.',[['Total of the x / D column.',g(S[1])],['Divide 1 by it.',`1 / ${g(S[1])}`],['Answer',g(1/S[1],3)+' mm']]]}[k];
+  kit.pop({n:T[0],q:T[1],f:kit.fm[k],nt,s:T[2]});}
+ else kit.pop(SX[b.dataset.sx]());});}
+
+// surface and number (Example 5); pan left out
+const s5={D:presets.sand.D,x:presets.sand.x},SX=(()=>{const r=0.00265,S=p=>s5.x.reduce((t,x,i)=>t+x/s5.D[i]**p,0),s1=S(1),s3=S(3),w=s5.x.reduce((a,b)=>a+b,0),Aw=6/(0.571*r)*s1/w,Nw=s3/(0.8*r)/w,L=s5.x[11]/s5.D[11]**3,d=(x,k)=>f(x,k);
+ const u=['Change the density to g/mm³: 1 kg = 1000 g and 1 m³ = 1 000 000 000 mm³.','2650 kg/m³ = 0.00265 g/mm³'],p=['The pan is left out, so the fractions add up to less than 1.',`1 − 0.0075 = ${d(w,4)}`],nt='Crushed quartz: density 2650 kg/m³, Φ<sub>s</sub> = 0.571, a = 0.8.';
+ $('sOuts').innerHTML=[['A',d(Aw,0)+' mm²','skin in 1 gram, A<sub>w</sub>'],['N',d(Nw,0),'grains in 1 gram, N<sub>w</sub>'],['L',d(L/s3,2),'share of the grains in the 150/200 group']].map(q=>`<button type="button" data-sx="${q[0]}" aria-haspopup="dialog"><b>${q[1]}</b><span>${q[2]}</span><i>Show steps ›</i></button>`).join('');
+ const n=s5.x.map((x,i)=>x/s5.D[i]**3),mx=Math.max(...s5.x),mn=Math.max(...n),pc=v=>v<0.1?'<0.1 %':v.toFixed(1)+' %';
+ $('duo').innerHTML=s5.D.map((D,i)=>`<div class="duo${i===11?' hl':''}"><span>${D.toFixed(3)}</span><div class="bb m"><div class="bar"><i style="width:${s5.x[i]/mx*100}%"></i></div><span>${pc(s5.x[i]*100)}</span></div><div class="bb c"><div class="bar"><i style="width:${n[i]/mn*100}%"></i></div><span>${pc(n[i]/s3*100)}</span></div></div>`).join('');
+ const fa=kit.fr('6','Φ<sub>s</sub> ρ'),fn=kit.fr('1','a ρ'),FA=`<span>A<sub>w</sub></span> = ${fa} × <span>Σ(x<sub>i</sub> / D<sub>i</sub>)</span>`,FN=`<span>N<sub>w</sub></span> = ${fn} × <span>Σ(x<sub>i</sub> / D<sub>i</sub>³)</span>`;
+ $('fmA').innerHTML=FA;$('fmN').innerHTML=FN;
+ return {A:()=>({n:'Skin in 1 gram',q:'Add the surface of all the grains in 1 gram.',f:FA,nt,s:[u,['Find x / D for each of the 12 groups, then add.',`0.0251 / 4.013 + 0.1250 / 2.845 + … = ${d(s1,4)}`],p,['Divide, so it is for 1 full gram.',`${d(s1,4)} / ${d(w,4)} = ${d(s1/w,4)}`],['Find the part in front.',`6 / (0.571 × 0.00265) = ${d(6/(0.571*r),0)}`],['Multiply.',`${d(6/(0.571*r),0)} × ${d(s1/w,4)}`],['Answer',`${d(Aw,0)} mm² per gram`],['What it means.',`1 gram of this sand has the skin of a square ${d(Math.sqrt(Aw),0)} mm wide.`]]}),
+ N:()=>({n:'Number of grains in 1 gram',q:'How many grains would you count in 1 gram?',f:FN,nt,s:[u,['Find x / D³ for each of the 12 groups, then add.',`0.0251 / 4.013³ + 0.1250 / 2.845³ + … = ${d(s3,4)}`],p,['Divide, so it is for 1 full gram.',`${d(s3,4)} / ${d(w,4)} = ${d(s3/w,4)}`],['Find the part in front.',`1 / (0.8 × 0.00265) = ${d(1/(0.8*r),1)}`],['Multiply.',`${d(1/(0.8*r),1)} × ${d(s3/w,4)}`],['Answer',`${d(Nw,0)} grains per gram`]]}),
+ L:()=>({n:'Which group has the most grains?',q:'x / D³ tells us how many grains are in each group. Compare the smallest group with the total.',nt,s:[['The 150/200 group: x = 0.0031 and D = 0.089 mm.',`0.0031 / 0.089³ = ${d(L,4)}`],['The total for all groups.',d(s3,4)],['Divide the group by the total.',`${d(L,4)} / ${d(s3,4)}`],['Answer',`${d(L/s3,2)}, or half of the grains`],['What it means.','This group has only 0.3 % of the mass. Tiny grains weigh very little, but there are very many of them.']]}),
+ why:()=>({n:'Where the formulas come from',q:'Start with m grams of grains that are all one size, D.',nt:'From slides 40 to 43.',s:[['Volume of all the grains.','m / ρ'],['Divide by the volume of one grain, v<sub>p</sub>. This gives the number of grains.','N = m / (ρ v<sub>p</sub>)'],['Sphericity links skin and volume of one grain.','S<sub>p</sub> / v<sub>p</sub> = 6 / (Φ<sub>s</sub> D)'],['Skin of all the grains = number × skin of one.','A = N S<sub>p</sub> = 6m / (Φ<sub>s</sub> ρ D)'],['In a mixed powder, do this for each group and add. For 1 gram, each group has mass x<sub>i</sub>.','A<sub>w</sub> = 6 / (Φ<sub>s</sub> ρ) × Σ(x<sub>i</sub> / D<sub>i</sub>)'],['For the number, one grain has volume a D³.','N<sub>w</sub> = 1 / (a ρ) × Σ(x<sub>i</sub> / D<sub>i</sub>³)']]}),
+ bulk:()=>{const e=+$('eV').value,R=num('rhoS');return {n:'Bulk density',q:'How heavy is 1 m³ of the powder, with the air inside it?',nt:`Voidage e = ${e.toFixed(2)}, particle density = ${R} kg/m³.`,s:[['Find the solid share of the box.',`1 − ${e.toFixed(2)} = ${(1-e).toFixed(2)}`],['Multiply by the particle density.',`${(1-e).toFixed(2)} × ${R}`],['Answer',`${f((1-e)*R,0)} kg/m³`]]};}};})();
+{const {svg,t,cube,heap,ar}=kit;
+$('cutPic').innerHTML=svg('One 2 cm cube with 24 square cm of skin is cut into eight 1 cm cubes with 48 square cm of skin',215,cube(40,130,72)+ar('M158 92h56M204 82l10 10l-10 10')+t(186,74,'cut',19)+heap(246,130,36)+t(90,160,'1 grain')+t(90,188,'24 cm² of skin')+t(350,160,'8 grains')+t(350,188,'48 cm² of skin'));
+// hoppers: level powder sinking, an arch, a rat-hole
+const wall='<path d="M40 14V96L92 152V168M200 14V96L148 152V168" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>',P=d=>`<path d="${d}" fill="#d8ad70"/>`,dn=(x,y)=>`<path d="M${x} ${y}v26M${x-7} ${y+19}l7 7l7 -7" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ H=[['Mass flow: good','All the powder moves down together.',P('M42 34H198V96L146 151V176H94V151L42 96Z')+dn(80,52)+dn(120,52)+dn(160,52)+dn(120,104)],
+ ['Arch: stuck','Grains lock together like a bridge. Nothing comes out.',P('M42 34H198V96L168 128Q120 84 72 128L42 96Z')+'<path d="M72 128Q120 84 168 128" fill="none" stroke="var(--red)" stroke-width="4"/>'],
+ ['Rat-hole: partly stuck','Only the centre flows. The rest stays and gets old.',P('M42 34L104 60V151H94V151L42 96Z')+P('M198 34L136 60V151H146V151L198 96Z')+dn(120,64)+dn(120,112)]];
+$('hopPics').innerHTML=H.map(h=>`<div><svg viewBox="0 0 240 184" role="img" aria-label="${h[0]}. ${h[1]}">${h[2]}${wall}</svg><p><b>${h[0]}.</b> ${h[1]}</p></div>`).join('');}
+
+// bulk density
+function bulk(){const e=+$('eV').value;$('eOut').textContent=e.toFixed(2);$('bulkOut').textContent=f((1-e)*num('rhoS'),0)+' kg/m³';$('voidPic').innerHTML=`<svg viewBox="0 0 300 120" role="img" aria-label="Box: ${((1-e)*100).toFixed(0)} % grains and ${(e*100).toFixed(0)} % air"><rect x="10" y="16" width="280" height="56" fill="light-dark(#dcecf5,#1d3340)"/><rect x="10" y="16" width="${280*(1-e)}" height="56" fill="#d8ad70"/><rect x="10" y="16" width="280" height="56" fill="none" stroke="var(--ink)" stroke-width="3"/><g font-family="Inter,Arial" font-size="17" font-weight="700" fill="var(--deep)"><text x="10" y="100">grains ${((1-e)*100).toFixed(0)} %</text><text x="290" y="100" text-anchor="end">air ${(e*100).toFixed(0)} %</text></g></svg>`;}
+$('eV').addEventListener('input',bulk);$('rhoS').addEventListener('input',bulk);bulk();
+// repose
+function repose(){const t=+$('rep').value;$('repOut').textContent=t;const h=Math.min(100,130*Math.tan(t*Math.PI/180));const w=Math.min(130,100/Math.tan(t*Math.PI/180));
+  $('heap').setAttribute('d',`M${150-w} 120 L150 ${120-h} L${150+w} 120 Z`);
+  $('repClass').textContent=t<30?'Free-flowing':t<45?'Fair to passable':t<70?'Poor, cohesive':'Highly agglomerated';}
+$('rep').addEventListener('input',repose);repose();
+// hopper
+function hopper(){const d=num('dt'),a=num('alpha');const Lc=d*Math.tan(a*Math.PI/180);$('lcOut').textContent='Lc = '+f(Lc,2)+' m';
+  const sv=$('hop');const X=h=>30+h/(3*Lc)*250,Y=p=>150-p*120;let pts=[];for(let i=0;i<=60;i++){const h=i/60*3*Lc;pts.push(`${X(h)},${Y(1-Math.exp(-h/Lc))}`);}
+  sv.innerHTML=Number.isFinite(Lc)&&Lc>0?`<line x1="30" y1="150" x2="290" y2="150" stroke="var(--ink)" stroke-width="2"/><line x1="30" y1="150" x2="30" y2="20" stroke="var(--ink)" stroke-width="2"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--red)" stroke-width="3"/><line x1="${X(Lc)}" y1="150" x2="${X(Lc)}" y2="${Y(0.632)}" stroke="var(--deep)" stroke-dasharray="4 4" stroke-width="2"/><text x="${X(Lc)+6}" y="140" font-size="13" fill="var(--deep)" font-family="Inter,Arial">Lc</text><text x="160" y="168" font-size="12" fill="var(--soft)" text-anchor="middle" font-family="Inter,Arial">fill height</text><text x="36" y="16" font-size="12" fill="var(--soft)" font-family="Inter,Arial">floor pressure</text>`:'';}
+$('dt').addEventListener('input',hopper);$('alpha').addEventListener('input',hopper);hopper();
+// mixing
+const mt=[30,60,90,120,150],ms=[0.025,0.006,0.015,0.018,0.019];
+$('mixBody').innerHTML=mt.map((t,i)=>`<tr><td class="n">${t}</td><td class="n"><input id="ms${i}" type="number" step="0.001" value="${ms[i]}" aria-label="Variance at ${t} s"></td><td class="n" id="mb${i}"></td></tr>`).join('');
+function mix(){const p=num('pp'),n=num('nn');const s0=p*(1-p),sr=s0/n;const b=mt.map((_,i)=>(s0-num('ms'+i))/(s0-sr));
+  b.forEach((v,i)=>$('mb'+i).textContent=f(v,3));
+  let bi=0;b.forEach((v,i)=>{if(v>b[bi])bi=i;});$('mixMsg').textContent=`Best mixed at ${mt[bi]} s (b = ${f(b[bi],3)}). `+(bi<mt.length-1?'Mixing longer makes it worse: the blend starts to segregate.':'');
+  const sv=$('mixc'),W=sv.clientWidth||400,H=220,L=40,R=12,T=12,B=34;const X=t=>L+(t-mt[0])/(mt[mt.length-1]-mt[0])*(W-L-R);const lo=Math.min(0.8,...b.filter(Number.isFinite)),Y=v=>T+(1-(v-lo)/(1-lo))*(H-T-B);
+  let g=`<g font-family="Inter,Arial" font-size="12" fill="var(--soft)">`;[lo,(lo+1)/2,1].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text>`);
+  mt.forEach(t=>g+=`<text x="${X(t)}" y="${H-B+16}" text-anchor="middle">${t}</text>`);g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Mixing time (s)</text></g>`;
+  g+=`<polyline points="${mt.map((t,i)=>`${X(t)},${Y(b[i])}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="3"/>`+mt.map((t,i)=>`<circle cx="${X(t)}" cy="${Y(b[i])}" r="${i===bi?7:4}" fill="${i===bi?'var(--deep)':'var(--red)'}"/>`).join('');
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=g;}
+['pp','nn'].forEach(id=>$(id).addEventListener('input',mix));$('mixBody').addEventListener('input',mix);
+const mixObs=new ResizeObserver(mix);mixObs.observe($('mixc'));mix();
+
+// challenge: Example 4
+const rows=[['14','A','0.2355','1.409','0.2722'],['20','0.833','0.1595','0.999','B'],['28','0.585','0.0535','C','D'],['35','E','F','0.503','0.0382'],['48','0.294','G','H','0.0283'],['65','0.205','I','J','0.0202']];
+const key={A:[1.167,0.003],B:[0.1127,0.0006],C:[0.709,0.002],D:[0.0592,0.0006],E:[0.421,0.004],F:[0.0210,0.0006],G:[0.0099,0.0004],H:[0.3575,0.003],I:[0.0081,0.0004],J:[0.2495,0.002]};
+const cell=v=>/^[A-J]$/.test(v)?`<span class="letter">${v}</span><input id="pz${v}" inputmode="decimal" aria-label="Value ${v}">`:v;
+$('pBody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n">${cell(v)}</td>`).join('')}</tr>`).join('');
+function mark(el,ok){el.classList.remove('good','badc');if(el.value.trim()!=='')el.classList.add(ok?'good':'badc');}
+$('pCheck').addEventListener('click',()=>{let r=0,e=0;for(const k in key){const el=$('pz'+k),v=parseFloat(el.value);if(!el.value.trim()){e++;continue;}const ok=Math.abs(v-key[k][0])<=key[k][1];mark(el,ok);if(ok)r++;}
+  $('pMsg').textContent=`${r} of 10 correct`+(e?`, ${e} still empty.`:'.')+(r===10?' Case solved!':'');$('pMsg').style.color=r===10?'var(--ok)':'var(--ink)';});
+$('pShow').addEventListener('click',()=>{for(const k in key){$('pz'+k).value=key[k][0];mark($('pz'+k),true);}
+  $('pMsg').textContent='All ten values are filled in.';$('pMsg').style.color='var(--ok)';
+ kit.pop({n:'Solution, A to J',q:'Use only two rules: average size = (opening above + this opening) / 2, and fraction smaller = value above − x on this sieve.',nt:'The sieve above 14 mesh is 10 mesh, 1.651 mm.',s:[['A: opening of 14 mesh. Turn the average rule around: 2 × average − opening above.','2 × 1.409 − 1.651 = 1.167 mm'],['B: fraction smaller than 20 mesh.','0.2722 − 0.1595 = 0.1127'],['C: average size on 28 mesh.','(0.833 + 0.585) / 2 = 0.709 mm'],['D: fraction smaller than 28 mesh.','0.1127 − 0.0535 = 0.0592'],['E: opening of 35 mesh, like A.','2 × 0.503 − 0.585 = 0.421 mm'],['F: mass fraction on 35 mesh.','0.0592 − 0.0382 = 0.0210'],['G: mass fraction on 48 mesh.','0.0382 − 0.0283 = 0.0099'],['H: average size on 48 mesh, using E.','(0.421 + 0.294) / 2 = 0.358 mm'],['I: mass fraction on 65 mesh.','0.0283 − 0.0202 = 0.0081'],['J: average size on 65 mesh.','(0.294 + 0.205) / 2 = 0.250 mm']]});});
+$('pClear').addEventListener('click',()=>{for(const k in key){$('pz'+k).value='';$('pz'+k).classList.remove('good','badc');}$('pMsg').textContent='';});
+let left=720,tick=null;const showT=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+$('tStart').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null;$('tStart').textContent='Start';return;}$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,left-1);showT();if(!left){clearInterval(tick);tick=null;$('tStart').textContent='Start';$('timer').textContent='Time!';}},1000);});
+$('tReset').addEventListener('click',()=>{clearInterval(tick);tick=null;left=720;$('tStart').textContent='Start';showT();});
+
+// exit
+$('e1c').addEventListener('click',()=>{const a=parseFloat($('e1a').value),b=parseFloat($('e1b').value);const oa=Math.abs(a-55)<=0.5,ob=Math.abs(b-18.18)<=0.2;mark($('e1a'),oa);mark($('e1b'),ob);
+  $('e1m').textContent=oa&&ob?'Correct: mass mean = 0.5(10) + 0.5(100) = 55 µm; Sauter = 1/(0.5/10 + 0.5/100) = 18.2 µm.':'Hint: mass mean = Σ xD; Sauter = 1/Σ(x/D).';$('e1m').style.color=oa&&ob?'var(--ok)':'var(--bad)';});
+$('e2c').addEventListener('click',()=>{const a=parseFloat($('e2a').value),ok=Math.abs(a-24000)<=200;mark($('e2a'),ok);$('e2m').textContent=ok?'Correct: A = 6m/(Φs ρp Dp) = 6 × 10 g / (1 × 0.0025 g/mm³ × 1 mm) = 24 000 mm².':'Hint: A = 6m/(Φs ρp Dp); use g and mm, so ρp = 0.0025 g/mm³ and Φs = 1.';$('e2m').style.color=ok?'var(--ok)':'var(--bad)';});
+quiz($('exq'),[{q:'3. To predict how fast that powder dissolves, which mean do you use?',o:['Mass mean','Sauter mean','Volume mean'],a:1,why:'Dissolving happens at the surface, so the Sauter mean (18 µm), not 55 µm.'}]);
+}
+</script>
+</body>
+</html>
