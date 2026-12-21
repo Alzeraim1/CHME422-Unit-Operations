@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+.seg{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:700;margin:12px 0 6px}.seg span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}.seg .a{background:var(--red);color:#fff}.seg .b{background:var(--rock);color:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-22.html">Lecture 22</a><a href="lecture-24.html">Lecture 24</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 23 · Chapter 15</p>
+<h1>Clear liquid in, pure solid out</h1>
+<p>Crystallisation 1: solubility, supersaturation and crystal yield (Coulson &amp; Richardson §15.2, and the Chapter 7 Crystallization slides).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+</div></section>
+
+<section class="band alt" id="why"><div class="wrap">
+<span class="tag">3–12 min · Why crystals?</span>
+<h2>A crystal does not like strangers</h2>
+<div class="grid2"><div class="card"><h3>How can a dirty solution give a pure solid?</h3><svg class="fig" id="cr" viewBox="0 0 360 200" role="img" aria-label="A regular grid of salt particles. Impurities stay in the liquid outside."></svg><p style="margin:0">A crystal is a regular pattern. Only the right particles fit in the pattern, so the impurities stay in the liquid. This liquid is called the <b>mother liquor</b>.</p></div>
+<div><div class="card"><h3>Where do we use it?</h3><ul class="l"><li>Salt, sugar and fertiliser</li><li>Most medicines that come as tablets</li><li>Any product that must be pure and easy to pack and store</li></ul><p style="margin:12px 0 0">We care about four things: <b>yield, purity, size and shape</b>. Crystals of one size are easier to filter, wash and dry.</p></div>
+<div class="card gap"><h3>Some crystals keep water inside</h3><p>These are <b>hydrates</b>, for example Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O. Salt without water is <b>anhydrous</b>.</p><p>Slide 3: a sample of NiCl<sub>2</sub>·xH<sub>2</sub>O has a mass of <b>0.470 g</b>. After heating, <b>0.256 g</b> of NiCl<sub>2</sub> remains (129.6 g/mol). Find x.</p>
+<div data-ex="1"></div>
+</div></div></div>
+</div></section>
+
+<section class="band" id="solub"><div class="wrap">
+<span class="tag">12–27 min · Solubility</span>
+<h2>How much salt can the water hold?</h2>
+<div class="grid2"><div class="card"><h3>Cool the tank</h3><svg class="fig" id="so" viewBox="0 0 360 220" role="img" aria-label="Solubility of four salts against temperature, with the cooling path of the chosen salt."></svg><label for="sS">Salt</label> <select id="sS"><option value="0">KNO₃</option><option value="1">KCl</option><option value="2">NaCl</option><option value="3">Na₂SO₄</option></select><p style="margin:10px 0 0"></p><label for="sA">Start, saturated: <span id="sAo"></span> °C</label><input type="range" id="sA" min="10" max="100" value="70"><label for="sB">Cool to: <span id="sBo"></span> °C</label><input type="range" id="sB" min="0" max="90" value="20"><div class="outs" id="sO"></div><p class="msg" id="sM" aria-live="polite"></p><p class="note" style="margin:0">For 100 kg of water, no evaporation. Handbook values, rounded.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The line is equilibrium</h3>
+<p>On the solubility curve the solution is <b>saturated</b>: it holds as much salt as it can. We write this concentration as <b>c*</b>, in kg of anhydrous salt per kg of water.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Steep curve: cool it</h3>
+<p>KNO<sub>3</sub> loses most of its solubility when it cools. Cooling alone gives many crystals.</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Flat curve: evaporate</h3>
+<p>NaCl is almost as soluble in cold water as in hot water. So we must <b>remove water</b>. This is how sea salt is made in open ponds.</p>
+</div></div>
+<div class="card"><div class="no">4</div><div><h3>A strange one</h3>
+<p>Na<sub>2</sub>SO<sub>4</sub> has a corner at about 32 °C. Below it, the crystals are the hydrate Na<sub>2</sub>SO<sub>4</sub>·10H<sub>2</sub>O. Above it, they are anhydrous. The curve even goes down a little.</p>
+</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="super"><div class="wrap">
+<span class="tag">27–37 min · Supersaturation</span>
+<h2>Too much salt, but still clear</h2>
+<div class="grid2"><div class="card"><h3>Move the solution</h3><svg class="fig" id="ms" viewBox="0 0 360 220" role="img" aria-label="Concentration against temperature with the stable, metastable and labile zones."></svg><label for="mT">Temperature: <span id="mTo"></span> °C</label><input type="range" id="mT" min="10" max="60" value="30"><label for="mC">Concentration: <span id="mCo"></span> kg/kg water</label><input type="range" id="mC" min="0.2" max="1" step="0.01" value="0.45"><div class="outs" id="mO"></div><p class="msg" id="mM" aria-live="polite"></p><p class="note" style="margin:0">A general picture (textbook Figure 15.8). The width of the middle zone is drawn larger than for most real salts.</p></div>
+<div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Three ways to say it</h3>
+<div class="eqn">Δc = c − c*<br>S = <span class="fr"><i>c</i><i>c*</i></span><br>φ = S − 1</div><p>S is the <b>supersaturation ratio</b>. S = 1 is saturated. S &gt; 1 can make crystals.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Three zones</h3>
+<p><b>Stable:</b> crystals dissolve. <b>Metastable:</b> old crystals grow, but new ones do not start by themselves. <b>Labile:</b> new crystals appear suddenly.</p>
+</div></div>
+</div>
+<div class="card gap"><h3>Your turn: slide Example 2</h3><p>At 293 K a sucrose solution contains <b>2.45 kg per kg of water</b>. Saturation is <b>2.04 kg per kg of water</b>. Find S in kg/kg water, and again in kg/kg <b>solution</b>.</p>
+<div data-ex="2"></div>
+</div></div></div>
+</div></section>
+
+<section class="band" id="yield"><div class="wrap">
+<span class="tag">37–51 min · Crystal yield</span>
+<h2>Follow the water</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Where does the water go?</h3>
+<p>Water at the start = water in the mother liquor + water inside the crystals + water evaporated.</p><div class="eqn">w<sub>1</sub> = w<sub>2</sub> + y <span class="fr"><i>R − 1</i><i>R</i></span> + w<sub>1</sub>E</div>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Where does the salt go?</h3>
+<div class="eqn">w<sub>1</sub>c<sub>1</sub> = w<sub>2</sub>c<sub>2</sub> + <span class="fr"><i>y</i><i>R</i></span></div>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Remove w<sub>2</sub>, and we get the yield</h3>
+<div class="eqn">y = R w<sub>1</sub> <span class="fr"><i>c<sub>1</sub> − c<sub>2</sub>(1 − E)</i><i>1 − c<sub>2</sub>(R − 1)</i></span></div><table><tbody><tr><td><b>w<sub>1</sub></b></td><td>water at the start, kg</td></tr><tr><td><b>c<sub>1</sub>, c<sub>2</sub></b></td><td>kg anhydrous salt per kg water, start and end</td></tr><tr><td><b>R</b></td><td>molar mass of hydrate ÷ molar mass of anhydrous salt</td></tr><tr><td><b>E</b></td><td>kg water evaporated per kg water at the start</td></tr></tbody></table>
+</div></div>
+</div>
+<div><div class="card"><h3>Solved together: slide Example 4</h3><p>We cool <b>1000 kg of Na<sub>2</sub>SO<sub>4</sub></b> (142) in <b>5000 kg of water</b> to 283 K. The solubility is then <b>9 kg/100 kg water</b>. The crystals are the decahydrate (322). <b>2%</b> of the water evaporates.</p>
+<ol class="stp"><li><h4>Ratio of molar masses</h4><p>R = <span class="fr"><i>322</i><i>142</i></span> = <b>2.27</b></p></li><li><h4>Concentrations</h4><p>c<sub>1</sub> = <span class="fr"><i>1000</i><i>5000</i></span> = 0.20, c<sub>2</sub> = 0.09, E = 0.02</p></li><li><h4>Yield</h4><p>y = 2.27 × 5000 × <span class="fr"><i>0.20 − 0.09(1 − 0.02)</i><i>1 − 0.09(2.27 − 1)</i></span> = <b>1432 kg</b></p></li><li><h4>Without evaporation</h4><p>E = 0 gives 1408 kg. So 2% evaporation adds only 24 kg.</p></li></ol></div>
+<div class="card gap"><h3>Your turn: slide Example 5</h3><p><b>1500 kg</b> of saturated KCl solution is cooled from 360 K to 290 K. The solubilities are <b>53</b> and <b>34 kg/100 kg water</b>. There is no evaporation and no hydrate, so R = 1.</p>
+<div data-ex="3"></div>
+</div></div></div>
+</div></section>
+
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">51–70 min · Group challenge · Slide Example 1</span>
+<h2>Washing soda from a hot solution</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p style="margin:0">A salt solution has a mass of <b>10,000 kg</b> and contains <b>30% Na<sub>2</sub>CO<sub>3</sub></b> by mass. It is cooled from 333 K to 293 K. The crystals are <b>Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O</b>. The solubility at 293 K is <b>21.5 kg of anhydrous salt per 100 kg of water</b>. Molar masses: 106.0 and 286.2. Find the yield (a) without evaporation, and (b) if water equal to 3% of the <b>total solution</b> evaporates.</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: prepare the numbers</h3>
+<div data-ex="4"></div>
+</div><div class="card"><h3>Part B: the two yields</h3>
+<div data-ex="5"></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: check it with a balance</h3><p>For case (a), find the mass of mother liquor and the mass of Na<sub>2</sub>CO<sub>3</sub> that stays in it.</p>
+<div data-ex="6"></div>
+</div><div class="card"><h3>Part D: decide as a team</h3><div id="chq"></div></div></div>
+</div></section>
+
+<section class="band" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Textbook Problem 15.1.</b> A saturated solution that contains 1500 kg of KCl at 360 K is cooled in an open tank to 290 K. The density of the solution is 1200 kg/m³. The solubility is 53.55 kg/100 kg water at 360 K and 34.5 at 290 K. Find the volume of the tank and the mass of crystals. Neglect evaporation.</li><li><b>From textbook Problem 15.5.</b> A solution of 500 kg of Na<sub>2</sub>SO<sub>4</sub> in 2500 kg of water is cooled to 283 K. The solubility is 8.9 kg/100 kg water and the crystals are the decahydrate. 2% of the water evaporates. Find the yield.</li><li><b>Cool or evaporate?</b> Use the chart on this page. We have 100 kg of water, saturated at 80 °C, and we cool to 20 °C. Find the crystals for KNO<sub>3</sub> and for NaCl. Which method do you choose for each salt, and why?</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: how to make crystals of the right size</h3><p>Today we found <b>how many</b> kilograms. But 1 kg can be fine dust or beautiful crystals. In Lecture 24 we control the size, and we choose the machine.</p></div></div>
+</div></section>
+
+<section class="band alt" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about solutions</h2>
+<div class="grid2"><div class="card"><h3>Why does evaporation help so little in Example 4?</h3><p style="margin:0">Each kilogram of water that evaporates leaves only c<sub>2</sub> kg of salt behind. When the solution is cold, c<sub>2</sub> is small. For NaCl, c<sub>2</sub> is about 0.36, so evaporation is much more useful there.</p></div>
+<div class="card"><h3>The real yield is a little different</h3><p style="margin:0">Some crystals dissolve when we wash them. Some mother liquor stays on the crystals and gives extra solid when it dries, but this solid is not pure. Also, published solubilities are for pure water, and real liquors are not pure.</p></div>
+<div class="card"><h3>One salt, many hydrates</h3><p style="margin:0">MgSO<sub>4</sub> can crystallise with 1, 6, 7 or 12 molecules of water (slide 4). The final temperature decides which one. So first find the hydrate, and only then calculate R.</p></div></div>
+</div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by all lectures ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,dot=(x,y,r=6,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,aq='light-dark(#2c6b88,#8cc7e2)';
+// linear plot: x and y = [from, to, step], c = curves [function or points, colour, dash, from, to], ex = extra drawing
+function plot(id,o){const L=50,R=344,T=30,B=178,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T),d=s=>s%1?(s*10%1?2:1):0;let s='';
+ for(let v=y0;v<=y1+ys/9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(v)+5,f(v,d(ys)),'end');
+ for(let v=x0;v<=x1+xs/9;v+=xs)s+=tx(X(v),B+18,f(v,d(xs)));
+ if(o.under)s+=o.under(X,Y);
+ for(const [c,col,dash,a=x0,b=x1] of o.c){let p='',up=false;const P=typeof c==='function'?Array.from({length:101},(_,i)=>{const x=a+(b-a)*i/100;return [x,c(x)];}):c;for(const [x,y] of P){if(!(y>=y0-1e-9&&y<=y1*1.0001)){up=false;continue;}p+=(up?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);up=true;}s+=`<path d="${p}" fill="none" stroke="${col}" stroke-width="3.5"${dash?' stroke-dasharray="6 5"':''}/>`;}
+ $(id).innerHTML=s+`<path d="M${L} ${T-6}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(6,16,o.yl,'start')+tx(197,B+36,o.xl)+(o.ex?o.ex(X,Y):'');}
+
+setup([["0–3", "Learning objectives", "objectives"], ["3–12", "Why crystals?", "why"], ["12–27", "Solubility", "solub"], ["27–37", "Supersaturation", "super"], ["37–51", "Crystal yield", "yield"], ["51–70", "Group challenge · Slide Example 1", "challenge"], ["70–75", "Exit ticket", "exit"]],
+[["objectives", "Objectives"], ["why", "Why crystals?"], ["solub", "Solubility"], ["super", "Supersaturation"], ["yield", "Crystal yield"], ["challenge", "Challenge"], ["exit", "Exit ticket"], ["extra", "Extra reading"]],
+[["Explain why crystallisation gives a pure solid, and read a solubility curve.", "solub", "Solubility"], ["Choose cooling or evaporation for a given salt.", "solub", "Solubility"], ["Calculate the supersaturation and say what will happen to the solution.", "super", "Slide Example 2"], ["Calculate the crystal yield, also for hydrates and with evaporation.", "yield", "Slide Examples 4 and 5"], ["Check a yield with a water balance and a salt balance.", "challenge", "Slide Example 1"]]);
+
+// ---------- crystal picture ----------
+{let s='<rect width="360" height="200" fill="none"/>';for(let i=0;i<5;i++)for(let j=0;j<5;j++)s+=`<rect x="${104+i*31}" y="${24+j*31}" width="28" height="28" rx="5" fill="var(--red)"/>`;for(const [x,y] of[[30,40],[62,120],[40,165],[300,50],[330,120],[296,160],[285,100]])s+=dot(x,y,9,aq);for(const [x,y] of[[70,60],[28,100],[318,84],[330,172],[78,176]])s+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="var(--red)" opacity=".55"/>`;$('cr').innerHTML=s+tx(180,195,'Red: salt. Blue: impurity.');}
+// ---------- solubility, kg per 100 kg water at 0, 10 … 100 °C (Na2SO4 has its corner at 32.4 °C) ----------
+const T10=v=>v.map((y,i)=>[i*10,y]),SOL=[['KNO₃',T10([13.3,20.9,31.6,45.8,63.9,85.5,110,138,169,202,246])],['KCl',T10([28,31.2,34.2,37.2,40.1,42.6,45.8,48.3,51.3,54,56.3])],['NaCl',T10([35.7,35.8,35.9,36.1,36.4,37,37.1,37.8,38,38.5,39.2])],['Na₂SO₄',[[0,4.9],[10,9.1],[20,19.5],[30,40.8],[32.4,49.7],[40,48.8],[50,46.7],[60,45.3],[80,43.7],[100,42.5]]]],at=(P,x)=>{let i=1;while(i<P.length-1&&P[i][0]<x)i++;const [a,b]=[P[i-1],P[i]];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);};
+on(['sS','sA','sB'],()=>{const k=+$('sS').value,P=SOL[k][1],a=+$('sA').value,b=Math.min(a,+$('sB').value),c1=at(P,a),c2=at(P,b),R=k===3&&b<32.4?322/142:1,y=Math.max(0,100*R*(c1-c2)/100/(1-c2/100*(R-1)));$('sAo').textContent=a;$('sBo').textContent=b;
+ plot('so',{x:[0,100,20],y:[0,200,50],xl:'Temperature, °C',yl:'Solubility, kg per 100 kg water',c:SOL.map((s,i)=>[s[1],i===k?'var(--red)':'var(--rock)']),ex:(X,Y)=>{const cy=v=>Y(Math.min(200,v));return arr(`M${X(a)} ${cy(c1)}H${X(b)}`,'var(--ink)',2.5)+arr(`M${X(b)} ${cy(c1)}V${cy(c2)}`,aq,4)+dot(X(a),cy(c1))+dot(X(b),cy(c2),6,aq)+tx(X(80)-8,Y(178),'KNO₃','end')+tx(X(100),Y(63),'KCl','end')+tx(X(23),Y(5),'Na₂SO₄','start')+tx(X(76),Y(22),'NaCl');}});
+ out('sO',[[f(y,1)+' kg','crystals'+(R>1?' (·10H₂O)':'')],[f(c1,1)+' kg','salt in the hot water'],[f(100*y/R/c1,0)+'%','of the salt recovered']]);const p=y/R/c1;$('sM').textContent=a===b?'Move the second slider to cool the tank.':p>.5?'Cooling works well here.':p>.15?'Cooling gives some crystals. Perhaps also evaporate.':'Cooling is almost useless here. Evaporate the water.';});
+// ---------- zones ----------
+const cs=T=>.16+.0002*T*T,cl=T=>cs(T+13);
+on(['mT','mC'],()=>{const T=+$('mT').value,c=+$('mC').value,S=c/cs(T);$('mTo').textContent=T;$('mCo').textContent=f(c,2);
+ plot('ms',{x:[10,60,10],y:[0,1,.2],xl:'Temperature, °C',yl:'Concentration, kg/kg water',c:[[cs,'var(--red)'],[cl,'var(--ink)',1]],ex:(X,Y)=>tx(X(23),Y(.8),'Labile')+tx(X(46),Y(.7),'Metastable').replace('<text',`<text transform="rotate(-27 ${X(46)} ${Y(.7)})"`)+tx(X(51),Y(.3),'Stable')+dot(X(T),Y(c),8,aq)});
+ out('mO',[[f(S,2),'S = c/c*'],[f(c-cs(T),2),'Δc, kg/kg water'],[f(cs(T),2),'c* at this temperature']]);const m=$('mM');m.textContent=c<cs(T)?'Stable. A crystal in this solution dissolves.':c<cl(T)?'Metastable. Crystals grow, but new ones do not start. Good place to work.':'Labile. Many small crystals appear at once.';m.style.color=c>=cs(T)&&c<cl(T)?'var(--ok)':'var(--ink)';});
+examples({
+1:{u:'grams and moles.',f:[['NiCl<sub>2</sub>','× 10<sup>−3</sup> mol',1.975,.02],['x','',6,.1]],k:[['Hydrate','0.470 g'],['NiCl<sub>2</sub> after heating','0.256 g, 129.6 g/mol']],s:[['Moles of NiCl<sub>2</sub>','<span class="fr"><i>0.256</i><i>129.6</i></span> = <b>1.975 × 10<sup>−3</sup> mol</b>'],['Moles of water','<span class="fr"><i>0.470 − 0.256</i><i>18.02</i></span> = 11.88 × 10<sup>−3</sup> mol'],['Ratio','x = <span class="fr"><i>11.88</i><i>1.975</i></span> = <b>6</b><br>NiCl<sub>2</sub>·6H<sub>2</sub>O, nickel(II) chloride hexahydrate']]},
+2:{u:'both answers are ratios, so they have no unit.',f:[['S, per kg water','',1.20,.01],['S, per kg solution','',1.06,.01]],k:[['Solution','c = 2.45 kg/kg water'],['Saturation','c* = 2.04 kg/kg water']],s:[['Per kg of water','S = <span class="fr"><i>2.45</i><i>2.04</i></span> = <b>1.20</b>'],['Change to kg per kg of solution','c = <span class="fr"><i>2.45</i><i>2.45 + 1</i></span> = 0.710 and c* = <span class="fr"><i>2.04</i><i>2.04 + 1</i></span> = 0.671'],['Per kg of solution','S = <span class="fr"><i>0.710</i><i>0.671</i></span> = <b>1.06</b>'],['Meaning','The same solution has two values of S. Always say which unit you use.']]},
+3:{u:'kg. The 1500 kg is the mass of the solution, not of the water.',f:[['Water, w<sub>1</sub>','kg',980.4,3],['Crystals','kg',186.3,1.5]],k:[['Solution','1500 kg, saturated at 360 K'],['Solubility','c<sub>1</sub> = 0.53, c<sub>2</sub> = 0.34 kg/kg water'],['No hydrate, no evaporation','R = 1, E = 0']],s:[['Water in the solution','1 kg of water carries 0.53 kg of salt:<br>w<sub>1</sub> = <span class="fr"><i>1500</i><i>1.53</i></span> = <b>980.4 kg</b>'],['Yield','With R = 1 and E = 0, y = w<sub>1</sub>(c<sub>1</sub> − c<sub>2</sub>)<br>y = 980.4 × 0.19 = <b>186 kg</b>'],['Look at the result','The solution had 520 kg of KCl. We recover only 36% of it.']]},
+4:{u:'concentrations in kg of anhydrous salt per kg of water.',f:[['w<sub>1</sub>','kg',7000,1],['c<sub>1</sub>','kg/kg',.4286,.002],['R','',2.70,.01],['E in case (b)','kg/kg',.0429,.0005]],k:[['Solution','10,000 kg with 30% Na<sub>2</sub>CO<sub>3</sub>'],['Evaporation in (b)','3% of 10,000 kg']],s:[['Water and salt','Salt 3000 kg, water <b>7000 kg</b>'],['Start concentration','c<sub>1</sub> = <span class="fr"><i>3000</i><i>7000</i></span> = <b>0.4286</b>, and c<sub>2</sub> = 0.215'],['Ratio','R = <span class="fr"><i>286.2</i><i>106.0</i></span> = <b>2.70</b>'],['Evaporation','E uses the <b>water</b>, not the solution:<br>E = <span class="fr"><i>300</i><i>7000</i></span> = <b>0.0429</b>']]},
+5:{u:'kg of Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O.',f:[['(a) no evaporation','kg',6362,25],['(b) with evaporation','kg',6636,25]],k:[['From Part A','w<sub>1</sub> = 7000 kg, c<sub>1</sub> = 0.4286, R = 2.70'],['Solubility','c<sub>2</sub> = 0.215']],s:[['Bottom of the equation','1 − 0.215 × 1.70 = 0.6345'],['Case (a)','y = 2.70 × 7000 × <span class="fr"><i>0.4286 − 0.215</i><i>0.6345</i></span> = <b>6362 kg</b>'],['Case (b)','y = 2.70 × 7000 × <span class="fr"><i>0.4286 − 0.215 × 0.9571</i><i>0.6345</i></span> = <b>6636 kg</b>'],['Compare','The slides give 6370 and 6630 kg. The small difference is rounding.']]},
+6:{u:'kg.',f:[['Mother liquor','kg',3638,30],['Na<sub>2</sub>CO<sub>3</sub> in it','kg',644,8]],k:[['Total','10,000 kg'],['Crystals (a)','6362 kg']],s:[['Total balance','10,000 − 6362 = <b>3638 kg</b>'],['Salt in the liquor','3638 × <span class="fr"><i>21.5</i><i>121.5</i></span> = <b>644 kg</b>'],['Check the salt','In the crystals: <span class="fr"><i>6362</i><i>2.70</i></span> = 2356 kg<br>2356 + 644 = 3000 kg. The balance is correct.']]}
+});
+timer(19);
+quiz('chq',[{q:'A student forgets the hydrate and uses R = 1. How much Na<sub>2</sub>CO<sub>3</sub> does he think will crystallise?',o:['The same, 2356 kg','Less, 1495 kg','More, 3000 kg'],a:1,why:'7000 × (0.4286 − 0.215) = 1495 kg. The real value is 2356 kg, because the hydrate takes water away, and then more salt must leave the solution.'},{q:'You want more crystals from the same tank. What helps most?',o:['Cool more, if c* still falls','Stir faster'],a:0,why:'Stirring gets us to equilibrium faster, but the final yield depends on c<sub>2</sub>.'}]);
+quiz('exq',[{q:'1. A solution has S = 0.9. A crystal in it will…',o:['Grow','Dissolve','Stay the same'],a:1,why:'S is below 1, so the solution can still take more salt.'},{q:'2. Best way to crystallise NaCl from water:',o:['Cooling','Evaporation'],a:1,why:'Its solubility hardly changes with temperature.'},{q:'3. In the yield equation, c<sub>1</sub> is in kg of anhydrous salt per kg of…',o:['Water','Solution'],a:0,why:'Always change % by mass of solution to kg per kg of water first.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

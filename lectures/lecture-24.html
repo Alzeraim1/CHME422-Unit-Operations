@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+.seg{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:700;margin:12px 0 6px}.seg span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}.seg .a{background:var(--red);color:#fff}.seg .b{background:var(--rock);color:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-23.html">Lecture 23</a><a href="lecture-25.html">Lecture 25</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 24 · Chapter 15</p>
+<h1>Big crystals need patience</h1>
+<p>Crystallisation 2: nucleation, growth, seeding and crystallisers (Coulson &amp; Richardson §15.2–15.3, and the Chapter 7 Crystallization slides).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">We use the yield equation of Lecture 23 again: y = R w<sub>1</sub>[c<sub>1</sub> − c<sub>2</sub>(1 − E)] / [1 − c<sub>2</sub>(R − 1)].</p>
+</div></section>
+
+<section class="band alt" id="birth"><div class="wrap">
+<span class="tag">3–17 min · Nucleation and seeding</span>
+<h2>Same salt, same yield, different crystals</h2>
+<div class="grid2"><div class="card"><h3>Cool the same tank in two ways</h3><div class="row" id="cB" style="margin-bottom:12px"></div><svg class="fig" id="cp" viewBox="0 0 360 220" role="img" aria-label="Cooling path between the solubility line and the supersolubility line."></svg><svg class="fig" id="ct" viewBox="0 0 360 120" role="img" aria-label="Crystals in the tank. Fast cooling gives many small ones, slow cooling with seeds gives fewer large ones."></svg><label for="cT">Cooling progress: <span id="cTo"></span>%</label><input type="range" id="cT" min="0" max="100" value="100"><p id="cM" style="margin:10px 0 0;min-height:76px" aria-live="polite"></p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Nucleation: a crystal is born</h3>
+<p><b>Primary:</b> there are no crystals yet. In industry, small foreign particles or the wall usually start it. <b>Secondary:</b> crystals that already exist make new ones, for example when they hit the stirrer.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Growth: a crystal gets bigger</h3>
+<p>Salt moves through the liquid to the surface. Then it finds its place in the pattern.</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>They compete for the same salt</h3>
+<p>The yield is fixed by the balance. If we make <b>many</b> crystals, each one stays <b>small</b>. Small crystals are hard to filter and wash, and they stick together in storage.</p>
+</div></div>
+<div class="card"><div class="no">4</div><div><h3>The rule for big crystals</h3>
+<p>Stay in the <b>metastable</b> zone. Add seeds, and cool slowly. For most salts this zone is only about 1 or 2 °C wide.</p>
+</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="growth"><div class="wrap">
+<span class="tag">17–29 min · Growth and seeds</span>
+<h2>How long, and how many seeds?</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Growth rate</h3>
+<p>Table 15.4 gives u, the speed of <b>one</b> face. The crystal grows on both sides, so its size d grows two times faster:</p><div class="eqn"><span class="fr"><i>dd</i><i>dt</i></span> = 2u</div><table><thead><tr><th>Salt</th><th>T, K</th><th>S</th><th>u, m/s</th></tr></thead><tbody><tr><td>KCl</td><td>313</td><td>1.01</td><td>6.0 × 10<sup>−7</sup></td></tr><tr><td>KNO<sub>3</sub></td><td>313</td><td>1.05</td><td>1.5 × 10<sup>−7</sup></td></tr><tr><td>K<sub>2</sub>SO<sub>4</sub></td><td>323</td><td>1.06</td><td>7.0 × 10<sup>−8</sup></td></tr><tr><td>K<sub>2</sub>SO<sub>4</sub></td><td>323</td><td>1.12</td><td>3.2 × 10<sup>−7</sup></td></tr></tbody></table>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Mass of seeds</h3>
+<p>If all the salt goes on the seeds, the number of crystals does not change. So:</p><div class="eqn">m<sub>s</sub> = y <span class="fr"><i>d<sub>s</sub>³</i><i>d<sub>p</sub>³ − d<sub>s</sub>³</i></span></div><p>d<sub>s</sub> is the size of the seeds, d<sub>p</sub> is the size of the product, and y is the yield.</p>
+</div></div>
+</div>
+<div class="card"><h3>Your turn</h3><p>We want KCl crystals of <b>0.5 mm</b> from seeds of <b>0.1 mm</b>. The yield is <b>1000 kg</b>. The solution stays at 313 K and S = 1.01. Find the growth time and the mass of seeds.</p>
+<div data-ex="1"></div>
+<p class="note" style="margin:0">The yield is a teaching number. The growth rate is from textbook Table 15.4.</p></div></div>
+</div></section>
+
+<section class="band alt" id="vacuum"><div class="wrap">
+<span class="tag">29–43 min · Vacuum crystalliser</span>
+<h2>Cooling without a cooler</h2>
+<div class="grid2"><div class="card"><h3>Change the feed</h3><svg class="fig" id="va" viewBox="0 0 360 200" role="img" aria-label="Vacuum crystalliser: hot feed in, vapour out at the top, crystals out at the bottom."></svg><label for="vT">Feed temperature: <span id="vTo"></span> K</label><input type="range" id="vT" min="305" max="370" value="353"><label for="vC">Salt in the feed: <span id="vCo"></span>% by mass</label><input type="range" id="vC" min="36" max="50" value="40"><div class="outs" id="vO"></div><p class="note" style="margin:10px 0 0">Sodium acetate, 0.56 kg/s, from slide Example 6. The liquor leaves at 302.2 K.</p></div>
+<div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The idea</h3>
+<p>We send hot solution into a vessel under vacuum. The water boils at a low temperature. The heat for boiling comes <b>from the solution itself</b>, so it cools. We lose water <b>and</b> heat, so crystals form.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Heat balance gives E</h3>
+<div class="eqn" style="font-size:19px">E = <span class="fr"><i>qR(c<sub>1</sub> − c<sub>2</sub>) + C<sub>p</sub>(T<sub>1</sub> − T<sub>2</sub>)(1 + c<sub>1</sub>)[1 − c<sub>2</sub>(R − 1)]</i><i>λ[1 − c<sub>2</sub>(R − 1)] − qRc<sub>2</sub></i></span></div><p>q is the heat of crystallisation and λ is the latent heat of water. T<sub>2</sub> is the boiling point of water <b>plus</b> the boiling point elevation.</p>
+</div></div>
+</div>
+<div class="card gap"><h3>Solved together: slide Example 6</h3><p>A vacuum crystalliser at 1.33 kN/m² receives <b>0.56 kg/s</b> of a <b>40%</b> sodium acetate solution at <b>353 K</b>. The crystals are the trihydrate (136 and 82 kg/kmol).</p><ol class="stp"><li><h4>Final temperature</h4><p>Water boils at 290.7 K. The elevation is 11.5 K. T<sub>2</sub> = <b>302.2 K</b></p></li><li><h4>Concentrations and R</h4><p>c<sub>1</sub> = <span class="fr"><i>40</i><i>60</i></span> = 0.667, c<sub>2</sub> = 0.539, R = <span class="fr"><i>136</i><i>82</i></span> = 1.66</p></li><li><h4>Evaporation</h4><p>With q = 144, C<sub>p</sub> = 3.5, λ = 2460: E = <b>0.153 kg/kg water</b></p></li><li><h4>Yield</h4><p>w<sub>1</sub> = 0.56 × 0.60 = 0.336 kg/s<br>y = 1.66 × 0.336 × <span class="fr"><i>0.667 − 0.539 × 0.847</i><i>1 − 0.539 × 0.66</i></span> = <b>0.183 kg/s</b></p></li></ol></div></div></div>
+</div></section>
+
+<section class="band" id="equip"><div class="wrap">
+<span class="tag">43–52 min · Equipment</span>
+<h2>Four machines</h2>
+<div class="pk" id="pk"></div>
+<div class="grid2"><div class="card"><h3>How to choose</h3><table><thead><tr><th>Your problem</th><th>First choice</th></tr></thead><tbody><tr><td>Solubility falls strongly when we cool</td><td><b>Cooling</b> crystalliser</td></tr><tr><td>Solubility hardly changes</td><td><b>Evaporating</b>, forced circulation</td></tr><tr><td>Crystals stick on every cold wall</td><td><b>Vacuum</b>: no cooling surface</td></tr><tr><td>Large crystals of one size</td><td><b>Oslo</b> fluidised bed</td></tr></tbody></table></div><div class="card"><h3>You choose</h3><div id="eqq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">52–70 min · Group challenge · Textbook Example 15.5</span>
+<h2>Size a Swenson–Walker crystalliser</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>A long trough with a cold jacket cools a sodium phosphate solution from <b>313 K to 298 K</b>. The feed has <b>23%</b> Na<sub>3</sub>PO<sub>4</sub> by mass. The crystals are <b>Na<sub>3</sub>PO<sub>4</sub>·12H<sub>2</sub>O</b> (380 kg/kmol, anhydrous 164). At 298 K the solubility is <b>15.5 kg/100 kg water</b>. We want <b>0.063 kg/s</b> of crystals.</p><p style="margin:0">Heat capacity of the solution 3.2 kJ/kg K, heat of crystallisation 146.5 kJ/kg. Cooling water flows the other way, from <b>288 to 293 K</b>. U = <b>140 W/m² K</b>. Each metre of trough has <b>1 m²</b> of cooling area. Neglect evaporation. How long is the trough?</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: the feed</h3>
+<div data-ex="2"></div>
+</div><div class="card"><h3>Part B: the heat</h3>
+<div data-ex="3"></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: the length</h3>
+<div data-ex="4"></div>
+</div><div class="card"><h3>Part D: decide as a team</h3><div id="chq"></div></div></div>
+</div></section>
+
+<section class="band" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Textbook Problem 15.7.</b> Na<sub>2</sub>SO<sub>4</sub>·10H<sub>2</sub>O is made in a Swenson–Walker crystalliser. The feed is saturated at 300 K and is cooled to 290 K. Cooling water goes from 280 to 290 K, in the opposite direction. Solubilities: 40 and 14 kg/100 kg water. Heat capacity 3.8 kJ/kg K, heat of crystallisation 230 kJ/kg, U = 0.15 kW/m² K, 3 m² for each metre. How many sections of 3 m do we need for 0.25 kg/s of product?</li><li><b>Textbook Problem 15.8.</b> A continuous crystalliser at 1 kN/m² receives 1 kg/s of a 50% sodium acetate solution at 350 K. The elevation is 10 K, q = 150 kJ/kg and C<sub>p</sub> = 3.5 kJ/kg K. Water boils at 280 K and λ = 2482 kJ/kg. The solubility is 0.61T − 132.4 kg/100 kg water. Find the evaporation rate and the yield of trihydrate.</li><li><b>Tiny crystals (from slide Example 3).</b> Use ln(c<sub>r</sub>/c*) = 2Mσ/(n<sub>i</sub><b>R</b>Tρ<sub>s</sub>r). By what % is the solubility higher for a BaSO<sub>4</sub> particle with a <b>diameter</b> of 0.05 µm? And for sucrose? Use the data of slide 12.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: drying</h3><p>The crystals leave the filter or the centrifuge, and they are still wet. Wet crystals stick together and are heavy to transport. In Lecture 25 we dry them, and we ask: <b>how fast does the water leave?</b></p></div></div>
+</div></section>
+
+<section class="band alt" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about crystal size</h2>
+<div class="grid2"><div class="card"><h3>Large crystals eat small ones</h3><p style="margin:0">Very small crystals are more soluble than large ones. So in a tank that waits for a long time, the small ones dissolve and the large ones grow. This is called Ostwald ripening. It is important only below about 1 µm.</p></div>
+<div class="card"><h3>The best cooling curve</h3><p>At the start the crystal area is small, so we must cool very slowly. Later we can go faster:</p><div class="eqn">T = T<sub>0</sub> − (T<sub>0</sub> − T<sub>f</sub>) (t/t<sub>b</sub>)³</div><p style="margin:0">After half of the time t<sub>b</sub>, we have done only ⅛ of the cooling.</p></div>
+<div class="card"><h3>Why do crystals stick in the bag?</h3><p style="margin:0">Humid air makes the surface wet. Later the water evaporates, and the salt from this water joins the crystals like cement. Dry well, use closed bags, and make crystals of one size.</p></div></div>
+</div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by all lectures ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,dot=(x,y,r=6,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,aq='light-dark(#2c6b88,#8cc7e2)';
+// linear plot: x and y = [from, to, step], c = curves [function or points, colour, dash, from, to], ex = extra drawing
+function plot(id,o){const L=50,R=344,T=30,B=178,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T),d=s=>s%1?(s*10%1?2:1):0;let s='';
+ for(let v=y0;v<=y1+ys/9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(v)+5,f(v,d(ys)),'end');
+ for(let v=x0;v<=x1+xs/9;v+=xs)s+=tx(X(v),B+18,f(v,d(xs)));
+ if(o.under)s+=o.under(X,Y);
+ for(const [c,col,dash,a=x0,b=x1] of o.c){let p='',up=false;const P=typeof c==='function'?Array.from({length:101},(_,i)=>{const x=a+(b-a)*i/100;return [x,c(x)];}):c;for(const [x,y] of P){if(!(y>=y0-1e-9&&y<=y1*1.0001)){up=false;continue;}p+=(up?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);up=true;}s+=`<path d="${p}" fill="none" stroke="${col}" stroke-width="3.5"${dash?' stroke-dasharray="6 5"':''}/>`;}
+ $(id).innerHTML=s+`<path d="M${L} ${T-6}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(6,16,o.yl,'start')+tx(197,B+36,o.xl)+(o.ex?o.ex(X,Y):'');}
+
+setup([["0–3", "Learning objectives", "objectives"], ["3–17", "Nucleation and seeding", "birth"], ["17–29", "Growth and seeds", "growth"], ["29–43", "Vacuum crystalliser", "vacuum"], ["43–52", "Equipment", "equip"], ["52–70", "Group challenge · Textbook Example 15.5", "challenge"], ["70–75", "Exit ticket", "exit"]],
+[["objectives", "Objectives"], ["birth", "Nucleation and seeding"], ["growth", "Growth and seeds"], ["vacuum", "Vacuum crystalliser"], ["equip", "Equipment"], ["challenge", "Challenge"], ["exit", "Exit ticket"], ["extra", "Extra reading"]],
+[["Explain nucleation and growth, and how they decide the crystal size.", "birth", "Nucleation"], ["Calculate the growth time and the mass of seeds for a wanted size.", "growth", "Growth and seeds"], ["Use a heat balance to find the evaporation in a vacuum crystalliser.", "vacuum", "Slide Example 6"], ["Choose a crystalliser and explain the choice.", "equip", "Equipment"], ["Find the length of a cooled crystalliser.", "challenge", "Textbook Example 15.5"]]);
+
+// ---------- two cooling paths ----------
+let cm=0;const cs=T=>.16+.0002*T*T,cl=T=>cs(T+9),PATH=[[[55,.78],[46.7,.78],[44,.7],[41,.66],[36,.5],[30,.38],[20,.24]],[[55,.78],[53,.76],[45,.62],[35,.44],[25,.32],[20,.25]]];
+const along=(P,k)=>{const n=(P.length-1)*k,i=Math.min(P.length-2,Math.floor(n)),q=n-i;return [P[i][0]+(P[i+1][0]-P[i][0])*q,P[i][1]+(P[i+1][1]-P[i][1])*q];};
+function cool(){const k=$('cT').value/100,P=PATH[cm],p=along(P,k),n=(P.length-1)*k,seen=[...P.slice(0,Math.floor(n)+1),p];$('cTo').textContent=$('cT').value;
+ $('cB').innerHTML=['Fast, no seeds','Slow, with seeds'].map((t,i)=>`<button class="${i===cm?'':'ghost'}" data-i="${i}">${t}</button>`).join('');
+ plot('cp',{x:[10,60,10],y:[0,1,.2],xl:'Temperature, °C',yl:'Concentration, kg/kg water',c:[[cs,'var(--red)'],[cl,'var(--ink)',1],[seen,aq]],ex:(X,Y)=>tx(X(15),Y(.72),'Labile','start')+tx(X(48),Y(.32),'Stable')+dot(X(p[0]),Y(p[1]),7,aq)});
+ let s='<path d="M20 8V112H340V8" fill="none" stroke="var(--ink)" stroke-width="4"/>';const N=cm?14:n<1.2?0:Math.round(110*Math.min(1,(n-1.2)/2.4)),z=cm?4+13*k:3.4+1.6*k;for(let i=0;i<N;i++){const x=cm?38+(i%7)*47+(i>6?14:0):32+(i*61.8)%296,y=cm?30+Math.floor(i/7)*42:18+(i*37.7)%84;s+=`<rect x="${x-z/2}" y="${y-z/2+4}" width="${z}" height="${z}" rx="1.5" fill="var(--red)" transform="rotate(${i*23} ${x} ${y})"/>`;}$('ct').innerHTML=s;
+ $('cM').innerHTML=cm?'We add seeds just after saturation. The path stays between the two lines, so <b>no new crystals</b> start. The seeds take all the salt and become large.':n<1?'The solution is clear. It cools, but the concentration does not change.':n<3?'The path reaches the dashed line. <b>Very many</b> small crystals start at the same time.':'New crystals started more than once. We get many small crystals of different sizes.';}
+$('cB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cm=+b.dataset.i;cool();}});$('cT').addEventListener('input',cool);cool();
+// ---------- vacuum crystalliser ----------
+on(['vT','vC'],()=>{const T=+$('vT').value,p=$('vC').value/100,c1=p/(1-p),c2=.539,R=136/82,D=1-c2*(R-1),E=(144*R*(c1-c2)+3.5*(T-302.2)*(1+c1)*D)/(2460*D-144*R*c2),w=.56*(1-p),y=w*R*(c1-c2*(1-E))/D;$('vTo').textContent=T;$('vCo').textContent=$('vC').value;
+ let s=`<path d="M130 34V120L165 160H195L230 120V34Q180 8 130 34Z" fill="var(--pink)" stroke="var(--red)" stroke-width="4"/><path d="M133 82H227V118L194 157H166L133 118Z" fill="light-dark(#cfe3ec,#2b4a58)"/>`+arr('M20 100H124m-9-6l9 6-9 6','var(--red)',4)+arr(`M180 20V12H262m-9-6l9 6-9 6`,aq,3+E*20)+arr('M180 162V188H262m-9-6l9 6-9 6','var(--ink)',4);const n=Math.round(y*160);for(let i=0;i<n;i++)s+=`<rect x="${146+(i*29)%68}" y="${94+(i*17)%44}" width="6" height="6" fill="var(--red)" transform="rotate(${i*31} ${149+(i*29)%68} ${97+(i*17)%44})"/>`;
+ $('va').innerHTML=s+tx(20,88,`Feed, ${T} K`,'start')+tx(272,18,'Vapour','start')+tx(272,186,'Crystals','start');out('vO',[[f(y,3)+' kg/s','crystals'],[f(E*w,3)+' kg/s','water evaporated'],[f(E,3),'E, kg/kg water']]);});
+const ik='stroke="var(--ink)" stroke-width="3" fill="none"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"',bits=(x,y,w,h,n)=>Array.from({length:n},(_,i)=>`<rect x="${x+(i*61.8)%w}" y="${y+(i*i*7.3+i*13)%h}" width="6" height="6" fill="var(--red)"/>`).join('');
+$('pk').innerHTML=[['Stirred cooling tank',`<path d="M55 20V104H145V20" ${cr}/><path d="M44 28V114H156V28M100 6V84M80 84H120" ${ik}/>`+bits(64,44,70,50,9),'Simple and cheap for small batches. The cold wall can become covered with crystals.'],['Swenson–Walker trough',`<path d="M14 44V66Q14 96 44 96H156Q186 96 186 66V44Z" ${cr}/><path d="M14 58H186M30 88L54 58L78 88L102 58L126 88L150 58L172 88" ${ik}/>`,'A long trough with a cold jacket. A slow screw cleans the wall and moves the crystals. Continuous.'],['Forced circulation',`<path d="M30 24H92V66L72 92H50L30 66Z" ${cr}/><rect x="130" y="26" width="26" height="66" ${cr}/><path d="M61 92V112H143V92M143 26V12H112V40H92" ${ik}/>`+bits(40,48,40,24,5),'A pump sends the liquor through a heater. The water boils off under low pressure. Used for NaCl.'],['Oslo fluidised bed',`<path d="M50 20H150V112H50Z" ${cr}/><path d="M100 8V96M50 40H24V70M24 70V8H100" ${ik}/>`+bits(56,70,30,34,6)+bits(112,70,30,34,6),'Liquor flows up and holds the crystals. Large ones sink and leave at the bottom, as in Lecture 16.']].map(p=>`<div class="card"><svg viewBox="0 0 200 126" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('eqq',[{q:'Table salt from brine, 20 t/h.',o:['Cooling tank','Forced circulation evaporator'],a:1,why:'The solubility of NaCl hardly changes, so we must evaporate water.'},{q:'A fertiliser must have large crystals of one size.',o:['Oslo fluidised bed','Fast cooling in a tank'],a:0,why:'The upward flow sorts the crystals. Only large ones reach the outlet.'},{q:'50 kg per day of a dye. The solubility falls strongly when it cools.',o:['Oslo fluidised bed','Stirred cooling tank'],a:1,why:'Small batches need a simple and cheap machine.'}]);
+examples({
+1:{u:'sizes in m for the time. For the seeds, any unit is fine.',f:[['Growth time','s',333,5],['Mass of seeds','kg',8.06,.1]],k:[['Sizes','d<sub>s</sub> = 0.1 mm, d<sub>p</sub> = 0.5 mm'],['Growth','u = 6.0 × 10<sup>−7</sup> m/s'],['Yield','y = 1000 kg']],s:[['Growth of the size','<span class="fr"><i>dd</i><i>dt</i></span> = 2 × 6.0 × 10<sup>−7</sup> = 1.2 × 10<sup>−6</sup> m/s'],['Time','t = <span class="fr"><i>0.4 × 10<sup>−3</sup></i><i>1.2 × 10<sup>−6</sup></i></span> = <b>333 s</b>, only 5.6 min'],['Seeds','m<sub>s</sub> = 1000 × <span class="fr"><i>0.1³</i><i>0.5³ − 0.1³</i></span> = 1000 × <span class="fr"><i>0.001</i><i>0.124</i></span> = <b>8.06 kg</b>'],['Meaning','Less than 1% of seeds can control the size of the whole batch. In a real tank S is not constant, so it takes longer.']]},
+2:{u:'take 1 kg of feed first: 0.23 kg salt and 0.77 kg water.',f:[['c<sub>1</sub>','kg/kg water',.299,.003],['Crystals from 1 kg of feed','kg',.322,.012],['Feed','kg/s',.196,.006]],k:[['Feed','23% Na<sub>3</sub>PO<sub>4</sub>'],['Ratio','R = 380/164 = 2.32'],['End','c<sub>2</sub> = 0.155 kg/kg water, E = 0']],s:[['Start concentration','c<sub>1</sub> = <span class="fr"><i>0.23</i><i>0.77</i></span> = <b>0.299 kg/kg water</b>'],['Crystals from 1 kg','y = 2.32 × 0.77 × <span class="fr"><i>0.299 − 0.155</i><i>1 − 0.155 × 1.32</i></span> = <b>0.322 kg</b>'],['Feed for 0.063 kg/s','<span class="fr"><i>0.063</i><i>0.322</i></span> = <b>0.196 kg/s</b><br>The book rounds c<sub>1</sub> to 0.30 and gets 0.193 kg/s.']]},
+3:{u:'kJ/s = kW.',f:[['Heat to cool the solution','kW',9.39,.3],['Heat of crystallisation','kW',9.23,.1],['Total','kW',18.6,.3]],k:[['Feed','0.196 kg/s, 3.2 kJ/kg K, from 313 to 298 K'],['Crystals','0.063 kg/s, 146.5 kJ/kg']],s:[['Cooling','0.196 × 3.2 × 15 = <b>9.4 kW</b>'],['Crystallisation','0.063 × 146.5 = <b>9.2 kW</b>'],['Total','<b>18.6 kW</b>. Half of the heat comes from the crystals. Do not forget it.']]},
+4:{u:'U = 0.140 kW/m² K.',f:[['Mean temperature difference','K',14.4,.2],['Length','m',9.2,.2]],k:[['Solution','313 → 298 K'],['Water, opposite direction','293 ← 288 K'],['Heat','18.6 kW']],s:[['Two ends','313 − 293 = 20 K and 298 − 288 = 10 K'],['Log mean','ΔT<sub>m</sub> = <span class="fr"><i>20 − 10</i><i>ln(20/10)</i></span> = <b>14.4 K</b>'],['Area','A = <span class="fr"><i>18.6</i><i>0.140 × 14.4</i></span> = <b>9.2 m²</b>'],['Length','1 m² for each metre, so <b>9.2 m</b>. The book uses 3 sections of 3 m.']]}
+});
+timer(18);
+quiz('chq',[{q:'The exact answer is 9.2 m, and one section is 3 m. The product must never be less than 0.063 kg/s. How many sections?',o:['3 sections','4 sections'],a:1,why:'3 sections give 9 m, which is 2% short. The book accepts this, because U is only an estimate. If the rate is a strict limit, take 4.'},{q:'To make it shorter, a student uses colder water at 275 K. What is the danger?',o:['Too many small crystals, and a crust on the wall','No danger'],a:0,why:'The liquid near the wall enters the labile zone. New crystals start there and cover the wall. Then U falls.'}]);
+quiz('exq',[{q:'1. We want large crystals. We should…',o:['Cool fast','Cool slowly and add seeds'],a:1,why:'Then we stay in the metastable zone, and only the seeds grow.'},{q:'2. In a vacuum crystalliser, the heat for evaporation comes from…',o:['Steam','The hot solution itself'],a:1,why:'The process is adiabatic. The solution cools when its water evaporates.'},{q:'3. We make 8 times more crystals with the same yield. The size of each one becomes…',o:['Half','One eighth'],a:0,why:'Each crystal has ⅛ of the mass, and size goes with the cube root of mass.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

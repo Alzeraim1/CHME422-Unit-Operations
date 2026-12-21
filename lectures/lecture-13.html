@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-12.html">Lecture 12</a><a href="lecture-14.html">Lecture 14</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 13 · Chapter 5</p>
+<h1>A crowd falls more slowly than one</h1>
+<p>Sedimentation 1: hindered settling, the jar test, flocculation and the Kynch method (Coulson &amp; Richardson §5.2 and 5.3).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 1</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">In Lectures 5 and 6 you found the terminal velocity u<sub>t</sub> of <b>one</b> particle. Today there are millions of particles in the tank.</p>
+</div></section>
+
+<section class="band" id="crowd"><div class="wrap">
+<span class="tag">3–11 min · Why a crowd is slow</span>
+<h2>Particles go down, so water must go up</h2>
+<div class="bridge"><p><b>Think of a busy corridor.</b> Alone, you walk fast. In a crowd, people come towards you and you slow down. A particle in a slurry has the same problem: water comes up while it falls.</p></div>
+<div class="grid2">
+<div class="card"><h3>Race: one particle against a crowd</h3><svg class="fig" id="race" viewBox="0 0 360 340" role="img" aria-label="Two tanks. One particle falls in the left tank. A crowd of particles settles in the right tank, with clear liquid above and sediment below."></svg>
+<label for="cs">Solids in the slurry, C: <span id="csO"></span>% by volume</label><input type="range" id="cs" min="1" max="40" step="1" value="10">
+<div class="outs" id="csOut"></div><div class="row" style="margin-top:12px"><button id="again">Start again</button><button class="ghost" id="rB">Pause</button></div>
+<p class="note" style="margin-top:10px">50 µm sand in water, shown faster than real life. All particles have the same size.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Water moves up</h3><p>Each particle pushes water out of its way. This water flows up between the other particles and holds them back.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>The gaps are narrow</h3><p>Between close particles the water velocity changes over a very short distance. So the drag on each particle is higher.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>The slurry is heavier than water</h3><p>Small particles make the liquid act as if it is heavier and thicker. Large particles then sink more slowly in it.</p></div></div>
+<div class="card"><div class="no">4</div><div><h3>They fall together</h3><p>In a crowded slurry, equal particles fall at the same speed. So we see a <b>sharp line</b> between clear water and slurry. We can measure this line with a ruler.</p></div></div>
+</div></div>
+<div class="card gap"><h3>Quick check</h3><div id="cq"></div></div>
+</div></section>
+
+<section class="band alt" id="hindered"><div class="wrap">
+<span class="tag">11–25 min · Hindered settling</span>
+<h2>One equation: multiply by e to the power n</h2>
+<div class="grid2">
+<div class="stack2"><div class="card"><h3>The equation</h3><div class="eqn">u<sub>s</sub> = u<sub>t</sub> e<sup>n</sup></div>
+<table><tbody><tr><td><b>u<sub>s</sub></b></td><td>Settling velocity of the crowd, m/s</td></tr><tr><td><b>u<sub>t</sub></b></td><td>Terminal velocity of one particle, m/s</td></tr><tr><td><b>e</b></td><td>Voidage: volume of liquid ÷ total volume. Your review slides write ε.</td></tr><tr><td><b>C</b></td><td>Volume fraction of solids. <b>e = 1 − C</b></td></tr><tr><td><b>n</b></td><td>A number that depends on the region</td></tr></tbody></table>
+<p class="note" style="margin:10px 0 0">Also called the Richardson–Zaki or the Maude–Whitmore equation.</p></div>
+<div class="card"><h3>Which n?</h3><table><thead><tr><th>Region</th><th class="n">n</th></tr></thead><tbody><tr><td>Stokes (small, slow)</td><td class="n"><b>4.8</b></td></tr><tr><td>Intermediate</td><td class="n">between 4.8 and 2.4</td></tr><tr><td>Newton (large, fast)</td><td class="n"><b>2.4</b></td></tr></tbody></table><div class="word" style="margin-bottom:0">Find the region with <b>K</b> from Lecture 6: below 2.6 is Stokes, above 68.9 is Newton.</div></div></div>
+<div class="card"><h3>Example: sand slurry, solved</h3><p>Sand of <b>50 µm</b> and <b>2650 kg/m³</b> settles in water (1000 kg/m³, 0.001 Pa·s). Each m³ of slurry holds <b>265 kg</b> of sand. How fast does the slurry line fall?</p>
+<ol class="stp"><li><h4>Find the region</h4><p>K = 50 × 10⁻⁶ × [<span class="fr"><i>9.81 × 1000 × 1650</i><i>0.001²</i></span>]<sup>1/3</sup> = <b>1.26</b><br>Below 2.6, so <b>Stokes</b> and n = 4.8.</p></li>
+<li><h4>Velocity of one particle</h4><p>u<sub>t</sub> = <span class="fr"><i>9.81 × (50 × 10⁻⁶)² × 1650</i><i>18 × 0.001</i></span> = 0.00225 m/s = <b>2.25 mm/s</b></p></li>
+<li><h4>Change kg/m³ to a volume fraction</h4><p>C = <span class="fr"><i>265</i><i>2650</i></span> = 0.10, so e = 1 − 0.10 = <b>0.90</b></p></li>
+<li><h4>Velocity of the crowd</h4><p>u<sub>s</sub> = 2.25 × 0.90<sup>4.8</sup> = 2.25 × 0.603 = <b>1.36 mm/s</b></p></li>
+<li><h4>What it means</h4><p>Only 10% solids by volume, but <b>40% slower</b>.</p></li></ol></div>
+</div>
+<div class="card gap"><h3>Your turn: limestone slurry</h3><p>Limestone powder of <b>40 µm</b> and <b>2700 kg/m³</b> settles in water (1000 kg/m³, 0.001 Pa·s). The slurry holds <b>540 kg of solids per m³</b>. How long does the slurry line take to fall <b>2 m</b> at this speed?</p><div data-ex="1"></div></div>
+</div></section>
+
+<section class="band" id="jar"><div class="wrap">
+<span class="tag">25–35 min · The jar test</span>
+<h2>Watch the line fall, and write down the height</h2>
+<div class="grid2">
+<div class="card"><h3>Batch settling in a glass cylinder</h3><svg class="fig" id="jarS" viewBox="0 0 360 350" role="img" aria-label="A glass cylinder with four zones, and a chart of the height of the slurry line against time."></svg>
+<label for="jt">Time: <span id="jtO"></span> min</label><input type="range" id="jt" min="0" max="60" step="0.5" value="8"><p class="msg" id="jM" aria-live="polite"></p><button class="ghost" id="jB">Pause</button><p class="note" style="margin-top:10px">Made-up test for teaching: 100 kg/m³ of solids, 400 mm high at the start.</p></div>
+<div class="stack2"><div class="card"><h3>Four zones</h3><table><tbody><tr><td><b>A</b></td><td>Clear liquid</td></tr><tr><td><b>B</b></td><td>Slurry at the <b>starting</b> concentration</td></tr><tr><td><b>C</b></td><td>Transition: more and more solids as you go down</td></tr><tr><td><b>D</b></td><td>Sediment at the bottom</td></tr></tbody></table></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Straight line: constant speed</h3><p>Zone B does not change, so the speed does not change. The slope of the line is u<sub>s</sub>.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Curve: slowing down</h3><p>Zone B is gone. The line now touches zone C, which has more solids. More solids means slower settling.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Nearly flat: compression</h3><p>At the <b>critical settling point</b>, zone C is gone too. Only A and D are left. The weight of the sediment slowly presses water out.</p></div></div>
+</div></div></div>
+<div class="grid2 gap"><div class="card"><h3>Use the test data</h3><table><thead><tr><th>Time, min</th><th class="n">0</th><th class="n">5</th><th class="n">10</th><th class="n">15</th><th class="n">20</th><th class="n">30</th><th class="n">60</th></tr></thead><tbody><tr><td><b>z, mm</b></td><td class="n">400</td><td class="n">330</td><td class="n">260</td><td class="n">190</td><td class="n">138</td><td class="n">96</td><td class="n">80</td></tr></tbody></table><p style="margin-top:12px">The start concentration is 100 kg/m³. No solids leave the cylinder, so:</p><div class="eqn">c<sub>0</sub> z<sub>0</sub> = c z</div><p class="note" style="margin:0">z is the height of the slurry line. c is the mean solids concentration below it, in kg/m³.</p></div>
+<div class="card"><h3>Find the speed and the sediment concentration</h3><div data-ex="2"></div></div></div>
+</div></section>
+
+<section class="band alt" id="floc"><div class="wrap">
+<span class="tag">35–42 min · Flocculation</span>
+<h2>Too small to settle? Stick them together</h2>
+<div class="grid2">
+<div class="card"><h3>Grow a floc</h3><svg class="fig" id="flS" viewBox="0 0 360 200" role="img" aria-label="Small clay particles join into a larger floc as the slider moves."></svg><label for="fs">Floc size: <span id="fsO"></span> µm</label><input type="range" id="fs" min="0.301" max="2.301" step="0.01" value="0.301"><div class="outs" id="fsOut"></div><p class="note" style="margin-top:10px">Clay of 2 µm in water, with Stokes’ law. We assume that the floc density falls from 2650 to 1050 kg/m³ as the floc grows to 200 µm, because it holds a lot of water.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The problem</h3><p>Clay particles have the same electric charge. They push each other away, so they stay small and float for days.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Coagulation: remove the push</h3><p>Add a salt such as <b>alum</b> or <b>ferric chloride</b>, and mix fast. The charge becomes weak, and the particles can touch.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Flocculation: build large groups</h3><p>Mix <b>slowly</b>. Often we add a long polymer that works like a string between particles. Fast mixing would break the flocs.</p></div></div>
+<div class="card"><div class="no">4</div><div><h3>Where it is used</h3><p>Drinking water, wastewater, mineral thickeners, and seawater treatment before reverse osmosis. Faster settling means a <b>smaller tank</b>.</p></div></div>
+</div></div>
+<div class="card gap"><h3>Quick check</h3><div id="fq"></div></div>
+</div></section>
+
+<section class="band alt" id="kynch"><div class="wrap">
+<span class="tag">42–52 min · The Kynch method</span>
+<h2>One jar test gives all the settling speeds</h2>
+<div class="bridge"><p><b>The problem.</b> To design a tank we need u<sub>s</sub> at many concentrations. We could do ten jar tests. Kynch showed that <b>one</b> curve is enough, because the slurry under the line becomes thicker during the test.</p></div>
+<div class="grid2">
+<div class="card"><h3>Move the tangent</h3><svg class="fig" id="kf" viewBox="0 0 360 340" role="img" aria-label="Settling curve with a tangent line. The tangent cuts the height axis."></svg><label for="kt">Tangent starts at z<sub>T</sub>: <span id="ktO"></span> mm</label><input type="range" id="kt" min="200" max="900" step="10" value="700"><div class="outs" id="kOut"></div><p class="note" style="margin-top:10px">Textbook Example 5.2: 200 kg/m³ of solids, 900 mm high at the start. The curve is a smooth line through the tangents of the textbook.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Draw a tangent and find z<sub>T</sub></h3><p>The tangent touches the curve at one time. Follow it back to the height axis. It cuts the axis at z<sub>T</sub>.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Concentration at the line</h3><div class="eqn">c = c<sub>0</sub> <span class="fr"><i>z<sub>0</sub></i><i>z<sub>T</sub></i></span></div><p>At this time, the slurry just below the line has this concentration.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Speed at this concentration</h3><p>u<sub>s</sub> is the slope of the same tangent.</p></div></div>
+<div class="card"><div class="no">4</div><div><h3>Solids flux</h3><div class="eqn">flux = c u<sub>s</sub></div><p>This is how many kg of solids settle through 1 m² each second.</p></div></div>
+</div></div>
+<div class="card gap"><h3>One tangent, solved</h3><p>A tangent starts at z<sub>T</sub> = <b>700 mm</b>. At 50 min it is at <b>270 mm</b>.</p><ol class="stp"><li><h4>Concentration</h4><p>c = 200 × <span class="fr"><i>900</i><i>700</i></span> = <b>257 kg/m³</b></p></li><li><h4>Speed</h4><p>u<sub>s</sub> = <span class="fr"><i>700 − 270</i><i>50</i></span> = <b>8.6 mm/min</b></p></li><li><h4>Flux</h4><p>flux = 257 × <span class="fr"><i>8.6</i><i>1000 × 60</i></span> = <b>0.0368 kg/m²s</b></p></li></ol><div class="word" style="margin-bottom:0"><b>Do not mix the two equations.</b> z is the height of the line and gives the <b>mean</b> concentration below it. z<sub>T</sub> is where the tangent starts and gives the concentration <b>at</b> the line.</div></div>
+</div></section>
+
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">52–70 min · Group challenge · Textbook Example 5.2</span>
+<h2>Turn one curve into a design table</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="grid2"><div class="card"><p>A slurry with <b>200 kg/m³</b> of solids settles in a cylinder. It is <b>900 mm</b> high at the start. Your team has the settling curve and four tangents.</p><p style="margin:0">Find the concentration, the settling speed and the solids flux for each tangent. <b>Keep your table.</b> You need it for the homework of Lecture 14, where you find the area of the thickener.</p></div>
+<div class="card"><h3>The four tangents</h3><table><thead><tr><th>Student</th><th class="n">Start z<sub>T</sub>, mm</th><th class="n">At 50 min, mm</th></tr></thead><tbody><tr><td><b>1</b> (straight part)</td><td class="n">900</td><td class="n">230</td></tr><tr><td><b>2</b></td><td class="n">600</td><td class="n">270</td></tr><tr><td><b>3</b></td><td class="n">400</td><td class="n">240</td></tr><tr><td><b>4</b></td><td class="n">300</td><td class="n">210</td></tr></tbody></table><p class="note" style="margin:10px 0 0">These are points on the tangents, not on the curve.</p></div></div>
+<div class="card gap"><h3>Part A: concentration</h3><div data-ex="3"></div></div>
+<div class="card gap"><h3>Part B: settling speed</h3><div data-ex="4"></div></div>
+<div class="card gap"><h3>Part C: solids flux</h3><div data-ex="5"></div></div>
+<div class="card gap"><h3>Part D: explain the table</h3><div id="chq"></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Hindered settling.</b> Particles of 60 µm and 2600 kg/m³ settle in water (1000 kg/m³, 0.001 Pa·s). The slurry holds 390 kg of solids per m³. Calculate u<sub>t</sub> and u<sub>s</sub>. By how many percent does the crowd slow the particles?</li><li><b>The best concentration.</b> For the 50 µm sand of today, calculate u<sub>s</sub> × C for C = 0.05, 0.10, 0.15, 0.20, 0.25 and 0.30. Draw the curve. At which C do the most solids settle?</li><li><b>Your own jar test.</b> Shake two spoons of soil or flour with water in a tall clear bottle. Take a photo next to a ruler every minute for 15 minutes. Plot the height against time and mark the zones. If you see no sharp line, explain why.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 14</h3><p>Now we know how fast a slurry settles. How large must the tank be? And what do we do when the particles are too small for any tank? We spin them.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about settling</h2>
+<div class="grid2">
+<div class="card"><h3>n between the two limits</h3><p>For a wide tank, n comes from the Galileo number:</p><div class="eqn"><span class="fr"><i>4.8 − n</i><i>n − 2.4</i></span> = 0.043 Ga<sup>0.57</sup></div><div class="eqn">Ga = <span class="fr"><i>D<sub>p</sub>³ ρ<sub>f</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>) g</i><i>μ²</i></span> = K³</div><p style="margin:0">For the 50 µm sand, Ga = 2.0 and n = 4.66, so 4.8 is a good choice. For 1 mm sand, n is about 2.6.</p></div>
+<div class="card"><h3>The highest solids flux</h3><p>For any n, the flux u<sub>s</sub> C is highest at:</p><div class="eqn">C = <span class="fr"><i>1</i><i>1 + n</i></span></div><p style="margin:0">Use it to check your homework curve. Textbook Example 5.3 shows where it comes from.</p></div>
+<div class="card"><h3>Why the Kynch method works</h3><p>Each concentration moves up from the bottom at its own constant speed. When it reaches the line, all the solids have passed through it. The solids balance then gives c z<sub>T</sub> = c<sub>0</sub> z<sub>0</sub>.</p><p style="margin:0">The main condition: u<sub>s</sub> depends <b>only</b> on the local concentration. This is not true when the sediment is under strong compression.</p></div>
+<div class="card"><h3>When there is no sharp line</h3><p style="margin:0">If the largest particles are more than about 6 times the size of the smallest, or if the slurry is thin, the large ones fall first. Then there is no zone B, and the speed goes down from the beginning. The textbook calls this Type 2 settling.</p></div>
+</div></div></section>
+
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 14 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+
+
+setup([['0–3','Learning objectives','objectives'],['3–11','Why a crowd is slow','crowd'],['11–25','Hindered settling · sand and limestone','hindered'],['25–35','The jar test','jar'],['35–42','Flocculation','floc'],['42–52','The Kynch method','kynch'],['52–70','Group challenge · Example 5.2','challenge'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['crowd','Crowd'],['hindered','Hindered settling'],['jar','Jar test'],['floc','Flocculation'],['kynch','Kynch'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Explain why particles in a crowd settle more slowly than one particle.','crowd','Why a crowd is slow'],['Calculate the hindered settling velocity with u<sub>s</sub> = u<sub>t</sub> e<sup>n</sup>.','hindered','Sand and limestone slurries'],['Name the four zones of a jar test and read the settling curve.','jar','The jar test'],['Explain why we use coagulants and flocculants.','floc','Flocculation'],['Use tangents to find u<sub>s</sub> at many concentrations from one test.','kynch','The Kynch method'],['Calculate the solids flux from a settling curve.','challenge','Example 5.2']]);
+
+// race: one particle (u_t) against a crowd (u_t e^4.8). Bed packs at 60% solids.
+const UT=2.248,TOP=40,HT=250;let rt=0,P=[];{let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<260;i++)P.push([r(),r()]);}
+function race(dt){const C=+$('cs').value/100,v=(1-C)**4.8;rt+=dt;const sp=70,B=TOP+HT,y1=Math.min(B-7,TOP+6+rt*sp),end=HT*(1-C/.6),s=Math.min(end,rt*sp*v),bed=C*s/(.6-C),n=Math.round(20+C*600);
+ if(s>=end&&rt>HT/sp){race.w=(race.w||0)+dt;if(race.w>2){rt=0;race.w=0;}}else race.w=0;
+ let q=`<rect x="24" y="${TOP}" width="110" height="${HT}" fill="var(--bg)"/><rect x="190" y="${TOP}" width="146" height="${HT}" fill="var(--bg)"/><rect x="190" y="${TOP+s}" width="146" height="${Math.max(0,HT-s)}" fill="var(--pink)"/><circle cx="79" cy="${y1}" r="7" fill="var(--red)"/>`;
+ for(let i=0;i<Math.min(n,260);i++){const y=TOP+P[i][1]*HT+s;if(y<B-bed-4)q+=`<circle cx="${196+P[i][0]*134}" cy="${y.toFixed(1)}" r="4" fill="var(--red)"/>`;}
+ q+=`<rect x="190" y="${B-bed}" width="146" height="${bed}" fill="var(--red)"/>`;
+ if(s<end)for(let i=0;i<4;i++){const y=B-bed-12-((rt*(20+C*60)+i*60)%Math.max(30,HT-s-bed-10));if(y>TOP+s+8)q+=`<path d="M${212+i*34} ${y+16}V${y}m-6 7l6-8 6 8" fill="none" stroke="var(--ink)" stroke-width="3"/>`;}
+ q+=`<path d="M24 28V${B}H134V28M190 28V${B}H336V28" fill="none" stroke="var(--ink)" stroke-width="4"/>${tx(79,20,'One particle')}${tx(263,20,'A crowd')}${tx(79,314,'speed uₜ')}${tx(263,314,'speed uₛ = '+f(v*100)+'% of uₜ')}${tx(263,332,'arrows: water moves up','middle','var(--soft)')}`;
+ $('race').innerHTML=q;}
+on(['cs'],()=>{const C=+$('cs').value/100,v=(1-C)**4.8;$('csO').textContent=f(C*100);rt=0;race(0);out('csOut',[[f(UT*v,2)+' mm/s','crowd, u<sub>s</sub>'],[f(UT,2)+' mm/s','one particle, u<sub>t</sub>'],[f((1-v)*100)+'%','slower']]);});
+$('again').addEventListener('click',()=>{rt=0;race(0);});animate('race','rB',race);
+quiz('cq',[{q:'Sand falls in a closed tank. Why does water move up?',o:['The water is lighter than air','The sand takes the place of water at the bottom','The sand heats the water'],a:1,why:'When 1 litre of sand goes down, 1 litre of water must go up.'},{q:'The solids double from 10% to 20% by volume. The settling speed…',o:['Stays the same','Goes down','Goes up'],a:1,why:'It falls from 60% to 34% of u<sub>t</sub>. Try it with the slider.'}]);
+
+// jar test: teaching model. Constant 14 mm/min to 15 min (zone B gone), zone C gone at 25 min, final height 80 mm.
+const zi=t=>t<=15?400-14*t:80+110*Math.exp(-(t-15)*14/110),zd=t=>t<25?zi(25)*t/25:zi(t),zc=t=>t<15?190*t/15:zi(t);let jt=8;
+function jar(dt){jt+=dt*3;if(jt>66)jt=0;const t=Math.min(60,jt),h=.62,B=300,y=z=>B-z*h,a=zi(t),c=zc(t),d=zd(t),X=m=>182+m*2.75;
+ const zone=(hi,lo,fill,l,col)=>`<rect x="22" y="${y(hi)}" width="86" height="${(hi-lo)*h}" fill="${fill}"/>${(hi-lo)*h>16?tx(65,y((hi+lo)/2)+5,l,'middle',col):''}`;
+ let s=zone(400,a,'var(--bg)','A','var(--ink)')+(t<15?zone(a,c,'var(--pink)','B','var(--deep)'):'')+(t<25?zone(c,d,'light-dark(#e09a98,#7d3a3a)','C','var(--ink)'):'')+zone(d,0,'var(--red)','D','#fff');
+ s+=`<path d="M22 36V300H108V36" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M108 ${y(a)}H${X(t)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 5"/><path d="M182 44V300H352" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ for(const z of[100,200,300,400])s+=tx(176,y(z)+5,z,'end')+`<path d="M182 ${y(z)}H347" stroke="var(--line)"/>`;for(const m of[0,20,40,60])s+=tx(X(m),318,m);
+ let p='';for(let m=0;m<=60;m++)p+=(m?'L':'M')+X(m)+' '+y(zi(m)).toFixed(1);s+=`<path d="${p}" fill="none" stroke="var(--red)" stroke-width="4"/>`;
+ s+=`<circle cx="${X(15)}" cy="${y(190)}" r="4" fill="var(--ink)"/>${tx(X(15)+9,y(190)-3,'B is gone','start')}<circle cx="${X(25)}" cy="${y(zi(25))}" r="4" fill="var(--ink)"/>${tx(X(25)+7,y(zi(25))-10,'critical point','start')}<circle cx="${X(t)}" cy="${y(a)}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>${tx(140,28,'Height z, mm','start')}${tx(267,340,'Time, min')}`;
+ $('jarS').innerHTML=s;if(dt)$('jt').value=t;$('jtO').textContent=f(t);$('jM').textContent=t<15?`Constant speed: 14 mm/min. The line is at ${f(a)} mm.`:t<25?`Zone B is gone. The line slows down. It is at ${f(a)} mm.`:`Compression. Only clear liquid and sediment. The line is at ${f(a)} mm.`;}
+animate('jarS','jB',jar);$('jt').addEventListener('input',()=>{if($('jB').textContent==='Pause')$('jB').click();jt=+$('jt').value;jar(0);});
+
+// flocs: excess density falls as a power law from 1650 at 2 um to 50 at 200 um (teaching assumption)
+on(['fs'],()=>{const d=10**+$('fs').value,x=1650*(d/2)**(-Math.log(33)/Math.log(100)),u=9.81*(d*1e-6)**2*x/.018,t=1/u;$('fsO').textContent=f(d,d<10?1:0);
+ const n=Math.round(1+(+$('fs').value-.301)*42),pack=i=>{const r=8*Math.sqrt(i),a=i*2.39996;return [180+r*Math.cos(a)*1.25,100+r*Math.sin(a)];},free=i=>[16+P[i][0]*328,14+P[i][1]*172];
+ $('flS').innerHTML=Array.from({length:89},(_,i)=>{const p=i<n&&n>1?pack(i):free(i+3);return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="${i<n&&n>1?'var(--red)':'var(--soft)'}"/>`;}).join('');
+ out('fsOut',[[t>172800?f(t/86400,1)+' days':t>7200?f(t/3600,1)+' h':f(t/60)+' min','to settle 1 m'],[u<1e-4?f(u*1e6,1)+' µm/s':f(u*1e3,2)+' mm/s','settling speed, Stokes'],[f(1000+x)+' kg/m³','density of the floc']]);});
+quiz('fq',[{q:'A floc is lighter than clay. Why does it settle faster?',o:['It is much larger, and u<sub>t</sub> depends on D<sub>p</sub>²','It has a smooth surface','The water becomes thinner'],a:0,why:'100 times larger gives 10,000 times faster. The lower density takes some of this back, but it is still about 300 times faster.'},{q:'After the polymer is added, how do we mix?',o:['Very fast','Slowly'],a:1,why:'Slow mixing brings particles together. Fast mixing breaks the flocs.'}]);
+// Example 5.2: cubic fit (T in units of 100 mm, u in mm/min) to the textbook table; the curve is the envelope of its tangents
+const kU=T=>{const x=T/100;return .00276641*x**3+.0596086*x*x+.8853082*x-1.46270904;},kT=T=>{const x=T/100;return 100/(.00829923*x*x+.1192172*x+.8853082);},kX=t=>54+t*2.9,kY=z=>300-z*.29;
+on(['kt'],()=>{const T=+$('kt').value,u=T===900?13.4:kU(T),t=kT(T),z=T-kU(T)*t,te=Math.min(100,T/u);$('ktO').textContent=T;
+ let s='';for(const a of[200,400,600,800])s+=`<path d="M54 ${kY(a)}H350" stroke="var(--line)"/>`+tx(48,kY(a)+5,a,'end');for(const a of[0,25,50,75,100])s+=tx(kX(a),318,a);
+ let d=`M${kX(0)} ${kY(900)}`;for(let a=900;a>=180;a-=20)d+=`L${kX(kT(a)).toFixed(1)} ${kY(a-kU(a)*kT(a)).toFixed(1)}`;d+=`L${kX(100)} ${kY(147)}`;
+ s+=`<path d="M54 26V300H352" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="4"/><path d="M${kX(0)} ${kY(T)}L${kX(te)} ${kY(T-u*te)}" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${kX(0)}" cy="${kY(T)}" r="7" fill="var(--ink)"/><circle cx="${kX(t)}" cy="${kY(z)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>${tx(344,44,'tangent starts at '+T+' mm','end')}${tx(4,18,'Height, mm','start')}${tx(200,336,'Time, min')}<path d="M${kX(50)} 300V${kY(T-u*50)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"/>`;
+ $('kf').innerHTML=s;out('kOut',[[T+' mm','tangent at 0 min, z<sub>T</sub>'],[f(T-u*50)+' mm','tangent at 50 min'],[f(t)+' min','it touches the curve']]);});
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+examples({
+1:{u:'40 µm = 40 × 10⁻⁶ m. Give velocities in mm/s.',f:[['K','',1.02,.03],['e','',.8,.002],['u<sub>t</sub>','mm/s',1.482,.02],['u<sub>s</sub>','mm/s',.508,.01],['Time for 2 m','min',65.6,1.5]],
+ k:[['Limestone','40 µm, 2700 kg/m³'],['Water','1000 kg/m³, 0.001 Pa·s'],['Solids in the slurry','540 kg/m³']],
+ s:[['Find the region',`K = 40 × 10⁻⁶ × [${fr('9.81 × 1000 × 1700','0.001²')}]<sup>1/3</sup> = <b>1.02</b><br>Stokes, so n = 4.8.`],
+ ['Velocity of one particle',`u<sub>t</sub> = ${fr('9.81 × (40 × 10⁻⁶)² × 1700','18 × 0.001')} = <b>1.48 mm/s</b>`],
+ ['Voidage',`C = ${fr('540','2700')} = 0.20, so e = <b>0.80</b>`],
+ ['Velocity of the crowd','u<sub>s</sub> = 1.48 × 0.80<sup>4.8</sup> = 1.48 × 0.343 = <b>0.51 mm/s</b>'],
+ ['Time',`t = ${fr('2000 mm','0.508 mm/s')} = 3940 s = <b>66 min</b>`],
+ ['What if we forget the crowd?','With u<sub>t</sub> we get only 22 min. The tank would be about 3 times too small.']]},
+2:{u:'Heights are in mm and times are in min.',f:[['Constant speed','mm/min',14,.2],['The same, u<sub>s</sub>','mm/s',.233,.004],['Final sediment','kg/m³',500,5]],
+ k:[['Straight part','400 mm at 0 min, 190 mm at 15 min'],['Start','c<sub>0</sub> = 100 kg/m³, z<sub>0</sub> = 400 mm'],['End','z = 80 mm']],
+ s:[['Slope of the straight part',`${fr('400 − 190','15')} = <b>14 mm/min</b>`],['Change the units',`${fr('14','60')} = <b>0.233 mm/s</b>`],['Solids balance',`c = ${fr('100 × 400','80')} = <b>500 kg/m³</b><br>The sediment has 5 times more solids per m³ than the slurry.`],['Careful','Use only the <b>straight</b> part for the slope. From 0 to 30 min, the average is 10 mm/min, which is too low.']]},
+3:{u:'c is in kg/m³.',f:[['Tangent 1','kg/m³',200,1],['Tangent 2','kg/m³',300,2],['Tangent 3','kg/m³',450,3],['Tangent 4','kg/m³',600,4]],
+ k:[['Start','c<sub>0</sub> = 200 kg/m³, z<sub>0</sub> = 900 mm'],['Equation','c = c<sub>0</sub> z<sub>0</sub> / z<sub>T</sub>']],
+ s:[['Tangent 1','This is the straight part, so c is the start value: <b>200 kg/m³</b>'],['Tangent 2',`c = 200 × ${fr('900','600')} = <b>300 kg/m³</b>`],['Tangent 3',`c = 200 × ${fr('900','400')} = <b>450 kg/m³</b>`],['Tangent 4',`c = 200 × ${fr('900','300')} = <b>600 kg/m³</b>`]]},
+4:{u:'The time is in min, so u<sub>s</sub> is in mm/min.',f:[['Tangent 1','mm/min',13.4,.1],['Tangent 2','mm/min',6.6,.1],['Tangent 3','mm/min',3.2,.1],['Tangent 4','mm/min',1.8,.05]],
+ k:[['Slope','(height at 0 min − height at 50 min) ÷ 50']],
+ s:[['Tangent 1',`${fr('900 − 230','50')} = <b>13.4 mm/min</b>`],['Tangent 2',`${fr('600 − 270','50')} = <b>6.6 mm/min</b>`],['Tangent 3',`${fr('400 − 240','50')} = <b>3.2 mm/min</b>`],['Tangent 4',`${fr('300 − 210','50')} = <b>1.8 mm/min</b>`]]},
+5:{u:'Change mm/min to m/s: divide by 1000 and by 60.',f:[['Tangent 1','kg/m²s',.0447,.0005],['Tangent 2','kg/m²s',.033,.0004],['Tangent 3','kg/m²s',.024,.0004],['Tangent 4','kg/m²s',.018,.0003]],
+ k:[['Flux','c × u<sub>s</sub>']],
+ s:[['One value, tangent 2',`300 × ${fr('6.6','1000 × 60')} = <b>0.0330 kg/m²s</b>`],['The design table',`<table><thead><tr><th class="n">c, kg/m³</th><th class="n">u<sub>s</sub>, mm/min</th><th class="n">Flux, kg/m²s</th></tr></thead><tbody>${[[200,13.4,.0447],[300,6.6,.033],[450,3.2,.024],[600,1.8,.018]].map(r=>`<tr><td class="n">${r[0]}</td><td class="n">${f(r[1],1)}</td><td class="n">${f(r[2],4)}</td></tr>`).join('')}</tbody></table>`],['Keep this table','You use it in the homework of Lecture 14.']]}
+});
+timer(18);
+quiz('chq',[{q:'From 200 to 600 kg/m³ there are 3 times more solids in each m³. Why is the flux smaller?',o:['Some solids disappear','The speed falls more than 7 times','The cylinder becomes narrower'],a:1,why:'13.4 ÷ 1.8 = 7.4. The slower speed wins over the higher concentration.'},{q:'Which condition must be true for the Kynch method?',o:['u<sub>s</sub> depends only on the local concentration','The cylinder is very wide','All particles are balls'],a:0,why:'Then every concentration has one speed, in the jar and in the real tank.'}]);
+quiz('exq',[{q:'1. A slurry has e = 0.9 and the particles are in the Stokes region. u<sub>s</sub> is about…',o:['90% of u<sub>t</sub>','60% of u<sub>t</sub>','10% of u<sub>t</sub>'],a:1,why:'0.9<sup>4.8</sup> = 0.60.'},{q:'2. In a jar test, the line falls at constant speed while…',o:['Zone B is there','Only A and D are left'],a:0,why:'The slurry below the line still has the starting concentration.'},{q:'3. A tangent starts at half of the start height. The concentration at the line is…',o:['Half of c<sub>0</sub>','The same as c<sub>0</sub>','Twice c<sub>0</sub>'],a:2,why:'c = c<sub>0</sub> z<sub>0</sub>/z<sub>T</sub>, and z<sub>0</sub>/z<sub>T</sub> = 2.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

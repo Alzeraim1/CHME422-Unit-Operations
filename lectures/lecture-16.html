@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c);--aq:light-dark(#2c6b88,#8cc7e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:120px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-15.html">Lecture 15</a><a href="lecture-17.html">Lecture 17</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 16 · Chapter 6</p>
+<h1>In water the bed grows. In air it boils</h1>
+<p>Fluidisation 2: bed expansion, bubbling beds and powder groups (Coulson &amp; Richardson §6.2.1 and 6.3).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 2</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">From Lecture 15 you know when the bed floats: at v<sub>mf</sub>. Today: how high does it grow, and what does it look like?</p>
+</div></section>
+
+<section class="band" id="expand"><div class="wrap">
+<span class="tag">3–15 min · Liquid beds expand</span>
+<h2>More water, more space between the grains</h2>
+<div class="bridge"><p><b>You already know this equation.</b> In Lecture 13 the particles fell through still water. Now the water goes up and the particles stay in one place. For the particles it is the same thing.</p></div>
+<div class="grid2">
+<div class="card"><h3>Glass beads in water</h3><svg class="fig" id="eb" viewBox="0 0 360 340" role="img" aria-label="A column of glass beads with water flowing up. The bed becomes higher when the velocity goes up."></svg><svg class="fig" id="ec" viewBox="0 0 360 210" role="img" aria-label="Voidage against water velocity. It is constant below the fluidising point and then rises to one at the terminal velocity."></svg>
+<label for="ev">Water velocity, v<sub>c</sub>: <span id="evO"></span> m/s</label><input type="range" id="ev" min="0.01" max="0.48" step="0.005" value="0.25"><div class="outs" id="eOut"></div><p class="msg" id="eM" aria-live="polite"></p><button class="ghost" id="eB">Pause</button><p class="note" style="margin-top:10px">4 mm beads of 2500 kg/m³, as in textbook Example 6.3. The packed bed is 0.5 m deep with e = 0.40.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Velocity gives the voidage</h3><div class="eqn">v<sub>c</sub> = u<sub>t</sub> e<sup>n</sup></div><p>This is the Richardson–Zaki equation of Lecture 13. If the bed is very open, e goes to 1 and v<sub>c</sub> goes to u<sub>t</sub>.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Find n</h3><p>n is 4.8 for small, slow particles and 2.4 for large, fast ones. Between them, use the Galileo number:</p><div class="eqn" style="font-size:19px"><span class="fr"><i>4.8 − n</i><i>n − 2.4</i></span> = 0.043 Ga<sup>0.57</sup></div><p>This is for a vessel much wider than the particle.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Voidage gives the height</h3><p>No solids are lost, so L (1 − e) is constant:</p><div class="eqn">L = L<sub>0</sub> <span class="fr"><i>1 − e<sub>0</sub></i><i>1 − e</i></span></div></div></div>
+<div class="card"><div class="no">4</div><div><h3>Terminal velocity in one step</h3><p>Lecture 6 used tables. This formula works for all sizes of sphere (textbook 6.21):</p><div class="eqn" style="font-size:18px">Re<sub>t</sub> = (2.33 Ga<sup>0.018</sup> − 1.53 Ga<sup>−0.016</sup>)<sup>13.3</sup></div></div></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="height"><div class="wrap">
+<span class="tag">15–29 min · Example 6.3</span>
+<h2>How open, and how high?</h2>
+<div class="grid2"><div class="card"><h3>Solved together: textbook Example 6.3</h3><p>Glass beads of <b>4 mm</b> and <b>2500 kg/m³</b> are fluidised by water at <b>0.25 m/s</b> (1000 kg/m³, 0.001 Pa·s). What is the voidage?</p>
+<ol class="stp"><li><h4>Galileo number</h4><p>Ga = <span class="fr"><i>(4 × 10⁻³)³ × 1000 × 1500 × 9.81</i><i>(10⁻³)²</i></span> = <b>9.42 × 10⁵</b></p></li>
+<li><h4>Terminal velocity</h4><p>Re<sub>t</sub> = <b>1800</b>, so u<sub>t</sub> = <span class="fr"><i>1800 × 10⁻³</i><i>1000 × 4 × 10⁻³</i></span> = <b>0.45 m/s</b></p></li>
+<li><h4>Index n</h4><p><span class="fr"><i>4.8 − n</i><i>n − 2.4</i></span> = 0.043 × (9.42 × 10⁵)<sup>0.57</sup> = 109.5<br>n = <span class="fr"><i>4.8 + 2.4 × 109.5</i><i>1 + 109.5</i></span> = <b>2.42</b></p></li>
+<li><h4>Voidage</h4><p>e = (<span class="fr"><i>0.25</i><i>0.45</i></span>)<sup>1/2.42</sup> = <b>0.784</b></p></li>
+<li><h4>What it means</h4><p>78% of the bed is now water. The beads float far from each other.</p></li></ol></div>
+<div class="stack2"><div class="card"><h3>Your turn: the height of this bed</h3><p>When the water is off, the beads make a bed <b>0.50 m</b> deep with <b>e<sub>0</sub> = 0.40</b>. Find the height at 0.25 m/s, the pressure drop, and the mean density of the bed (beads and water together).</p><div data-ex="1"></div></div><div class="card"><h3>Quick check</h3><div id="hq"></div></div></div></div>
+</div></section>
+
+<section class="band" id="bubbles"><div class="wrap">
+<span class="tag">29–44 min · Gas beds bubble</span>
+<h2>The extra gas leaves as bubbles</h2>
+<div class="grid2">
+<div class="card"><h3>Sand in air</h3><svg class="fig" id="bb" viewBox="0 0 360 330" role="img" aria-label="A bed of sand with gas bubbles. Bubbles start small at the bottom, join and become larger at the top."></svg><label for="gv">Gas velocity, v<sub>c</sub>: <span id="gvO"></span> m/s</label><input type="range" id="gv" min="0" max="0.6" step="0.01" value="0.3"><div class="outs" id="gOut"></div><p class="msg" id="gM" aria-live="polite"></p><button class="ghost" id="gB">Pause</button><p class="note" style="margin-top:10px">v<sub>mf</sub> = 0.05 m/s, bed 1.0 m deep at v<sub>mf</sub>, mean bubble 0.10 m wide. The bubbles are drawn slower than real.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Two phases</h3><p>The <b>emulsion</b> is sand and gas. It stays as it was at v<sub>mf</sub>. The <b>bubbles</b> are gas with almost no sand. They take almost all of the extra gas:</p><div class="eqn" style="font-size:19px">Gas in bubbles = (v<sub>c</sub> − v<sub>mf</sub>) A</div><p>This is the <b>two-phase theory</b>.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Large bubbles rise faster</h3><p>One bubble with volume V<sub>B</sub> rises at (textbook 6.45):</p><div class="eqn" style="font-size:19px">u<sub>b</sub> = 0.792 g<sup>1/2</sup> V<sub>B</sub><sup>1/6</sup></div><p>With many bubbles, all of them rise faster: <b>U<sub>b</sub> = u<sub>b</sub> + (v<sub>c</sub> − v<sub>mf</sub>)</b>.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Bubbles make the bed higher</h3><p>δ is the part of the bed that is bubbles:</p><div class="eqn" style="font-size:19px">δ = <span class="fr"><i>v<sub>c</sub> − v<sub>mf</sub></i><i>U<sub>b</sub></i></span>, L = <span class="fr"><i>L<sub>mf</sub></i><i>1 − δ</i></span></div></div></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Your turn: a bubbling bed</h3><p>A bed of sand has v<sub>mf</sub> = <b>0.05 m/s</b> and a depth of <b>1.0 m</b> at v<sub>mf</sub>. Air flows at <b>0.30 m/s</b>. The bubbles are like spheres of <b>0.10 m</b>. Find u<sub>b</sub>, the part of the bed that is bubbles, and the new height.</p><div data-ex="2"></div><p class="note" style="margin:10px 0 0">Teaching numbers. The equations for many bubbles are from Davidson and Harrison, not from this textbook chapter.</p></div>
+<div class="card"><h3>Are bubbles good or bad?</h3><table><thead><tr><th>Good</th><th>Bad</th></tr></thead><tbody><tr><td>They <b>mix</b> the solids. A bubble pulls grains up behind it.</td><td>Gas in a bubble meets few grains, so it can leave <b>without reacting</b>.</td></tr><tr><td>Mixing gives the <b>same temperature</b> everywhere.</td><td>When a bubble breaks at the surface, it <b>throws grains up</b>.</td></tr></tbody></table><h3 style="margin-top:18px">Why no bubbles in water?</h3><p style="margin:0">In a liquid, the grains and the fluid have more similar densities. A bubble can only stay very small, about the size of the grains, so we do not see it. Very heavy grains, such as lead in water, are an exception.</p></div></div>
+</div></section>
+
+<section class="band alt" id="powder"><div class="wrap">
+<span class="tag">44–53 min · Powder groups</span>
+<h2>Four kinds of powder: C, A, B and D</h2>
+<div class="grid2"><div class="card"><h3>Put your powder on the Geldart chart</h3><svg class="fig" id="ge" viewBox="0 0 360 300" role="img" aria-label="Chart of density difference against particle size with four areas, groups C, A, B and D."></svg><label for="gd">Particle size: <span id="gdO"></span> µm</label><input type="range" id="gd" min="1.1" max="3.4" step="0.01" value="1.74"><label for="gr">Density difference, ρ<sub>s</sub> − ρ: <span id="grO"></span> kg/m³</label><input type="range" id="gr" min="200" max="7000" step="50" value="950"><p class="msg" id="geM" aria-live="polite"></p><p class="note" style="margin:0">For air at room conditions, after textbook Figure 6.13. The lines are not sharp.</p></div>
+<div class="stack2"><div class="card"><table><thead><tr><th>Group</th><th>Behaviour</th><th>Example</th></tr></thead><tbody><tr><td><b>C</b> about 20 µm</td><td>The grains stick together. The gas makes channels.</td><td>Flour</td></tr><tr><td><b>A</b> 30–100 µm</td><td>The bed first grows smoothly. Bubbles come later.</td><td>Cracking catalyst</td></tr><tr><td><b>B</b> 100–800 µm</td><td>Bubbles start at v<sub>mf</sub>.</td><td>Sand</td></tr><tr><td><b>D</b> about 1 mm</td><td>Very large bubbles. Can make a spouted bed.</td><td>Wheat</td></tr></tbody></table></div><div class="card"><h3>Which group?</h3><div id="pq"></div></div></div></div>
+</div></section>
+
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">53–70 min · Group challenge</span>
+<h2>Wash a sand filter from below</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>A drinking water plant has a sand filter. Dirt stays between the grains, and once a day we must wash it. We send clean water <b>up</b>, the sand floats, and the dirt leaves with the water. This is called <b>backwashing</b>.</p><p>Sand: <b>0.6 mm</b>, <b>2650 kg/m³</b>. Bed: <b>0.70 m</b> deep, <b>e<sub>0</sub> = 0.40</b>, area <b>10 m²</b>. Water: 1000 kg/m³, 0.001 Pa·s. The operator wants the bed to grow by <b>25%</b> for <b>8 minutes</b>.</p><p class="note" style="margin:0">Teaching numbers.</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: when does the sand float?</h3><div data-ex="3"></div></div><div class="card"><h3>Part B: one grain alone</h3><div data-ex="4"></div></div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: the wash</h3><p>Find the voidage at 25% growth, the water velocity, the flow and the water used in 8 min.</p><div data-ex="5"></div></div><div class="card"><h3>Part D: decide as a team</h3><div id="chq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>More water for Example 6.3.</b> The water velocity goes up to 0.35 m/s. Find the voidage and the height of the 0.50 m bed. The glass column is 2.5 m high. Is it safe?</li><li><b>Find n and u<sub>t</sub> from an experiment.</b> A liquid bed has e = 0.55 at 20 mm/s and e = 0.75 at 50 mm/s. Use logarithms to find n and u<sub>t</sub>.</li><li><b>A larger bubble.</b> Air flows at 0.50 m/s through a bed with v<sub>mf</sub> = 0.08 m/s and L<sub>mf</sub> = 0.80 m. The bubbles are like spheres of 0.15 m. Find U<sub>b</sub>, δ, the bed height, and the part of the gas that goes through as bubbles.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: put the bed to work</h3><p>Fluidised beds make petrol, dry salt and burn coal. In the last lecture of this chapter we see why, and we design one.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about gas beds</h2>
+<div class="grid2">
+<div class="card"><h3>What happens if we give still more gas?</h3><div class="path"><span>Fixed</span><span>Smooth</span><span>Bubbling</span><span>Turbulent</span><span>Fast</span></div><p style="margin:0">In the <b>turbulent</b> region the bubbles break and we cannot see them any more. In the <b>fast</b> region the gas carries the solids up the pipe. We catch them with a cyclone (Lecture 8) and send them back.</p></div>
+<div class="card"><h3>How large can a bubble become?</h3><p style="margin:0">As a first estimate, a bubble is stable if it rises more slowly than one grain falls. Set u<sub>b</sub> = u<sub>t</sub> in the equation for u<sub>b</sub>. The textbook says that we see the bubble if this size is more than about 10 grain diameters.</p></div>
+<div class="card"><h3>Slugging</h3><p style="margin:0">In a narrow, deep bed a bubble can become as wide as the column. Then it lifts the sand like a piston, and the sand falls down again. The vessel shakes. Use a wider or a shallower bed.</p></div>
+<div class="card"><h3>Fine powders that do not want to float</h3><p style="margin:0">For group C powders the forces between grains can be 1000 times larger than their weight. A slow stirrer close to the distributor can break the lumps and start the fluidisation.</p></div>
+</div></div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 19 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4><p>${r[1]}</p></li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=Math.ceil(x0);i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=Math.ceil(y0);i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=80;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/80);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const dot=(x,y,r=5,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// fluidisation: Galileo number, Re at v_mf (Ergun), Re at u_t (textbook 6.21), index n (textbook 6.32)
+const GA=(d,rs,r,mu)=>d**3*r*(rs-r)*g/mu**2,RMF=(G,e)=>{const a=1.75/e**3,b=150*(1-e)/e**3;return (-b+Math.sqrt(b*b+4*a*G))/(2*a);},RET=G=>(2.33*G**.018-1.53*G**-.016)**13.3,NN=G=>{const X=.043*G**.57;return (4.8+2.4*X)/(1+X);};
+// 140 grains in a column: k = height of the bed / height when packed, mode 0 rests, 1 floats, 2 is carried away
+function grains(x,w,base,h0,k,mode,t){let s='';for(let j=0;j<14;j++)for(let i=0;i<10;i++){const p=i*7.3+j*3.1;let X=x+11+(w-22)*(i+(j%2?.5:0))/9.5,Y=base-(j+.5)*h0/14*k;
+ if(mode){X+=Math.sin(t*2.1+p)*w*.03;Y+=Math.cos(t*1.7+p*1.9)*h0/14*Math.min(k-1,1.2)*.7;}
+ if(mode===2)Y=base-((base-Y+t*70+(p*37)%90)%(base-6));
+ s+=`<circle cx="${X.toFixed(1)}" cy="${Math.min(base-5,Y).toFixed(1)}" r="5" fill="${(i*5+j*3)%7?'light-dark(#c98f63,#b98256)':'var(--red)'}"/>`;}return s;}
+const column=(x,w,top,base)=>`<rect x="${x}" y="${top}" width="${w}" height="${base-top}" fill="var(--bg)"/><path d="M${x} ${top}V${base}M${x+w} ${top}V${base}" stroke="var(--ink)" stroke-width="4"/><path d="M${x} ${base+2}H${x+w}" stroke="var(--ink)" stroke-width="5" stroke-dasharray="7 4"/>`+[.2,.5,.8].map(q=>arr(`M${x+w*q} ${base+26}V${base+9}m-5 6l5-6 5 6`,'var(--aq)',3)).join('');
+
+
+setup([['0–3','Learning objectives','objectives'],['3–15','Liquid beds expand','expand'],['15–29','Example 6.3 and bed height','height'],['29–44','Gas beds bubble','bubbles'],['44–53','Powder groups','powder'],['53–70','Group challenge · Backwashing','challenge'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['expand','Expansion'],['height','Example 6.3'],['bubbles','Bubbles'],['powder','Powder groups'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Calculate the voidage of a liquid fluidised bed from the velocity.','height','Example 6.3'],['Calculate the height of an expanded bed.','height','Your turn'],['Explain the two-phase theory and find the bubble fraction of a gas bed.','bubbles','A bubbling bed'],['Put a powder in group A, B, C or D and predict its behaviour.','powder','Geldart chart'],['Choose the water flow to backwash a sand filter.','challenge','Backwashing']]);
+
+// ---------- 4 mm glass in water: e = (v/ut)^(1/n), fixed at 0.40 below the point where the two meet ----------
+const EG=GA(.004,2500,1000,.001),EU=RET(EG)*.001/1000/.004,EN=NN(EG),EM=EU*.4**EN;let et=0,E={};
+const est=v=>v<EM?.4:v<EU?Math.max(.4,(v/EU)**(1/EN)):1;
+function ebed(dt){et+=dt;const top=14,base=300,h0=68,m=E.v<EM?0:E.v<EU?1:2,k=m===2?4:Math.min(4,.6/(1-E.e));let o=column(120,120,top,base)+grains(120,120,base,h0,k,m,et);const y=base-h0*k;
+ if(m===1)o+=arr(`M254 ${base}V${Math.max(18,y)}m-5 7l5-7 5 7`,'var(--soft)',2.5)+tx(264,(base+y)/2,(k>=4?'over 2 m':f(.3/(1-E.e),2)+' m'),'start');o+=tx(110,(base+y)/2,m===2?'Leaving':f((1-E.e)*100)+'% solids','end')+tx(110,326,'Water in','end');$('eb').innerHTML=o;}
+on(['ev'],()=>{E.v=+$('ev').value;E.e=est(E.v);const X=v=>50+v/.5*294,Y=e=>160-(e-.3)/.7*136;let d='';for(let i=0;i<=100;i++){const v=EU*i/100;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(v>=EU?1:est(v)).toFixed(1);}let s='';for(const e of[.4,.6,.8,1])s+=`<path d="M50 ${Y(e)}H344" stroke="var(--line)"/>`+tx(44,Y(e)+5,f(e,1),'end');for(let v=0;v<.45;v+=.1)s+=tx(X(v),178,f(v,1));
+ $('ec').innerHTML=s+`<path d="M50 20V160H344" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="4"/>`+dot(X(E.v),Y(E.e),8)+tx(54,15,'Voidage, e','start')+tx(196,200,'Water velocity, m/s')+tx(X(EU)+4,152,'u<tspan dy="3" font-size="10">t</tspan>','start');
+ const fl=E.v<EM,gone=E.v>=EU;$('evO').textContent=f(E.v,3);out('eOut',[[gone?'1.00':f(E.e,2),'voidage, e'],[gone?'–':f(.3/(1-E.e),2)+' m','bed height'],[gone?'–':f(.3*1500*g)+' Pa','ΔP if it floats']]);const m=$('eM');m.textContent=fl?'The bed is still fixed.':gone?'Faster than u<sub>t</sub>: the beads leave the column.'.replace(/<.?sub>/g,''):'Floating. The bed grows with the flow.';m.style.color=fl?'var(--ink)':gone?'var(--bad)':'var(--ok)';ebed(0);});
+animate('eb','eB',ebed);
+
+// ---------- bubbling bed ----------
+let B={},bs=[],acc=0;const speck=Array.from({length:420},(_,i)=>[(i*75.48777)%100,(i*56.98403)%100]);
+function bub(dt){const base=296,h0=150,x=70,w=220,H=h0*B.L,y0=base-H;if(B.x>0){acc+=dt*(1.2+B.x*13);while(acc>1){acc--;bs.push({x:x+20+Math.random()*(w-40),y:base-4,r:4+Math.random()*2});}}
+ for(const b of bs){b.y-=dt*(38+b.r*3);b.r=Math.min(24,b.r+dt*(1.5+B.x*13));b.x=Math.min(x+w-b.r-3,Math.max(x+b.r+3,b.x));}
+ for(const b of bs)for(const c of bs)if(b!==c&&!b.dead&&!c.dead&&b.r>=c.r&&Math.hypot(b.x-c.x,b.y-c.y)<(b.r+c.r)*.8){b.r=Math.min(26,Math.cbrt(b.r**3+c.r**3));c.dead=1;}
+ bs=bs.filter(b=>!b.dead&&b.y>y0+b.r*.2);
+ let o=`<rect x="${x}" y="16" width="${w}" height="${base-16}" fill="var(--bg)"/><rect x="${x}" y="${y0}" width="${w}" height="${H}" fill="light-dark(#dcb48c,#8a6446)"/>`;for(const p of speck)o+=`<circle cx="${(x+p[0]/100*w).toFixed(1)}" cy="${(y0+p[1]/100*H).toFixed(1)}" r="1.6" fill="light-dark(#a8713f,#d3a67d)"/>`;
+ for(const b of bs)o+=`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="var(--bg)"/><ellipse cx="${b.x.toFixed(1)}" cy="${(b.y+b.r*.8).toFixed(1)}" rx="${(b.r*.75).toFixed(1)}" ry="${(b.r*.4).toFixed(1)}" fill="light-dark(#dcb48c,#8a6446)"/>`;
+ o+=column(x,w,16,base).replace(/<rect[^>]*>/,'')+`<path d="M${x-14} ${base-h0}H${x+w+14}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/>`+tx(x+w+16,base-h0+22,'height','start')+tx(x+w+16,base-h0+38,'at v<tspan dy="3" font-size="10">mf</tspan>','start')+tx(62,(y0+base)/2,'Sand','end')+tx(330,322,'Air in','end');$('bb').innerHTML=o;}
+on(['gv'],()=>{const v=+$('gv').value,x=Math.max(0,v-.05),ub=.792*Math.sqrt(g)*(Math.PI/6*1e-3)**(1/6),de=x/(ub+x);B={x,L:1/(1-de)};if(!x)bs=[];$('gvO').textContent=f(v,2);out('gOut',[[f(v>.05?x/v*100:0)+'%','of the gas is in bubbles'],[f(de*100)+'%','of the bed is bubbles'],[f(B.L,2)+' m','bed height']]);const m=$('gM');m.textContent=v<.05?'Fixed bed. The gas goes between the grains.':v<.055?'The bed just floats.':'Bubbling. More gas gives more and larger bubbles.';m.style.color=v<.05?'var(--ink)':'var(--ok)';});
+for(let i=0;i<70;i++)bub(.05);
+animate('bb','gB',bub);
+quiz('hq',[{q:'We double the depth of the packed bed. At the same water velocity, the voidage of the floating bed…',o:['Doubles','Stays the same','Goes down'],a:1,why:'e depends only on v<sub>c</sub>, u<sub>t</sub> and n. The height doubles, but the voidage does not change.'}]);
+
+// ---------- Geldart chart: A/B line at (rs-r)d = 230,000 and B/D line at (rs-r)d² = 10⁹ (µm, kg/m³); C/A line read from Figure 6.13 ----------
+const CA=[[18,7000],[18,5000],[20,2000],[25,1000],[40,500],[80,250],[140,150]];
+on(['gd','gr'],()=>{const d=10**$('gd').value,r=+$('gr').value;$('gdO').textContent=f(d,0);$('grO').textContent=r;const L=52,T=24,R=346,Bo=242,X=v=>L+(lg(v)-1.1)/2.3*(R-L),Y=v=>Bo-(lg(v)-lg(180))/(lg(7500)-lg(180))*(Bo-T);let s='';
+ for(const v of[20,50,100,200,500,1000,2000])s+=`<path d="M${X(v)} ${T}V${Bo}" stroke="var(--line)"/>`+tx(X(v),260,v===2000?'':v);for(const v of[200,500,1000,2000,5000])s+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--line)"/>`+tx(L-5,Y(v)+5,v,'end');
+ const cx=v=>{for(let i=1;i<CA.length;i++)if(v>=CA[i][1]){const [a,b]=[CA[i-1],CA[i]],q=(lg(v)-lg(b[1]))/(lg(a[1])-lg(b[1]));return 10**(lg(b[0])+q*(lg(a[0])-lg(b[0])));}return 140;};
+ s+=`<path d="${CA.slice(0,-1).map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join('')}L${X(cx(180))} ${Bo}" fill="none" stroke="var(--rock)" stroke-width="12" stroke-linejoin="round"/>`;
+ const ab=v=>230000/v,bd=v=>Math.sqrt(1e9/v);s+=`<path d="M${X(ab(7500))} ${T}L${X(ab(180))} ${Bo}M${X(bd(7500))} ${T}L${X(bd(180))} ${Bo}" stroke="var(--red)" stroke-width="3.5"/><path d="M${L} ${T}V${Bo}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ const G=(x,y,t)=>`<text x="${X(x)}" y="${Y(y)}" text-anchor="middle" style="font-size:26px;font-weight:800;fill:var(--deep)">${t}</text>`;s+=G(20,400,'C')+G(100,480,'A')+G(300,1500,'B')+G(1300,2500,'D')+dot(X(d),Y(r),9,'var(--ink)')+tx(56,16,'Density difference, kg/m³','start')+tx(200,286,'Particle size, µm');$('ge').innerHTML=s;
+ const k=d<cx(r)?'C':d<ab(r)?'A':d<bd(r)?'B':'D';$('geM').textContent='Group '+k+': '+{C:'the powder sticks and makes channels.',A:'smooth growth first, then bubbles.',B:'bubbles start at the fluidising point.',D:'very large bubbles, or a spouted bed.'}[k];$('geM').style.color=k==='C'?'var(--bad)':'var(--ok)';});
+quiz('pq',[{q:'Sand of 300 µm (2650 kg/m³) in air.',o:['A','B','C','D'],a:1,why:'It bubbles as soon as it floats.'},{q:'Cement of 10 µm. The gas makes holes and the powder does not float.',o:['A','B','C','D'],a:2,why:'Fine powders stick together. They make channels.'},{q:'Cracking catalyst of 55 µm and 950 kg/m³ first grows without bubbles.',o:['A','B','C','D'],a:0,why:'The textbook reports that bubbles can start as late as 2.8 times v<sub>mf</sub>.'}]);
+examples({
+1:{u:'Height in m, pressure in Pa.',f:[['Height','m',1.39,.03],['Pressure drop','Pa',4415,50],['Mean density','kg/m³',1324,12]],
+ k:[['Packed bed','L<sub>0</sub> = 0.50 m, e<sub>0</sub> = 0.40'],['At 0.25 m/s','e = 0.784'],['Densities','2500 and 1000 kg/m³']],
+ s:[['Height','L = 0.50 × '+fr('1 − 0.40','1 − 0.784')+' = <b>1.39 m</b>'],['Pressure drop','ΔP = 1.39 × (1 − 0.784) × 1500 × 9.81 = <b>4415 Pa</b><br>The packed bed gives the same: 0.50 × 0.60 × 1500 × 9.81'],['Mean density','0.784 × 1000 + 0.216 × 2500 = <b>1324 kg/m³</b>'],['Look at the result','The bed is a heavy liquid. A plastic ball of 1200 kg/m³ sinks in water but <b>floats</b> on this bed.']]},
+2:{u:'Volume of a sphere = πd³/6. Give δ in %.',f:[['u<sub>b</sub>','m/s',.704,.01],['δ','%',26.2,.6],['Height','m',1.355,.02]],
+ k:[['Gas','v<sub>c</sub> = 0.30 m/s, v<sub>mf</sub> = 0.05 m/s'],['Bed','L<sub>mf</sub> = 1.0 m'],['Bubble','d = 0.10 m']],
+ s:[['Volume of one bubble','V<sub>B</sub> = '+fr('π × 0.10³','6')+' = 5.24 × 10⁻⁴ m³'],['One bubble alone','u<sub>b</sub> = 0.792 × √9.81 × (5.24 × 10⁻⁴)<sup>1/6</sup> = <b>0.704 m/s</b>'],['Many bubbles','U<sub>b</sub> = 0.704 + (0.30 − 0.05) = 0.954 m/s'],['Part of the bed','δ = '+fr('0.25','0.954')+' = 0.262 = <b>26.2%</b>'],['Height','L = '+fr('1.0','1 − 0.262')+' = <b>1.36 m</b>'],['Think about it','0.25 of the 0.30 m/s goes through as bubbles: <b>83%</b> of the gas. If this is a reactor, that is a problem.']]},
+3:{u:'Use Re<sub>mf</sub> = 25.7 [√(1 + 5.53 × 10⁻⁵ Ga) − 1].',f:[['Ga','',3496,40],['v<sub>mf</sub>','mm/s',3.96,.08]],
+ k:[['Sand','d = 6 × 10⁻⁴ m, ρ<sub>s</sub> = 2650 kg/m³'],['Water','1000 kg/m³, 0.001 Pa·s']],
+ s:[['Galileo number','Ga = '+fr('(6 × 10⁻⁴)³ × 1000 × 1650 × 9.81','(10⁻³)²')+' = <b>3496</b>'],['Reynolds number','Re<sub>mf</sub> = 25.7 × (√1.1933 − 1) = <b>2.37</b>'],['Velocity','v<sub>mf</sub> = '+fr('2.37 × 10⁻³','1000 × 6 × 10⁻⁴')+' = <b>3.96 mm/s</b>']]},
+4:{u:'Use the formulas for Re<sub>t</sub> and n with the same Ga.',f:[['u<sub>t</sub>','mm/s',95.6,1.5],['n','',2.84,.03]],
+ k:[['From Part A','Ga = 3496']],
+ s:[['Reynolds number','Re<sub>t</sub> = (2.33 × 3496<sup>0.018</sup> − 1.53 × 3496<sup>−0.016</sup>)<sup>13.3</sup> = <b>57.3</b><br><span style="font-size:14.5px">Do not round inside the bracket. The power 13.3 makes small errors large.</span>'],['Terminal velocity','u<sub>t</sub> = '+fr('57.3 × 10⁻³','1000 × 6 × 10⁻⁴')+' = <b>95.6 mm/s</b>'],['Index n','0.043 × 3496<sup>0.57</sup> = 4.50<br>n = '+fr('4.8 + 2.4 × 4.50','1 + 4.50')+' = <b>2.84</b>']]},
+5:{u:'Velocity in mm/s, flow in m³/s.',f:[['Voidage','',.52,.005],['Velocity','mm/s',15,.4],['Flow','m³/s',.15,.004],['Water used','m³',72,2]],
+ k:[['Bed','L<sub>0</sub> = 0.70 m, e<sub>0</sub> = 0.40, A = 10 m²'],['Growth','25%, so L = 1.25 × 0.70 = 0.875 m'],['From Part B','u<sub>t</sub> = 95.6 mm/s, n = 2.84']],
+ s:[['Voidage','1 − e = '+fr('0.70 × 0.60','0.875')+' = 0.48, so e = <b>0.52</b>'],['Velocity','v<sub>c</sub> = 95.6 × 0.52<sup>2.84</sup> = <b>15.0 mm/s</b>'],['Check','3.96 < 15.0 < 95.6. The sand floats and does not leave.'],['Flow','0.0150 × 10 = <b>0.15 m³/s</b>'],['Water used','0.15 × 8 × 60 = <b>72 m³</b> for each wash']]}
+});
+timer(17);
+quiz('chq',[{q:'There is also very fine sand of 0.1 mm in the bed. One grain falls at about 8 mm/s. What happens in the wash?',o:['It stays in the bed','It leaves with the dirty water'],a:1,why:'8 mm/s is less than 15 mm/s. Each year the filter loses its fine sand.'},{q:'In winter the water is colder and 1.5 times more viscous. With the same flow, the bed…',o:['Grows more','Grows less','Is the same'],a:0,why:'u<sub>t</sub> goes down, so the voidage goes up. Here the growth is 40%, not 25%. Sand can reach the overflow, so use less water.'},{q:'The operator asks for the same wash with 1.0 mm sand. The flow must be…',o:['Higher','Lower','The same'],a:0,why:'Larger grains have a larger v<sub>mf</sub> and u<sub>t</sub>, so they need more water.'}]);
+quiz('exq',[{q:'1. In a water bed, the velocity goes up a little. The bed…',o:['Makes bubbles','Grows smoothly','Does not change'],a:1,why:'v<sub>c</sub> = u<sub>t</sub> eⁿ, so e and L go up.'},{q:'2. In a gas bed of group B, the extra gas above v<sub>mf</sub>…',o:['Opens the emulsion','Goes through as bubbles'],a:1,why:'The emulsion stays as it was at v<sub>mf</sub>.'},{q:'3. e goes from 0.4 to 0.7. The bed height becomes…',o:['1.75 times higher','2 times higher','3 times higher'],a:1,why:'0.6 ÷ 0.3 = 2.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

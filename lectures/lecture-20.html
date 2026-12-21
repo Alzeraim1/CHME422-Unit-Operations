@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+.seg{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:700;margin:12px 0 6px}.seg span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}.seg .a{background:var(--red);color:#fff}.seg .b{background:var(--rock);color:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-19.html">Lecture 19</a><a href="lecture-21.html">Lecture 21</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 20 · Chapter 8</p>
+<h1>A wall that chooses</h1>
+<p>Membranes 1: types of membranes, flux, rejection, cross-flow filtration and modules (Coulson &amp; Richardson §8.1–8.5, 8.8 and 8.9).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+</div></section>
+
+<section class="band alt" id="types"><div class="wrap">
+<span class="tag">3–18 min · Types of membranes</span>
+<h2>What can pass?</h2>
+<div class="grid2"><div class="card"><h3>Send something to the membranes</h3><div class="row" id="tB" style="margin-bottom:12px"></div><svg class="fig" id="ty" viewBox="0 0 360 230" role="img" aria-label="Four membranes from the most open to the most closed. The chosen particle passes some and is stopped by others."></svg><p class="msg" id="tM" aria-live="polite" style="min-height:3em"></p><p class="note" style="margin:0">The sizes are typical values.</p></div>
+<div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>What is a membrane?</h3>
+<p>A thin layer that lets some things pass more easily than others. What passes is the <b>permeate</b>. What stays is the <b>retentate</b>. There is no boiling and no added chemical.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Smaller holes need more pressure</h3>
+<table><thead><tr><th>Process</th><th>Stops things of about</th><th>Pressure</th></tr></thead><tbody><tr><td><b>MF</b>, microfiltration</td><td>10 – 0.1 µm</td><td>0.1–0.5 MPa</td></tr><tr><td><b>UF</b>, ultrafiltration</td><td>0.1 µm – 5 nm</td><td>0.1–0.7 MPa</td></tr><tr><td><b>NF</b>, nanofiltration</td><td>about 1 nm</td><td>between UF and RO</td></tr><tr><td><b>RO</b>, reverse osmosis</td><td>below 1 nm</td><td>3–8 MPa</td></tr></tbody></table>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>How is it made?</h3>
+<p>UF and RO membranes have a very thin skin (about 1 µm) on an open layer of about 100 µm. The skin separates, and the open layer gives strength. A thin skin means a high flux.</p>
+</div></div>
+</div>
+</div></div>
+</div></section>
+
+<section class="band" id="flux"><div class="wrap">
+<span class="tag">18–34 min · Flux and rejection</span>
+<h2>One equation, and you know it already</h2>
+<div class="grid2"><div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The general membrane equation</h3>
+<div class="eqn">J = <span class="fr"><i>ΔP − ΔΠ</i><i>μ (R<sub>m</sub> + R<sub>c</sub>)</i></span></div><table><tbody><tr><td><b>J</b></td><td>flux: volume per m² and second</td></tr><tr><td><b>ΔP</b></td><td>pressure drop across the membrane</td></tr><tr><td><b>ΔΠ</b></td><td>osmotic pressure difference, important for salts</td></tr><tr><td><b>R<sub>m</sub></b></td><td>resistance of the clean membrane, 1/m</td></tr><tr><td><b>R<sub>c</sub></b></td><td>resistance of cake, gel and dirt, 1/m</td></tr></tbody></table><p style="margin-top:10px">In Lecture 18, R<sub>m</sub> was the cloth and R<sub>c</sub> was the filter cake. It is the same idea.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Rejection</h3>
+<div class="eqn">R = 1 − <span class="fr"><i>C<sub>p</sub></i><i>C<sub>f</sub></i></span></div><p>R = 1: nothing passes. R = 0: no separation. The <b>MWCO</b> of a membrane is the molar mass that it rejects by 95%.</p>
+</div></div>
+</div>
+<div class="card gap"><h3>Your turn</h3><p>A UF membrane is tested with pure water at <b>150 kN/m²</b>. The flux is <b>150 L/m² h</b>. With the real product, the flux is only <b>45 L/m² h</b>. The viscosity is 0.89 × 10<sup>−3</sup> Pa·s in both cases, and ΔΠ is very small.</p>
+<div data-ex="1"></div>
+<p class="note" style="margin:0">Teaching numbers.</p></div></div>
+<div class="card"><h3>Change the resistances</h3><svg class="fig" id="fx" viewBox="0 0 360 200" role="img" aria-label="A membrane with a layer on top. Arrows show the flux."></svg><label for="xP">Pressure drop: <span id="xPo"></span> kN/m²</label><input type="range" id="xP" min="50" max="400" step="10" value="150"><label for="xR">Layer resistance R<sub>c</sub>: <span id="xRo"></span> × R<sub>m</sub></label><input type="range" id="xR" min="0" max="8" step="0.1" value="2.3"><label for="xO">Osmotic pressure ΔΠ: <span id="xOo"></span> kN/m²</label><input type="range" id="xO" min="0" max="200" step="10" value="0"><div class="outs" id="xOut"></div><p class="msg" id="xM" aria-live="polite"></p><p class="note" style="margin:0">The membrane from the exercise. In a real process, more pressure also makes R<sub>c</sub> larger.</p></div></div>
+</div></section>
+
+<section class="band alt" id="cross"><div class="wrap">
+<span class="tag">34–49 min · Cross-flow and fouling</span>
+<h2>Keep the surface clean</h2>
+<div class="grid2"><div class="card"><h3>Two ways to filter</h3><div class="row" id="kB" style="margin-bottom:12px"></div><svg class="fig" id="kf" viewBox="0 0 360 170" role="img" aria-label="Particles move to a membrane. In dead-end mode they build a thick layer. In cross-flow most are swept away."></svg><svg class="fig" id="kg" viewBox="0 0 360 220" role="img" aria-label="Flux against time for the chosen mode."></svg><button class="ghost" id="kP">Pause</button><p id="kM" style="margin:14px 0 0;min-height:76px" aria-live="polite"></p><p class="note" style="margin:8px 0 0">The curves show the shape, as in textbook Figure 8.6.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Dead-end</h3>
+<p>All the liquid goes through the membrane, and all particles stay on it. The layer grows, and the flux falls. This is fine only for liquids that are almost clean.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Cross-flow</h3>
+<p>The feed flows <b>along</b> the membrane at 1–8 m/s and sweeps particles away. The layer stays thin. The feed leaves more concentrated, but it can still flow.</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Fouling</h3>
+<p>Particles block the pores and build a layer. The flux falls quickly in the first minutes, and then slowly all day.</p>
+</div></div>
+<div class="card"><div class="no">4</div><div><h3>How to fight it</h3>
+<ul class="l"><li>Clean the feed before the membrane</li><li>Increase the cross-flow speed</li><li>Push permeate back for some seconds (<b>backflush</b>)</li><li>Wash with chemicals from time to time</li></ul>
+</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="mods"><div class="wrap">
+<span class="tag">49–56 min · Modules</span>
+<h2>How to pack a large area in a small box</h2>
+<div class="pk" id="pk"></div>
+<div class="card"><h3>You choose</h3><div id="eqq"></div></div>
+</div></section>
+
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">56–70 min · Group challenge</span>
+<h2>Filter yeast from a drink</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>We filter a drink with <b>1% yeast by volume</b> (C<sub>b</sub> = 0.01) through an MF membrane. The yeast cells are <b>5 µm</b> in size and form a layer with voidage <b>e = 0.40</b>. The pressure drop is <b>100 kN/m²</b>, the viscosity is 1.0 × 10<sup>−3</sup> Pa·s, and the membrane has R<sub>m</sub> = <b>2.0 × 10<sup>11</sup> 1/m</b>. We must make <b>10 m³ of clear drink in 1 h</b>, from a clean membrane.</p><p>Write v = V/A, the filtrate volume per m². The layer grows as in Lecture 18:</p><div class="eqn">t = <span class="fr"><i>μR<sub>m</sub></i><i>ΔP</i></span> v + <span class="fr"><i>β r C<sub>b</sub> μ</i><i>2ΔP</i></span> v², r = <span class="fr"><i>180 (1 − e)</i><i>e³ d²</i></span></div><p style="margin:0">β is the part of the particles that stays on the membrane. Dead-end: <b>β = 1</b>. Cross-flow: <b>β = 0.05</b>. Teaching numbers.</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: the layer and dead-end</h3>
+<div data-ex="2"></div>
+</div><div class="card"><h3>Part B: cross-flow</h3>
+<div data-ex="3"></div>
+</div></div>
+<div class="card gap"><h3>Part C: decide as a team</h3><div id="chq"></div></div>
+</div></section>
+
+<section class="band" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Area and cleaning.</b> Use the UF membrane of the exercise in this lecture. (a) What area do we need for 12 m³/h of permeate at 45 L/m² h? (b) After a chemical wash, the pure water flux is 120 L/m² h, not 150. Which resistance stays in the membrane?</li><li><b>Rejection.</b> The feed has 10 g/L of protein and the permeate has 0.4 g/L. Find R. Which molar mass is this protein near, compared with the MWCO?</li><li><b>Particle size.</b> Repeat Part A of the challenge with 1 µm bacteria in place of 5 µm yeast. How many times larger is r, and what is v after 1 h in dead-end?</li></ol><p class="note">Teaching numbers.</p></div>
+<div class="card" style="background:var(--pink)"><h3>Next: ultrafiltration</h3><p>Proteins are too small to make a normal cake. But they still collect at the membrane and form a gel. Then something strange happens: <b>more pressure gives no more flux</b>. In Lecture 21 we find out why.</p></div></div>
+</div></section>
+
+<section class="band alt" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about membranes</h2>
+<div class="grid2"><div class="card"><h3>Where is a membrane better than heat?</h3><ul class="l"><li>Proteins and medicines that heat destroys</li><li>Fine, soft or sticky particles that block a normal filter</li><li>Salts and small molecules that do not evaporate</li></ul></div>
+<div class="card"><h3>Polymer or ceramic?</h3><p style="margin:0">Most membranes are polymers, such as polyamide and polysulphone. They are cheaper. Ceramic membranes (alumina, zirconia, titania) can be cleaned with steam and strong chemicals. They also foul less.</p></div>
+<div class="card"><h3>A membrane keeps people alive</h3><p style="margin:0">In an artificial kidney, small waste molecules pass from the blood through a membrane into clean liquid. The driving force is the <b>concentration</b> difference, not pressure. This is called dialysis.</p></div></div>
+</div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by all lectures ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,dot=(x,y,r=6,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,aq='light-dark(#2c6b88,#8cc7e2)';
+// linear plot: x and y = [from, to, step], c = curves [function or points, colour, dash, from, to], ex = extra drawing
+function plot(id,o){const L=50,R=344,T=30,B=178,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T),d=s=>s%1?(s*10%1?2:1):0;let s='';
+ for(let v=y0;v<=y1+ys/9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(v)+5,f(v,d(ys)),'end');
+ for(let v=x0;v<=x1+xs/9;v+=xs)s+=tx(X(v),B+18,f(v,d(xs)));
+ if(o.under)s+=o.under(X,Y);
+ for(const [c,col,dash,a=x0,b=x1] of o.c){let p='',up=false;const P=typeof c==='function'?Array.from({length:101},(_,i)=>{const x=a+(b-a)*i/100;return [x,c(x)];}):c;for(const [x,y] of P){if(!(y>=y0-1e-9&&y<=y1*1.0001)){up=false;continue;}p+=(up?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);up=true;}s+=`<path d="${p}" fill="none" stroke="${col}" stroke-width="3.5"${dash?' stroke-dasharray="6 5"':''}/>`;}
+ $(id).innerHTML=s+`<path d="M${L} ${T-6}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(6,16,o.yl,'start')+tx(197,B+36,o.xl)+(o.ex?o.ex(X,Y):'');}
+
+setup([["0–3", "Learning objectives", "objectives"], ["3–18", "Types of membranes", "types"], ["18–34", "Flux and rejection", "flux"], ["34–49", "Cross-flow and fouling", "cross"], ["49–56", "Modules", "mods"], ["56–70", "Group challenge", "challenge"], ["70–75", "Exit ticket", "exit"]],
+[["objectives", "Objectives"], ["types", "Types of membranes"], ["flux", "Flux and rejection"], ["cross", "Cross-flow and fouling"], ["mods", "Modules"], ["challenge", "Challenge"], ["exit", "Exit ticket"], ["extra", "Extra reading"]],
+[["Choose between microfiltration, ultrafiltration, nanofiltration and reverse osmosis.", "types", "Types"], ["Calculate the flux, the membrane resistance and the rejection.", "flux", "Flux"], ["Explain why industry uses cross-flow, and how we control fouling.", "cross", "Cross-flow"], ["Compare the four membrane modules.", "mods", "Modules"], ["Find the membrane area for dead-end and cross-flow microfiltration.", "challenge", "Group challenge"]]);
+
+const ik='stroke="var(--ink)" stroke-width="3" fill="none"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"';
+// ---------- which membrane stops it: size in nm ----------
+const PT=[['Sand',50000,0],['Bacteria',1000,1],['Protein',8,2],['Sugar',1,3],['Salt ions',.3,4],['Water',.2,5]],MB=['MF','UF','NF','RO'];let tp=2;
+function types(){const st=PT[tp][2],stop=st<=1?0:st-1;$('tB').innerHTML=PT.map((p,i)=>`<button class="${i===tp?'':'ghost'}" data-i="${i}">${p[0]}</button>`).join('');let s='';const rr=[13,10,8,6.5,5,4.5][tp];
+ for(let i=0;i<4;i++){const y=44+i*48,gap=[18,12,7,3.5][i];for(let x=70;x<334;x+=26)s+=`<rect x="${x}" y="${y}" width="${26-gap}" height="12" rx="3" fill="var(--ink)"/>`;s+=tx(12,y+12,MB[i],'start');}
+ const end=st===5?4:stop;for(let k=0;k<5;k++){const x=94+k*52;s+=dot(x,end<4?44+end*48-rr-3:222-rr,rr);}
+ s+=arr(`M348 14V${end<4?44+end*48-8:216}m-6-8l6 8 6-8`,'var(--red)',4);$('ty').innerHTML=s;
+ $('tM').innerHTML=st===5?'Water passes all four membranes. RO gives clean water.':st===0?'Sand is too large for any membrane. It would damage it. Remove it first with a filter.':`${PT[tp][0]}: stopped by ${MB[stop]}${stop?`, but not by ${MB.slice(0,stop).join(' or ')}`:''}.`+(st===3?' NF stops most of it, and RO stops almost all.':'');}
+$('tB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tp=+b.dataset.i;types();}});types();
+// ---------- flux with a layer ----------
+const RM=150e3/(.89e-3*150/3.6e6);
+on(['xP','xR','xO'],()=>{const P=+$('xP').value,k=+$('xR').value,O=+$('xO').value,J=(P-O)*1e3/(.89e-3*RM*(1+k))*3.6e6;$('xPo').textContent=P;$('xRo').textContent=f(k,1);$('xOo').textContent=O;const h=k*8,w=Math.min(16,Math.abs(J)/22);
+ let s=`<rect x="40" y="${104-h}" width="280" height="${h}" fill="light-dark(#d99a97,#7d3d3c)"/>`;for(let x=40;x<320;x+=20)s+=`<rect x="${x}" y="104" width="14" height="20" fill="var(--ink)"/>`;for(const x of[90,180,270])if(w>.4)s+=J>0?arr(`M${x} 132V176m-8-9l8 9 8-9`,aq,Math.max(1.5,w)):arr(`M${x} 176V132m-8 9l8-9 8 9`,'var(--red)',Math.max(1.5,w));
+ $('fx').innerHTML=s+tx(12,18,'Feed side','start')+tx(12,194,'Permeate side','start')+(h>16?tx(180,104-h/2+5,'layer'):'');out('xOut',[[f(J)+' L/m² h','flux'],[f(100*k/(1+k))+'%','of the resistance is the layer'],[f(P-O)+' kN/m²','driving force']]);$('xM').textContent=J<0?'The osmotic pressure is higher. Water flows back to the feed.':J===0?'No flow. The two pressures are equal.':k>3?'The layer decides. A better membrane would not help much.':k<.3?'The membrane is clean. It decides the flux.':'';});
+// ---------- dead-end, cross-flow, backflush ----------
+let km=0,kt=0;const KN=['Dead-end','Cross-flow','With backflush'],kF=(m,t)=>m===0?1/Math.sqrt(1+1.6*t):m===1?.5+.5*Math.exp(-t/2)-.006*t:.62+.38*Math.exp(-(t%3)/1.1)-.008*t,pts=Array.from({length:46},(_,i)=>[30+(i*67)%300,(i*41)%100]);
+function flow(dt){kt=(kt+dt*1.6)%20;const J=kF(km,kt),back=km===2&&kt%3<.35&&kt>1,th=(1-J)*46;for(const p of pts){p[0]+=dt*(km?95:0);p[1]+=dt*(back?-40:26*J*(km?.45:1));if(p[0]>332)p[0]=26;if(p[1]>104-th||p[1]<0)p[1]=p[1]<0?4:((p[0]*7)%30);}
+ let s=`<rect x="24" y="14" width="312" height="110" fill="var(--bg)"/>`+(th>1?`<rect x="24" y="${124-th}" width="312" height="${th}" fill="light-dark(#d99a97,#7d3d3c)"/>`:'')+pts.map(p=>dot(p[0],18+Math.min(p[1],102-th),4)).join('');for(let x=24;x<336;x+=20)s+=`<rect x="${x}" y="124" width="14" height="12" fill="var(--ink)"/>`;for(const x of[90,180,270])s+=back?arr(`M${x} 164V140m-6 7l6-7 6 7`,'var(--red)',4):arr(`M${x} 142V166m-6-7l6 7 6-7`,aq,1.5+4*J);$('kf').innerHTML=s;
+ plot('kg',{x:[0,20,5],y:[0,1,.25],xl:'Time (no scale)',yl:'Flux, compared with a clean membrane',c:KN.map((_,i)=>[t=>kF(i,t),i===km?'var(--red)':'var(--rock)']),ex:(X,Y)=>dot(X(kt),Y(J),8,aq)});}
+function kset(){$('kB').innerHTML=KN.map((t,i)=>`<button class="${i===km?'':'ghost'}" data-i="${i}">${t}</button>`).join('');$('kM').innerHTML=['All particles stay on the membrane. The layer grows, and the flux falls and falls.','The feed flows along the membrane and takes most particles with it. After some time the flux is almost steady.','For a moment the flow goes back and lifts the layer. The flux jumps up again, so we see the shape of a saw.'][km];flow(0);}
+$('kB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){km=+b.dataset.i;kt=0;kset();}});animate('kf','kP',flow);kset();
+$('pk').innerHTML=[['Tubular',`<rect x="14" y="30" width="172" height="66" rx="8" ${cr}/><path d="M14 48H186M14 63H186M14 78H186" stroke="var(--ink)" stroke-width="7"/>`,'Tubes of 10–25 mm. Easy to clean, good for dirty feeds. But little area for its size.'],['Flat sheet',`${[0,1,2,3,4,5,6].map(i=>`<rect x="${30+i*21}" y="16" width="8" height="94" ${i%2?cr:'fill="var(--ink)"'}/>`).join('')}`,'Like a filter press. We can find and change one bad sheet, but we must open the stack.'],['Spiral wound',`<circle cx="100" cy="63" r="50" ${cr}/><path d="M100 63m-6 0a6 6 0 1 1 12 0a13 13 0 0 1-26 0a20 20 0 0 1 40 0a27 27 0 0 1-54 0a34 34 0 0 1 68 0a41 41 0 0 1-82 0" ${ik}/>`,'Flat sheets rolled around a tube. Much area at a low price. The usual choice for RO. It fouls easily, so the feed must be clean.'],['Hollow fibre',`<rect x="14" y="26" width="172" height="74" rx="10" ${cr}/>${[36,44,52,60,68,76,84,92].map(y=>`<path d="M20 ${y}H180" stroke="var(--ink)" stroke-width="2.5"/>`).join('')}`,'Thousands of fibres of 0.1–2 mm. The largest area in the smallest space. But it is difficult to clean.']].map(p=>`<div class="card"><svg viewBox="0 0 200 126" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('eqq',[{q:'Fruit juice with a lot of pulp.',o:['Tubular','Hollow fibre'],a:0,why:'Pulp blocks narrow channels. Wide tubes are easy to clean.'},{q:'Clean sea water after good pretreatment, at 6 MPa.',o:['Tubular','Spiral wound'],a:1,why:'We need a very large area at a low price, and the feed is clean.'}]);
+examples({
+1:{u:'1 L/m² h = 2.78 × 10<sup>−7</sup> m/s. Give R as a number × 10<sup>12</sup> 1/m.',f:[['R<sub>m</sub>','× 10<sup>12</sup> 1/m',4.04,.06],['R<sub>c</sub> with product','× 10<sup>12</sup> 1/m',9.44,.15]],k:[['Pure water','150 kN/m², 150 L/m² h'],['Product','150 kN/m², 45 L/m² h'],['Viscosity','0.89 × 10<sup>−3</sup> Pa·s']],s:[['Pure water flux','J = <span class="fr"><i>0.150</i><i>3600</i></span> = 4.17 × 10<sup>−5</sup> m/s'],['Clean membrane','R<sub>m</sub> = <span class="fr"><i>150,000</i><i>0.89 × 10<sup>−3</sup> × 4.17 × 10<sup>−5</sup></i></span> = <b>4.04 × 10<sup>12</sup> 1/m</b>'],['Total with product','J = 1.25 × 10<sup>−5</sup> m/s, so R<sub>m</sub> + R<sub>c</sub> = 13.48 × 10<sup>12</sup> 1/m'],['The layer','R<sub>c</sub> = 13.48 − 4.04 = <b>9.44 × 10<sup>12</sup> 1/m</b><br>The layer gives 70% of the resistance.']]},
+2:{u:'v in m³ per m², which is the same as m. 1 h = 3600 s.',f:[['r','× 10<sup>13</sup> 1/m²',6.75,.1],['v after 1 h','m³/m²',.778,.01],['Area','m²',12.9,.2]],k:[['Layer','d = 5 × 10<sup>−6</sup> m, e = 0.40, C<sub>b</sub> = 0.01, β = 1'],['Membrane','R<sub>m</sub> = 2.0 × 10<sup>11</sup> 1/m, ΔP = 100,000 Pa'],['Job','10 m³ in 3600 s']],s:[['Specific resistance','r = <span class="fr"><i>180 × 0.60</i><i>0.064 × (5 × 10<sup>−6</sup>)²</i></span> = <b>6.75 × 10<sup>13</sup> 1/m²</b>'],['Two numbers','<span class="fr"><i>μR<sub>m</sub></i><i>ΔP</i></span> = 2000 s/m<br><span class="fr"><i>r C<sub>b</sub> μ</i><i>2ΔP</i></span> = 3375 s/m²'],['Solve for v','3600 = 2000v + 3375v²<br>v = <span class="fr"><i>−2000 + √(2000² + 4 × 3375 × 3600)</i><i>2 × 3375</i></span> = <b>0.778 m³/m²</b>'],['Area','A = <span class="fr"><i>10</i><i>0.778</i></span> = <b>12.9 m²</b>. The layer is <span class="fr"><i>0.01 × 0.778</i><i>0.60</i></span> = 13 mm thick.']]},
+3:{u:'the same equation with β = 0.05.',f:[['v after 1 h','m³/m²',1.587,.02],['Area','m²',6.3,.1]],k:[['Cross-flow','β = 0.05'],['From Part A','2000 s/m and 3375 s/m²']],s:[['New layer term','0.05 × 3375 = 169 s/m²'],['Solve for v','3600 = 2000v + 169v², so v = <b>1.59 m³/m²</b>'],['Area','A = <span class="fr"><i>10</i><i>1.59</i></span> = <b>6.3 m²</b>'],['Compare','Half the area. Now the membrane itself is the main resistance.']]}
+});
+timer(14);
+quiz('chq',[{q:'Cross-flow needs half the area. What do we pay for it?',o:['Pump energy','A larger tank of yeast','Nothing'],a:0,why:'The feed must flow fast along the membrane and go around many times. The pump also heats the drink, so we often need a cooler.'},{q:'In cross-flow, which improvement helps more now?',o:['A more open membrane, with a lower R<sub>m</sub>','A still lower β'],a:0,why:'The membrane term gives 2000 × 1.59 = 3170 s of the 3600 s. The layer is only 12%.'}]);
+quiz('exq',[{q:'1. Which membrane keeps proteins and lets salt pass?',o:['MF','UF','RO'],a:1,why:'Proteins are larger than UF pores, and salt is much smaller.'},{q:'2. The layer has R<sub>c</sub> = 3R<sub>m</sub>. The flux is…',o:['¼ of the clean flux','⅓ of the clean flux'],a:0,why:'The total resistance is R<sub>m</sub> + 3R<sub>m</sub> = 4R<sub>m</sub>.'},{q:'3. Why do we use cross-flow?',o:['To keep the layer thin','To make the holes larger'],a:0,why:'The flow along the membrane sweeps particles away.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

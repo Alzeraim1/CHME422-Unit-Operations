@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--soft)}.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:22px 0 0;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-6.html">Lecture 6</a><a href="lecture-8.html">Lecture 8</a><a href="../index.html#homework">Homework</a></nav>
+<style>
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}header.top p{color:#fff}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+</style>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 7 · Chapter 3</p>
+<h1>Before the speed is steady</h1>
+<p>Motion of particles in a fluid, part 2: how a particle speeds up, how long it takes, and what changes when we spin it (Coulson &amp; Richardson §3.7–3.8).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 1</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">CLO 1: calculate drag force and terminal settling velocity for single particles. Until now we used only the final, steady speed. Today we look at what happens before it.</p>
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+<span class="tag">3–10 min · Speeding up</span>
+<h2>Drag grows until it balances the weight</h2>
+<div class="bridge" style="margin:0 0 22px"><p><b>Think of a skydiver.</b> At the jump, the air does not push much, so she speeds up quickly. The faster she falls, the harder the air pushes back. After some time the two forces are equal and her speed stops changing.</p></div>
+<div class="grid2">
+<div class="card"><h3>The same particle at three moments</h3><svg class="fig" id="forces" viewBox="0 0 360 250" role="img" aria-label="Three pictures of a falling particle. The weight in the fluid is the same each time. The drag is zero at the start, half at the middle and equal to the weight at terminal velocity."></svg>
+<p style="margin:12px 0 0"><b>Weight in the fluid</b> is gravity minus buoyancy. It never changes. <b>Drag</b> starts at zero and grows with speed. The difference between them makes the particle accelerate.</p></div>
+<div class="card"><h3>Guess before we calculate</h3><p>A lead ball of 0.1 mm is released in a thick glycerol and water mixture.</p><div id="sq"></div></div>
+</div>
+</div></section>
+
+<style>
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.three .card{border-top:5px solid var(--red)}.three p{margin:0}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}.sel select{width:100%;display:block;margin-top:4px}@media(max-width:600px){.sel{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="equation"><div class="wrap">
+<span class="tag">10–22 min · The equation of motion</span>
+<h2>Two numbers, a and b, tell the whole story</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Write Newton’s second law</h3><p>Mass × acceleration = weight in the fluid − drag. In the Stokes region the drag is 3πµD<sub>p</sub>u:</p><div class="eqn"><span class="fr"><i>π</i><i>6</i></span>D<sub>p</sub>³ρ<sub>p</sub> <span class="fr"><i>du</i><i>dt</i></span> = <span class="fr"><i>π</i><i>6</i></span>D<sub>p</sub>³(ρ<sub>p</sub> − ρ<sub>f</sub>)g − 3πµD<sub>p</sub>u</div></div></div>
+<div class="card"><div class="no">2</div><div><h3>Divide by the mass</h3><p>Everything becomes short:</p><div class="eqn"><span class="fr"><i>du</i><i>dt</i></span> = b − a u</div><div class="eqn" style="margin:0">a = <span class="fr"><i>18 µ</i><i>D<sub>p</sub>² ρ<sub>p</sub></i></span> &nbsp; b = g <span style="font-weight:400">(</span>1 − <span class="fr"><i>ρ<sub>f</sub></i><i>ρ<sub>p</sub></i></span><span style="font-weight:400">)</span></div></div></div>
+<div class="card"><div class="no">3</div><div><h3>Know what they mean</h3><table><tbody><tr><td><b>b</b></td><td>The acceleration at the start, in m/s². It depends on <b>density only</b>, not on size.</td></tr><tr><td><b>a</b></td><td>How fast the drag takes over, in 1/s. Small particles have a <b>very large a</b>.</td></tr><tr><td><b>b/a</b></td><td>The terminal velocity, u<sub>t</sub>. This is Stokes’ law again.</td></tr></tbody></table></div></div>
+<div class="card"><div class="no">4</div><div><h3>Remember three times</h3><table><thead><tr><th>Speed reached</th><th>Time</th><th>Why</th></tr></thead><tbody><tr><td>63% of u<sub>t</sub></td><td><b>1/a</b></td><td>e<sup>−1</sup> = 0.37</td></tr><tr><td>90% of u<sub>t</sub></td><td><b>2.3/a</b></td><td>ln 10 = 2.303</td></tr><tr><td>99% of u<sub>t</sub></td><td><b>4.6/a</b></td><td>ln 100 = 4.605</td></tr></tbody></table><p style="margin:10px 0 0">These work for every particle in the Stokes region.</p></div></div>
+</div>
+<div class="card"><h3>Drop a particle in slow motion</h3>
+<div class="sel"><label for="ss">Particle<select id="ss"><option value="11400">Lead, 11 400 kg/m³</option><option value="7800">Steel, 7800 kg/m³</option><option value="2750">Glass, 2750 kg/m³</option></select></label><label for="sl">Fluid<select id="sl"><option value="1000,0.01">Glycerol–water, 10 mPa·s</option><option value="1000,0.001">Water, 1 mPa·s</option><option value="800,0.04">Oil, 40 mPa·s</option><option value="1.2,0.000018">Air, 0.018 mPa·s</option></select></label></div>
+<label for="sd">Particle diameter: <span id="sdO"></span> µm</label><input type="range" id="sd" min="10" max="300" step="5" value="100">
+<svg class="fig" id="drop" viewBox="0 0 360 270" role="img" aria-label="A falling particle beside a graph of its speed against time. The speed rises quickly, then levels off at the terminal velocity."></svg>
+<label for="st">Time since release: <span id="stO"></span></label><input type="range" id="st" min="0" max="6" step="0.01" value="2.3">
+<div class="row" style="margin:8px 0"><button id="dP">Play in slow motion</button><span class="note" id="slow"></span></div>
+<div class="outs" id="dOut"></div><p class="msg" id="dM" aria-live="polite"></p></div>
+</div>
+<h3 class="gap">Start from rest, and you need only these three formulas</h3>
+<div class="three">
+<div class="card"><h3>Acceleration</h3><div class="eqn">b e<sup>−at</sup></div><p>Largest at the start, then it fades to zero.</p></div>
+<div class="card"><h3>Velocity</h3><div class="eqn">u = <span class="fr"><i>b</i><i>a</i></span>(1 − e<sup>−at</sup>)</div><p>Grows from zero to the terminal velocity.</p></div>
+<div class="card"><h3>Distance</h3><div class="eqn">y = <span class="fr"><i>b</i><i>a</i></span>t − <span class="fr"><i>b</i><i>a²</i></span>(1 − e<sup>−at</sup>)</div><p>The first part is steady falling. The second part is what is lost while speeding up.</p></div>
+</div>
+<div class="word" style="background:var(--bg);margin-top:16px"><b>Units:</b> D<sub>p</sub> in m, densities in kg/m³, µ in N·s/m² (the same as Pa·s or kg/m·s). Then a is in 1/s and t is in s. <b>Remember:</b> 1 mN·s/m² = 0.001 N·s/m². <b>In the textbook:</b> d, ρ<sub>s</sub>, ρ and u<sub>0</sub> are our D<sub>p</sub>, ρ<sub>p</sub>, ρ<sub>f</sub> and u<sub>t</sub>.</div>
+</div></section>
+
+<style>
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp p b{white-space:nowrap}.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+</style>
+<section class="band" id="ex1"><div class="wrap">
+<span class="tag">22–31 min · Example 1</span>
+<h2>How far before it reaches 99%?</h2>
+<div class="card"><p>A lead ball of <b>0.1 mm</b> diameter settles from rest in a glycerol and water mixture. Find the distance it falls before it reaches <b>99%</b> of its terminal velocity. Lead: <b>11 400 kg/m³</b>. Liquid: <b>1000 kg/m³</b> and <b>10 mN·s/m²</b>. Stokes’ law applies.</p>
+<div class="path"><span>a and b</span><span>terminal velocity</span><span>time to 99%</span><span>distance</span></div><div data-ex="1"></div></div>
+</div></section>
+
+<section class="band alt" id="ex2"><div class="wrap">
+<span class="tag">31–41 min · Example 2</span>
+<h2>The diameter is hidden in the Reynolds number</h2>
+<div class="card"><p>A glass ball settles from rest in water. At its terminal velocity the Reynolds number is <b>0.1</b>. Find (a) the distance it falls before it reaches <b>90%</b> of its terminal velocity, and (b) the time when its acceleration is <b>one hundredth</b> of the starting value. Glass: <b>2750 kg/m³</b>. Water: <b>1000 kg/m³</b> and <b>0.001 N·s/m²</b>.</p>
+<div class="path"><span>Re gives D<sub>p</sub></span><span>a and b</span><span>time</span><span>distance</span></div><div data-ex="2"></div></div>
+</div></section>
+
+<style>
+.am{display:grid;gap:10px;margin:12px 0}.am div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}.am b{font-variant-numeric:tabular-nums}.am i{grid-column:1/-1;height:12px;border-radius:4px;background:var(--rock);display:block;overflow:hidden}.am i u{display:block;height:100%;background:var(--red)}
+</style>
+<section class="band" id="limits"><div class="wrap">
+<span class="tag">41–46 min · Two warnings</span>
+<h2>When the simple formulas need care</h2>
+<div class="grid2">
+<div class="card"><h3>1. The particle must also push the fluid</h3><p>When a particle speeds up, some fluid must speed up with it. For a sphere, this <b>added mass</b> is the fluid in half of the sphere’s volume:</p><div class="eqn">m′ = m <span style="font-weight:400">(</span>1 + <span class="fr"><i>ρ<sub>f</sub></i><i>2ρ<sub>p</sub></i></span><span style="font-weight:400">)</span></div>
+<p style="margin:0"><b>How much of the moving mass is fluid?</b></p><div class="am" id="am"></div>
+<div class="word">In a gas, ignore it. For sand in a liquid, it slows the start a little. For a <b>gas bubble in a liquid</b>, it is almost everything. It never changes the terminal velocity.</div></div>
+<div class="card"><h3>2. Check the Reynolds number</h3><table><thead><tr><th>Re</th><th>Drag</th><th>What to use</th></tr></thead><tbody><tr><td><b>Below 1</b></td><td>Stokes: 3πµD<sub>p</sub>u</td><td>Today’s formulas with a and b</td></tr><tr><td><b>1 to 1000</b></td><td>No simple law</td><td>No exact formula. Solve by computer or by a graph.</td></tr><tr><td><b>Above 1000</b></td><td>Newton: grows with u²</td><td>Another formula. See Extra reading.</td></tr></tbody></table>
+<p class="note" style="margin-top:10px">The textbook is stricter: Stokes below 0.2 and Newton above 500.</p><p>Use the <b>fluid’s</b> density in Re:</p><div class="eqn">Re = <span class="fr"><i>D<sub>p</sub> u ρ<sub>f</sub></i><i>µ</i></span></div><div id="lq"></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="spin"><div class="wrap">
+<span class="tag">46–56 min · Centrifugal field</span>
+<h2>If gravity is too weak, spin it</h2>
+<div class="bridge" style="margin:0 0 22px"><p><b>Think of a washing machine.</b> Wet clothes drip slowly on a line. In the spin cycle the water leaves in minutes. The spinning acts like a much stronger gravity.</p></div>
+<div class="grid2">
+<div class="card"><h3>Run the centrifuge</h3><svg class="fig" id="bowl" viewBox="0 0 360 300" role="img" aria-label="Top view of a spinning bowl. Particles move from the liquid surface out to the wall."></svg>
+<label for="cn">Speed: <span id="cnO"></span> rpm</label><input type="range" id="cn" min="500" max="12000" step="100" value="3000">
+<label for="cd">Particle diameter: <span id="cdO"></span> µm</label><input type="range" id="cd" min="0.5" max="5" step="0.1" value="2">
+<div class="outs" id="cOut"></div><div class="row" style="margin-top:12px"><button class="ghost" id="cP">Pause</button><span class="note">Clay (2600 kg/m³) in water. Liquid surface at 5 cm, wall at 10 cm. The picture shows the motion at a different speed from real life.</span></div></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Replace g with rω²</h3><p>In Stokes’ law, the spinning acceleration takes the place of gravity. The particle moves <b>outwards</b>:</p><div class="eqn"><span class="fr"><i>dr</i><i>dt</i></span> = u<sub>t</sub> × <span class="fr"><i>r ω²</i><i>g</i></span></div><p>The last part tells you how many times stronger than gravity it is.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>There is no steady speed</h3><p>As r grows, rω² grows too. So the particle moves faster and faster until it hits the wall.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Integrate to get the time</h3><p>From the liquid surface r<sub>1</sub> to the wall R:</p><div class="eqn">t = <span class="fr"><i>18 µ</i><i>D<sub>p</sub>² ω² (ρ<sub>p</sub> − ρ<sub>f</sub>)</i></span> ln <span class="fr"><i>R</i><i>r<sub>1</sub></i></span></div><p>This ignores the very short speeding-up time. ω is in rad/s: <b>ω = 2π × rpm ÷ 60</b>.</p></div></div>
+</div>
+</div>
+<div class="card gap"><h3>How much faster does it move? It depends on the region.</h3><p>In a 50 g centrifuge, rω²/g = 50. Compare the velocity with settling under gravity:</p><table><thead><tr><th>Region</th><th>Velocity is multiplied by</th><th>At 50 g</th></tr></thead><tbody><tr><td><b>Stokes</b></td><td>rω²/g</td><td><b>50 times</b> faster</td></tr><tr><td><b>Intermediate</b></td><td>read C<sub>D</sub> from the chart</td><td>about <b>18 times</b> for the limestone in slide Example 3b (0.022 to 0.40 m/s)</td></tr><tr><td><b>Newton</b></td><td>√(rω²/g)</td><td><b>7 times</b> faster</td></tr></tbody></table><div class="word">So spinning helps <b>small particles</b> the most. To check the region, use K again and replace g with rω². Stokes is fine if <b>K &lt; 2.6</b>.</div></div>
+<div class="card gap"><h3>Example: minutes or hours?</h3><p>A clay particle of <b>2 µm</b> and <b>2600 kg/m³</b> is at the liquid surface of a centrifuge, <b>50 mm</b> from the centre. The wall is at <b>100 mm</b>. The bowl turns at <b>3000 rpm</b>. The liquid is water, <b>1000 kg/m³</b> and <b>0.001 N·s/m²</b>. How long does it take to reach the wall? How long would the same 50 mm take under gravity?</p><div data-ex="3"></div></div>
+</div></section>
+
+<style>
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+</style>
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">56–70 min · Group challenge · Example 5</span>
+<h2>Stop the race at the right moment</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer">14:00</div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>A mixture of <b>galena</b> (9800 kg/m³) and <b>quartz</b> (3700 kg/m³) has particles from <b>0.3 to 1 mm</b>. We let them settle in water for a short time, again and again. The <b>smallest galena</b> must fall farther than the <b>largest quartz</b>. What is the longest settling time we can allow? They start from rest. Assume Stokes’ law and µ = 0.001 N·s/m².</p>
+<div class="word"><b>Why is this difficult?</b> If we wait long enough, the big quartz wins because its terminal velocity is higher. But galena starts faster because its <b>b</b> is larger.</div></div>
+<div class="card gap"><h3>Part A: find a and b for both particles</h3><div data-ex="4"></div></div>
+<div class="card gap"><h3>Part B: find when the two distances are equal</h3><p>Set y<sub>1</sub> = y<sub>2</sub>. You cannot solve this directly for t, so try values. Use your calculator first, then move the slider to check.</p>
+<div class="grid2"><div><svg class="fig" id="race" viewBox="0 0 360 260" role="img" aria-label="Distance fallen against time for small galena and large quartz. The galena is ahead at first and the quartz passes it."></svg><label for="rt">Settling time: <span id="rtO"></span> s</label><input type="range" id="rt" min="0.005" max="0.1" step="0.001" value="0.08"><div class="outs" id="rOut"></div><p class="msg" id="rM" aria-live="polite"></p></div><div data-ex="5"></div></div></div>
+<div class="card gap"><h3>Part C: explain it</h3><div id="rq"></div></div>
+</div></section>
+
+<style>
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+</style>
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol style="padding-left:20px;margin:0"><li style="margin-bottom:10px"><b>Exercise 1, second half.</b> In Lecture 5 you found the terminal velocity of a 0.5 mm particle (2500 kg/m³) in oil (800 kg/m³, 0.04 kg/m·s). Now it starts from rest. It reaches its terminal velocity in 0.1 s, then falls for 0.3 s more to the bottom. Find the distance in the first 0.1 s and the total distance.</li><li style="margin-bottom:10px"><b>Example 3.</b> A powder of 2650 kg/m³ settles in a liquid of 1000 kg/m³ and 1.2 mN·s/m². Samples are taken 180 mm below the surface. After what time will a sample have no particles larger than 20 µm? What is the largest particle for which Stokes’ law applies? Use the limit Re = 0.2.</li><li><b>Example 4.</b> Two balls start from rest at the same level: 3000 kg/m³ and 20 µm, and 2000 kg/m³ and 30 µm. The liquid is 900 kg/m³ and 3 mN·s/m². After what time are they at the same level again? Ignore added mass.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 8</h3><p>We use these ideas in real machines: classifiers, cyclones and hydrocyclones. A cyclone spins the gas or liquid, and its walls do not move.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More cases from your textbook</h2>
+<div class="grid2">
+<div class="card"><h3>The particle already has a speed at the start</h3><p>If the starting velocity is v (downwards is positive), the distance is:</p><div class="eqn">y = <span class="fr"><i>b</i><i>a</i></span>t + <span class="fr"><i>v</i><i>a</i></span> − <span class="fr"><i>b</i><i>a²</i></span> + <span style="font-weight:400">(</span><span class="fr"><i>b</i><i>a²</i></span> − <span class="fr"><i>v</i><i>a</i></span><span style="font-weight:400">)</span>e<sup>−at</sup></div><p style="margin:0">Put v = 0 and you get the formula from class. Equation 3.88.</p></div>
+<div class="card"><h3>The particle also moves sideways</h3><p>In the Stokes region, the sideways and vertical motions do not affect each other. With a starting sideways speed w:</p><div class="eqn">x = <span class="fr"><i>w</i><i>a</i></span>(1 − e<sup>−at</sup>)</div><p style="margin:0">Gravity does not act sideways, so the particle stops after a distance of <b>w/a</b>. Classifiers use this. Equation 3.91.</p></div>
+<div class="card"><h3>Large particles: the Newton region</h3><p>In the Newton region the drag grows with u². Two new numbers replace a and b:</p><div class="eqn">c = <span class="fr"><i>ρ<sub>f</sub></i><i>3 D<sub>p</sub> ρ<sub>p</sub></i></span> &nbsp; f = u<sub>t</sub> = √[3D<sub>p</sub>(ρ<sub>p</sub> − ρ<sub>f</sub>)g ÷ ρ<sub>f</sub>]</div><p style="margin:0">From rest, the velocity is <b>u = f tanh(f c t)</b>. A particle thrown upwards needs a different formula, because drag and gravity then pull the same way. Equations 3.97 to 3.104.</p></div>
+<div class="card"><h3>Textbook Example 3.4: thrown upwards</h3><p>A 6 mm particle enters rising water at 6 m/s. The water rises at 1.2 m/s.</p><ul class="l"><li>Use the speed <b>relative to the water</b>: 6.0 − 1.2 = 4.8 m/s.</li><li>It stops, relative to the water, after about 0.10 m and 0.115 s.</li><li>In that time the water itself rises 1.2 × 0.115 = 0.138 m.</li><li>Total rise past the wall: <b>about 0.24 m</b>.</li></ul></div>
+</div>
+</div></section>
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,G=9.81;
+const sg=(x,n=3)=>{const p=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x)||1)));return x.toFixed(p);};
+const T=s=>s<1e-3?sg(s*1e6)+' µs':s<1?sg(s*1e3)+' ms':s<120?sg(s)+' s':s<7200?sg(s/60)+' min':sg(s/3600)+' h';
+const L=m=>m<1e-6?sg(m*1e9)+' nm':m<1e-3?sg(m*1e6)+' µm':m<1?sg(m*1e3)+' mm':sg(m)+' m';
+const AB=(d,rs,r,mu)=>{const a=18*mu/(d*d*rs),b=G*(1-r/rs);return{a,b,u0:b/a,y:t=>b/a*t-b/a/a*(1-Math.exp(-a*t)),u:t=>b/a*(1-Math.exp(-a*t))};};
+const plan=[['0–3','Learning objectives','objectives'],['3–10','Speeding up','start'],['10–22','The equation of motion','equation'],['22–31','Example 1 · lead ball','ex1'],['31–41','Example 2 · glass ball','ex2'],['41–46','Added mass and Re','limits'],['46–56','Centrifugal field','spin'],['56–70','Group challenge · Example 5','challenge'],['70–75','Exit ticket','exit']];
+$('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+$('nav').innerHTML=[['objectives','Objectives'],['start','Speeding up'],['equation','Equation'],['ex1','Example 1'],['ex2','Example 2'],['limits','Warnings'],['spin','Centrifuge'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']].map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+const objs=[['Explain why a particle speeds up at first and then falls at a steady speed.','start','Speeding up'],['Find a, b and the terminal velocity from the particle and fluid data.','equation','The equation of motion'],['Calculate the time and distance to reach any percentage of the terminal velocity.','ex1','Examples 1 and 2'],['Decide when added mass matters and when Stokes’ law does not apply.','limits','Two warnings'],['Calculate how long a particle takes to reach the wall of a centrifuge.','spin','Centrifugal field'],['Use a short settling time to separate two materials.','challenge','Example 5']];
+$('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+$('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+$('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===6?'All 6 ticked. Well done.':`${n} of 6 ticked. Review the rest before the next lecture.`;});
+
+function quiz(el,qs){el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(el.id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+
+// three force pictures
+const arrow=(x,y0,y1,c)=>{const s=Math.sign(y1-y0);return `<path d="M${x} ${y0}V${y1-s*10}" stroke="${c}" stroke-width="6"/><path d="M${x} ${y1}l-9 ${-s*13}h18z" fill="${c}"/>`;};
+$('forces').innerHTML=[[62,0,'Start','No drag'],[180,.5,'Speeding up','Some drag'],[298,1,'Steady','Drag = weight']].map(([x,k,a,b])=>`${arrow(x,118,192,'var(--ink)')}${k?arrow(x,102,102-74*k,'var(--red)'):''}<circle cx="${x}" cy="110" r="17" fill="var(--rock)" stroke="var(--ink)" stroke-width="2.5"/>${tx(x,217,a)}${tx(x,237,b,'middle','var(--soft)')}`).join('')+tx(76,180,'Weight','start')+tx(76,32,'Drag: 0','middle','var(--deep)')+tx(196,60,'Drag','start','var(--deep)');
+quiz($('sq'),[{q:'How long until it reaches 99% of its steady speed?',o:['About 3 s','About 0.3 s','About 0.003 s'],a:2,why:'It takes about 3 milliseconds. We will calculate it in Example 1.'},{q:'How far does it fall in that time?',o:['About 10 of its own diameters','About 1 diameter','Less than 1 diameter'],a:2,why:'It falls about 0.013 mm, only one eighth of its diameter.'},{q:'So when can we ignore the speeding-up time?',o:['Never','When a small particle falls a long way','When a large particle falls for a short time'],a:1,why:'Then the first milliseconds do not matter. For larger particles and short times, they do.'}]);
+
+// falling particle
+let tau=2.3,play=false,t0=0;
+const X=k=>112+k/6*228,Y=p=>222-p*184;
+function drop(){const d=+$('sd').value*1e-6,rs=+$('ss').value,[r,mu]=$('sl').value.split(',').map(Number),m=AB(d,rs,r,mu),t=tau/m.a,p=1-Math.exp(-tau),yy=m.y(t),ymax=m.y(6/m.a),Re=d*m.u0*r/mu;
+ $('sdO').textContent=$('sd').value;$('stO').textContent=T(t);
+ let c='';for(let i=0;i<=60;i++)c+=`${i?'L':'M'}${X(i/10).toFixed(1)} ${Y(1-Math.exp(-i/10)).toFixed(1)}`;
+ const py=44+yy/ymax*182;
+ $('drop').innerHTML=`<rect x="14" y="26" width="52" height="216" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M20 44H60" stroke="var(--soft)" stroke-dasharray="4 4"/><circle cx="40" cy="${py}" r="10" fill="var(--red)"/>${tx(40,18,'Falling')}
+ <path d="M112 30V222H346" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M112 ${Y(1)}H340" stroke="var(--soft)" stroke-dasharray="5 5"/>${tx(340,Y(1)-8,'Terminal velocity','end')}
+ ${[[1,'63%'],[2.303,'90%'],[4.605,'99%']].map(([k,l])=>`<path d="M${X(k)} 222V${Y(1-Math.exp(-k))}" stroke="var(--line)" stroke-width="2"/>${tx(X(k)+5,Y(1-Math.exp(-k))+22,l,'start')}${tx(X(k),240,k===1?'1/a':k<3?'2.3/a':'4.6/a')}`).join('')}
+ <path d="${c}" fill="none" stroke="var(--red)" stroke-width="4"/><circle cx="${X(tau)}" cy="${Y(p)}" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>${tx(340,260,'Time','end')}<text transform="translate(98 150) rotate(-90)" text-anchor="middle">Speed</text>`;
+ $('dOut').innerHTML=`<div class="key"><b>${f(p*100,0)}%</b><span>of terminal velocity now</span></div><div><b>${L(yy)}</b><span>Fallen so far</span></div><div><b>${L(m.u0)}/s</b><span>Terminal velocity, b/a</span></div><div><b>${T(Math.log(100)/m.a)}</b><span>Time to reach 99%</span></div><div><b>${sg(m.a)}</b><span>a, in 1/s</span></div><div><b>${f(m.b,2)}</b><span>b, in m/s²</span></div>`;
+ $('dM').textContent=Re>1?`Re = ${sg(Re)} at the end. This is above 1, so Stokes’ law is not valid here. Choose a smaller particle or a thicker fluid.`:`Re = ${Re<.001?Re.toExponential(1).replace('e-','×10⁻').replace(/⁻(\d+)/,(_,n)=>'⁻'+[...n].map(k=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[k]).join('')):sg(Re,2)} at the end. Stokes’ law is ${Re>.2?'acceptable, with a small error':'valid'}.`;$('dM').style.color=Re>1?'var(--bad)':'var(--ok)';
+ const s=5/(6/m.a);$('slow').textContent=s>1?`Play shows it about ${s>=100?Math.round(s/10**(Math.floor(Math.log10(s))-1))*10**(Math.floor(Math.log10(s))-1):f(s,0)} times slower than real life.`:'';}
+const pl=on=>{play=on;$('dP').textContent=on?'Stop':'Play in slow motion';};
+['sd','ss','sl'].forEach(i=>$(i).addEventListener('input',drop));$('st').addEventListener('input',()=>{pl(false);tau=+$('st').value;drop();});
+$('dP').addEventListener('click',()=>{if(play){pl(false);return;}pl(true);t0=0;requestAnimationFrame(function go(t){if(!play)return;t0=t0||t;tau=Math.min(6,(t-t0)/1000/5*6);$('st').value=tau;drop();if(tau<6)requestAnimationFrame(go);else pl(false);});});drop();
+
+// added mass: share of the total moving mass
+$('am').innerHTML=[['Sand in air',2650,1.2],['Lead in water',11400,1000],['Sand in water',2650,1000],['Air bubble in water',1.2,1000]].map(([n,s,r])=>{const h=r/2/s,q=h/(1+h)*100;return `<div><span>${n}</span><b>${q<.1?'almost 0':f(q,q>99?1:0)}%</b><i><u style="width:${q}%"></u></i></div>`;}).join('');
+quiz($('lq'),[{q:'A sand grain has Re = 60 at its terminal velocity. Can we use a and b?',o:['Yes','No'],a:1,why:'Re is far above 1. The real drag is larger than Stokes’ law says.'}]);
+
+// centrifuge, top view
+let ang=0,pr=0,cRun=!still,cVis=true,last=0;
+const C=()=>{const n=+$('cn').value,d=+$('cd').value*1e-6,w=2*Math.PI*n/60,k=d*d*1600*w*w/.018;return{n,d,w,k,t:Math.log(2)/k,u0:d*d*1600*G/.018};};
+$('bowl').innerHTML=`<circle cx="180" cy="150" r="136" fill="var(--ink)"/><circle cx="180" cy="150" r="126" fill="var(--pink)"/><circle cx="180" cy="150" r="63" fill="var(--panel)"/><g id="rot"><path d="M180 20V34M180 266V280M50 150H64M296 150H310" stroke="var(--red)" stroke-width="7"/>${Array.from({length:10},(_,i)=>`<circle class="pt" r="6" fill="var(--red)"/>`).join('')}</g><circle cx="180" cy="150" r="5" fill="var(--ink)"/>${tx(180,140,'Air')}${tx(180,196,'5 cm')}${tx(318,32,'Wall')}<path d="M300 36L280 56" stroke="var(--ink)" stroke-width="2"/>`;
+const pts=[...document.querySelectorAll('.pt')];
+function bowl(dt){const c=C();ang+=dt*(40+c.n/40);pr=(pr+dt/(2+3*Math.min(3,Math.log10(1+c.t))))%1.25;$('rot').setAttribute('transform',`rotate(${ang%360} 180 150)`);
+ pts.forEach((e,i)=>{const r=63*Math.pow(2,Math.min(1,pr))-(pr>=1?6:pr*6),a=i*Math.PI/5+.3;e.setAttribute('cx',180+r*Math.cos(a));e.setAttribute('cy',150+r*Math.sin(a));});}
+function cent(){const c=C();$('cnO').textContent=c.n;$('cdO').textContent=f(c.d*1e6,1);
+ $('cOut').innerHTML=`<div class="key"><b>${T(c.t)}</b><span>Time to reach the wall</span></div><div><b>${f(.1*c.w*c.w/G,0)} × g</b><span>Strength at the wall</span></div><div><b>${T(.05/c.u0)}</b><span>Same 5 cm under gravity</span></div>`;bowl(0);}
+['cn','cd'].forEach(i=>$(i).addEventListener('input',cent));const cb=()=>$('cP').textContent=cRun?'Pause':'Play';$('cP').addEventListener('click',()=>{cRun=!cRun;cb();});cb();
+const seen=new IntersectionObserver(e=>{cVis=e[e.length-1].isIntersecting;});seen.observe($('bowl'));cent();
+requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(cRun&&cVis)bowl(dt);requestAnimationFrame(loop);});
+
+// race
+const ga=AB(3e-4,9800,1000,.001),qz=AB(1e-3,3700,1000,.001);
+function race(){const t=+$('rt').value,y1=ga.y(t)*1e3,y2=qz.y(t)*1e3,x=k=>50+k/.1*290,y=v=>30+v/32*186,ln=m=>Array.from({length:51},(_,i)=>`${i?'L':'M'}${x(i/500).toFixed(1)} ${y(m.y(i/500)*1e3).toFixed(1)}`).join('');
+ $('rtO').textContent=f(t,3);
+ $('race').innerHTML=`<path d="M50 ${y(32)}V30H344" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${[10,20,30].map(v=>`<path d="M50 ${y(v)}H340" stroke="var(--line)"/>${tx(44,y(v)+5,v,'end')}`).join('')}${tx(50,20,'0')}${tx(195,20,'0.05 s')}${tx(334,20,'0.10 s')}<path d="M${x(t)} 30V${y(32)}" stroke="var(--soft)" stroke-dasharray="5 5" stroke-width="2"/><path d="${ln(ga)}" fill="none" stroke="var(--red)" stroke-width="4"/><path d="${ln(qz)}" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="${x(t)}" cy="${y(y1)}" r="5" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(t)}" cy="${y(y2)}" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>${tx(338,y(13),'Galena','end','var(--deep)')}${tx(250,y(27),'Quartz','end')}${tx(195,250,'Distance fallen, mm (down)')}`;
+ $('rOut').innerHTML=`<div><b>${f(y1,2)} mm</b><span>Smallest galena, 0.3 mm</span></div><div><b>${f(y2,2)} mm</b><span>Largest quartz, 1 mm</span></div><div class="key"><b>${f(Math.abs(y1-y2),2)} mm</b><span>${Math.abs(y1-y2)<.025?'Difference':y1>y2?'Galena is ahead by':'Quartz is ahead by'}</span></div>`;
+ const g=y1-y2,m=Math.abs(g)<.025?['Equal. This is the longest time we can allow.','ink']:g>0?['Galena is ahead. Good separation.','ok']:['Too long. The quartz has passed the galena.','bad'];$('rM').textContent=m[0];$('rM').style.color=`var(--${m[1]})`;}
+$('rt').addEventListener('input',race);race();
+
+// examples: f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,E=x=>`e<sup>${x}</sup>`,U='u<sub>t</sub>',try_=t=>`<tr><td>${f(t,3)}</td><td>${f(ga.y(t)*1e3,2)}</td><td>${f(qz.y(t)*1e3,2)}</td><td>${ga.y(t)-qz.y(t)>2.5e-5?'Galena ahead':qz.y(t)-ga.y(t)>2.5e-5?'Quartz ahead':'<b>Equal</b>'}</td></tr>`;
+const EX={
+1:{u:'Change mm to m and mN·s/m² to N·s/m² first. Give the last answer in mm.',f:[['a','1/s',1579,12],['Terminal velocity','mm/s',5.67,.06],['Time to 99%','ms',2.92,.06],['Distance','mm',.013,.0005]],
+ k:[['Diameter, D<sub>p</sub>','0.1 mm = 1 × 10⁻⁴ m'],['Viscosity, µ','10 mN·s/m² = 0.010 N·s/m²'],['Densities','ρ<sub>p</sub> = 11 400, ρ<sub>f</sub> = 1000 kg/m³'],['Start','from rest, v = 0']],
+ s:[['Find a and b',`a = ${F('18 × 0.010','(1 × 10⁻⁴)² × 11 400')} = <b>1579 1/s</b><br>b = 9.81 × (1 − ${F('1000','11 400')}) = <b>8.95 m/s²</b>`],
+ ['Find the terminal velocity',`${U} = ${F('b','a')} = ${F('8.95','1579')} = <b>5.67 × 10⁻³ m/s</b>, or 5.67 mm/s`],
+ ['Find the time to 99%',`0.99 ${U} = ${U}(1 − ${E('−at')}), so ${E('−at')} = 0.01<br>at = ln(100) = 4.605<br>t = ${F('4.605','1579')} = <b>0.0029 s</b>`],
+ ['Find the distance',`y = ${U} t − ${F(U,'a')}(1 − ${E('−at')})<br>y = 5.67 × 10⁻³ × 0.00292 − ${F('5.67 × 10⁻³','1579')} × 0.99<br>y = 1.65 × 10⁻⁵ − 0.36 × 10⁻⁵ = <b>1.3 × 10⁻⁵ m = 0.013 mm</b>`],
+ ['Check Stokes’ law',`Re = ${F('1 × 10⁻⁴ × 5.67 × 10⁻³ × 1000','0.010')} = 0.057. This is below 1 ✓`]]},
+2:{u:'Distance here is in <b>micrometres</b>. 1 µm = 10⁻⁶ m.',f:[['Diameter, D<sub>p</sub>','µm',47.2,.8],['a','1/s',2944,65],['(a) Distance','µm',1.01,.05],['(b) Time','ms',1.56,.05]],
+ k:[['Reynolds number','0.1 at terminal velocity'],['Densities','ρ<sub>p</sub> = 2750, ρ<sub>f</sub> = 1000 kg/m³'],['Viscosity, µ','0.001 N·s/m²']],
+ s:[['Write the terminal velocity with D<sub>p</sub> unknown',`${U} = ${F('D<sub>p</sub>² × 9.81 × (2750 − 1000)','18 × 0.001')} = 9.54 × 10⁵ D<sub>p</sub>²`],
+ ['Use Re to find D<sub>p</sub>',`Re = ${F('D<sub>p</sub> × 9.54 × 10⁵ D<sub>p</sub>² × 1000','0.001')} = 0.1<br>D<sub>p</sub>³ = 1.048 × 10⁻¹³<br>D<sub>p</sub> = <b>4.72 × 10⁻⁵ m</b>, or 47.2 µm`],
+ ['Find a, b and the velocity',`a = ${F('18 × 0.001','(4.715 × 10⁻⁵)² × 2750')} = <b>2944 1/s</b><br>b = 9.81 × (1 − ${F('1000','2750')}) = <b>6.24 m/s²</b><br>${U} = 6.24 ÷ 2944 = <b>2.12 × 10⁻³ m/s</b>`],
+ ['(a) Time to 90%',`${E('−at')} = 0.1, so at = ln(10) = 2.303<br>t = 2.303 ÷ 2944 = <b>7.8 × 10⁻⁴ s</b>`],
+ ['(a) Distance',`y = 2.12 × 10⁻³ × 7.82 × 10⁻⁴ − ${F('2.12 × 10⁻³','2944')} × 0.9<br>y = 1.66 × 10⁻⁶ − 0.65 × 10⁻⁶ = <b>1.0 × 10⁻⁶ m = 1.0 µm</b>`],
+ ['(b) Time when acceleration is one hundredth',`b ${E('−at')} = 0.01 b, so ${E('−at')} = 0.01<br>t = 4.605 ÷ 2944 = <b>0.0016 s</b>`],
+ ['Think about it','At 0.0016 s the particle is also at 99% of its terminal velocity. It is the same condition, ${e} = 0.01.'.replace('${e}',E('−at'))]]},
+3:{u:'Change rpm to rad/s. Use metres. Use ln, not log.',f:[['ω','rad/s',314.2,1.5],['Strength at the wall','× g',1006,15],['Time in the centrifuge','s',19.8,.4],['Time under gravity','hours',3.98,.1]],
+ k:[['Diameter, D<sub>p</sub>','2 µm = 2 × 10⁻⁶ m'],['Radii','r<sub>1</sub> = 0.050 m, R = 0.100 m'],['Densities','ρ<sub>p</sub> − ρ<sub>f</sub> = 2600 − 1000 = 1600 kg/m³'],['Viscosity, µ','0.001 N·s/m²']],
+ s:[['Change the speed to rad/s',`ω = ${F('2π × 3000','60')} = <b>314.2 rad/s</b>`],
+ ['How strong is it?',`${F('R ω²','g')} = ${F('0.100 × 314.2²','9.81')} = <b>1006 times gravity</b>`],
+ ['Find the time to the wall',`t = ${F('18 × 0.001','(2 × 10⁻⁶)² × 314.2² × 1600')} × ln ${F('0.100','0.050')}<br>t = 28.5 × 0.693 = <b>19.8 s</b>`],
+ ['Compare with gravity',`${U} = ${F('(2 × 10⁻⁶)² × 1600 × 9.81','18 × 0.001')} = 3.49 × 10⁻⁶ m/s<br>t = 0.050 ÷ 3.49 × 10⁻⁶ = 14 300 s = <b>about 4 hours</b>`],
+ ['Say it simply','<b>20 seconds</b> in place of 4 hours.']]},
+4:{u:'a is in 1/s and b is in m/s². Use diameters in metres.',f:[['Galena a','1/s',20.4,.3],['Galena b','m/s²',8.81,.05],['Quartz a','1/s',4.86,.07],['Quartz b','m/s²',7.16,.05]],
+ k:[['Smallest galena','D<sub>p</sub> = 0.3 mm = 3 × 10⁻⁴ m, 9800 kg/m³'],['Largest quartz','D<sub>p</sub> = 1 mm = 1 × 10⁻³ m, 3700 kg/m³'],['Water','1000 kg/m³, 0.001 N·s/m²']],
+ s:[['Galena',`a = ${F('18 × 0.001','(3 × 10⁻⁴)² × 9800')} = <b>20.4 1/s</b><br>b = 9.81 × (1 − ${F('1000','9800')}) = <b>8.81 m/s²</b>`],
+ ['Quartz',`a = ${F('18 × 0.001','(1 × 10⁻³)² × 3700')} = <b>4.86 1/s</b><br>b = 9.81 × (1 − ${F('1000','3700')}) = <b>7.16 m/s²</b>`],
+ ['Compare the steady speeds',`Galena: 8.81 ÷ 20.4 = <b>0.43 m/s</b><br>Quartz: 7.16 ÷ 4.86 = <b>1.47 m/s</b><br>So quartz wins a long race.`]]},
+5:{u:'Time in seconds, with at least two digits after the zeros, such as 0.031.',f:[['Longest settling time','s',.0465,.0041]],
+ k:[['Galena','a = 20.4, b = 8.81'],['Quartz','a = 4.86, b = 7.16']],
+ s:[['Write the two distances as equal',`0.432 t − 0.02115 (1 − ${E('−20.4t')})<br>= 1.472 t − 0.3025 (1 − ${E('−4.86t')})`],
+ ['Try times',`<table><thead><tr><th>t, s</th><th>Galena, mm</th><th>Quartz, mm</th><th></th></tr></thead><tbody>${[.03,.05,.04,.044].map(try_).join('')}</tbody></table>`],
+ ['Answer','The longest time is <b>about 0.044 s</b>. Use a shorter time to be safe.'],
+ ['Be honest about Stokes’ law',`At 0.044 s the speeds are about ${f(ga.u(.0439),2)} and ${f(qz.u(.0439),2)} m/s, so Re is about ${Math.round(ga.u(.0439)*300/10)*10} and ${Math.round(qz.u(.0439)*1000/10)*10}. This is far above 1. The question tells us to assume Stokes, so treat this as a first estimate and test it in the laboratory.`]]}};
+document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});
+
+quiz($('rq'),[{q:'Why does galena lead at the start?',o:['It is smaller','It has a larger b, because it is denser','It has less drag at steady speed'],a:1,why:'At the start there is no drag, so only density decides. Galena starts at 8.81 m/s² and quartz at 7.16 m/s².'},{q:'Why do we repeat many short steps?',o:['Each short step moves galena a little lower than quartz','The water gets warmer','The particles become smaller'],a:0,why:'A machine called a jig does this by moving the water up and down.'}]);
+let left=840,tick=null;const showT=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};
+$('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=840;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));showT();if(!left){stop();$('timer').textContent='Time!';}},500);});
+$('tReset').addEventListener('click',()=>{stop();left=840;showT();});
+quiz($('exq'),[{q:'1. A particle is released from rest. What is its acceleration at that moment?',o:['Zero','a','b'],a:2,why:'There is no speed yet, so no drag. The acceleration is b.'},{q:'2. For a particle, a = 460 1/s. How long to reach 99%?',o:['0.001 s','0.01 s','0.1 s'],a:1,why:'t = 4.6 ÷ a = 4.6 ÷ 460 = 0.01 s.'},{q:'3. We double the diameter. The time to reach 99% becomes…',o:['2 times longer','4 times longer','4 times shorter'],a:1,why:'a has D<sub>p</sub>² at the bottom, so a is 4 times smaller and the time is 4 times longer.'},{q:'4. We double the speed of a centrifuge. The time to reach the wall becomes…',o:['half','one quarter','the same'],a:1,why:'The time depends on 1/ω².'}]);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

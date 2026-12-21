@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-9.html">Lecture 9</a><a href="lecture-11.html">Lecture 11</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 10 · Chapter 4</p>
+<h1>When the flow stops being gentle</h1>
+<p>Bed structure, the Carman chart and the Ergun equation: pressure drop at any flow rate (Coulson &amp; Richardson §4.2.3).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 2</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">CLO 2: pressure drop and flow through packed beds. This is the second of four lectures on Chapter 4.</p>
+</div></section>
+
+<section class="band" id="structure"><div class="wrap">
+<span class="tag">3–14 min · Bed structure</span>
+<h2>Why K″ is not always 5</h2>
+<div class="bridge"><p><b>Think of a walk through an old market.</b> The straight distance is 100 m, but the small streets turn left and right, so you walk 150 m. A fluid in a bed also takes the long way.</p></div>
+<div class="grid2">
+<div class="card"><h3>See the wall effect</h3><svg class="fig" id="wall" viewBox="0 0 360 230" role="img" aria-label="A tube with particles. The gap next to the wall is marked in red."></svg>
+<label for="wd">Tube diameter ÷ particle diameter: <span id="wdO"></span></label><input type="range" id="wd" min="4" max="40" step="1" value="6"><div class="outs" id="wOut"></div>
+<p class="note" style="margin-top:10px">Red marks the loose layer near the wall. Spheres, equation 4.23.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Tortuosity</h3><div class="eqn">K″ = (<span class="fr"><i>L′</i><i>L</i></span>)² K<sub>0</sub></div><p><b>L′/L</b> is the tortuosity: the real path divided by the bed depth. <b>K<sub>0</sub></b> depends on the shape of the pore (2.0 for a round tube). A longer path means more friction, so K″ is larger.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Wall effect</h3><p>Near a flat wall, particles cannot pack closely. The fluid finds an easy path there. Multiply the flow by</p><div class="eqn">f<sub>w</sub> = (1 + <span class="fr"><i>S<sub>c</sub></i><i>2 S</i></span>)²</div><p>S<sub>c</sub> is the wall surface in 1 m³ of bed: 4 ÷ tube diameter.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Shape, voidage and support</h3><ul class="l"><li>Spheres: K″ = 4.8 ± 0.3.</li><li>Other shapes: 3 to 6. Thin plates give the extreme values.</li><li>Fibres with e above 0.9: K″ rises fast, to 10 and more.</li><li>The support plate changes how the first layer sits, so it changes the bed above.</li></ul></div></div>
+</div></div>
+<div class="card gap" id="wq"></div>
+</div></section>
+
+<section class="band alt" id="chart"><div class="wrap">
+<span class="tag">14–28 min · The Carman chart</span>
+<h2>One curve for slow and fast flow</h2>
+<div class="grid2">
+<div class="stack2"><div class="card"><h3>Look inside the pores</h3><svg class="fig" id="pore" viewBox="0 0 360 190" role="img" aria-label="Fluid moves between round particles. At high Reynolds number, swirls appear behind the particles."></svg>
+<label for="cr">Bed Reynolds number, Re<sub>1</sub>: <span id="crO"></span></label><input type="range" id="cr" min="-1" max="4" step="0.02" value="-0.3"><p class="msg" id="cM" aria-live="polite"></p><button class="ghost" id="cB">Pause</button></div>
+<div class="card"><svg class="fig" id="carman" viewBox="0 0 360 300" role="img" aria-label="Log chart of friction factor against bed Reynolds number with curves A, B and C."></svg><div id="cT"></div></div></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The bed Reynolds number</h3><p>Use the velocity in the pores and the size of a pore:</p><div class="eqn">Re<sub>1</sub> = <span class="fr"><i>v<sub>1</sub> d<sub>m</sub> ρ</i><i>μ</i></span> = <span class="fr"><i>v<sub>c</sub> ρ</i><i>S (1 − e) μ</i></span></div></div></div>
+<div class="card"><div class="no">2</div><div><h3>The friction factor</h3><p><b>R<sub>1</sub></b> is the drag on 1 m² of particle surface. The push on the fluid balances this drag:</p><div class="eqn">ΔP · e = R<sub>1</sub> · S L (1 − e)</div><p>Divide by ρv<sub>1</sub>² and use v<sub>1</sub> = v<sub>c</sub>/e:</p><div class="eqn"><span class="fr"><i>R<sub>1</sub></i><i>ρ v<sub>1</sub>²</i></span> = <span class="fr"><i>e³</i><i>S (1 − e)</i></span> · <span class="fr"><i>ΔP</i><i>L</i></span> · <span class="fr"><i>1</i><i>ρ v<sub>c</sub>²</i></span></div></div></div>
+<div class="card"><div class="no">3</div><div><h3>Choose the curve</h3><table><thead><tr><th>Curve</th><th>Use for</th><th>R<sub>1</sub>/ρv<sub>1</sub>²</th></tr></thead><tbody><tr><td><b>A</b>, Carman</td><td>Solid particles</td><td>5/Re<sub>1</sub> + 0.4/Re<sub>1</sub><sup>0.1</sup></td></tr><tr><td><b>B</b>, Sawistowski</td><td>Hollow packing, rings</td><td>5/Re<sub>1</sub> + 1/Re<sub>1</sub><sup>0.1</sup></td></tr><tr><td><b>C</b>, Ergun</td><td>Wide range of flows</td><td>4.17/Re<sub>1</sub> + 0.29</td></tr></tbody></table><p style="margin-top:10px">The first part is <b>friction</b> on the surface. The second part is energy lost in <b>eddies</b>.</p></div></div>
+<div class="card"><div class="no">4</div><div><h3>Go back to ΔP</h3><div class="eqn">ΔP = (<span class="fr"><i>R<sub>1</sub></i><i>ρ v<sub>1</sub>²</i></span>) · <span class="fr"><i>S (1 − e)</i><i>e³</i></span> · L ρ v<sub>c</sub>²</div></div></div>
+</div></div></div></section>
+
+<section class="band" id="ergun"><div class="wrap">
+<span class="tag">28–40 min · The Ergun equation</span>
+<h2>Two losses in one equation</h2>
+<div class="card" style="margin-bottom:22px"><div class="eqn"><span class="fr"><i>ΔP</i><i>L</i></span> = 150 <span class="fr"><i>(1 − e)²</i><i>e³</i></span> <span class="fr"><i>μ v<sub>c</sub></i><i>D<sub>p</sub>²</i></span> + 1.75 <span class="fr"><i>(1 − e)</i><i>e³</i></span> <span class="fr"><i>ρ v<sub>c</sub>²</i><i>D<sub>p</sub></i></span></div><p style="margin:0">The <b>first term</b> is friction. It grows with v<sub>c</sub> and with the viscosity. The <b>second term</b> is eddies. It grows with v<sub>c</sub>² and with the density.</p></div>
+<div class="grid2">
+<div class="card"><h3>Which loss is winning?</h3><svg class="fig" id="split" viewBox="0 0 360 230" role="img" aria-label="A bar shows the part of the pressure drop from friction and from eddies."></svg>
+<label for="ev">Superficial velocity, v<sub>c</sub>: <span id="evO"></span> m/s</label><input type="range" id="ev" min="-3" max="0.5" step="0.02" value="-0.7">
+<label for="ed">Sphere diameter, D<sub>p</sub>: <span id="edO"></span> mm</label><input type="range" id="ed" min="1" max="20" step="0.5" value="12.5"><div class="outs" id="eOut"></div><p class="note" style="margin-top:10px">Air at 1.2 kg/m³ and 1.8 × 10⁻⁵ N·s/m², e = 0.40.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The Reynolds number in the Part 2 slides</h3><p>These slides use the particle diameter:</p><div class="eqn">Re<sub>p</sub> = <span class="fr"><i>D<sub>p</sub> v<sub>c</sub> ρ</i><i>μ (1 − e)</i></span></div><p>For spheres S = 6/D<sub>p</sub>, so <b>Re<sub>p</sub> = 6 Re<sub>1</sub></b>. Always check which one a formula needs.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Three regions</h3><table><thead><tr><th>Region</th><th>Re<sub>1</sub></th><th>Re<sub>p</sub></th></tr></thead><tbody><tr><td>Streamline</td><td>below 2</td><td>below about 10</td></tr><tr><td>Between</td><td>2 to 330</td><td>10 to 2000</td></tr><tr><td>Turbulent</td><td>above 330</td><td>above 2000</td></tr></tbody></table><p style="margin-top:10px">The change is slow, because the large pores become turbulent first.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>The short form</h3><p>Divide the equation by the second group:</p><div class="eqn">f<sub>p</sub> = <span class="fr"><i>ΔP</i><i>L</i></span> · <span class="fr"><i>D<sub>p</sub></i><i>ρ v<sub>c</sub>²</i></span> · <span class="fr"><i>e³</i><i>1 − e</i></span> = <span class="fr"><i>150</i><i>Re<sub>p</sub></i></span> + 1.75</div><p>This is the fastest way to solve problems by hand.</p></div></div>
+</div></div>
+<div class="card gap" id="erq"></div>
+</div></section>
+
+<section class="band alt" id="ex1"><div class="wrap">
+<span class="tag">40–52 min · Slide example 1</span>
+<h2>Air through a bed of spheres</h2>
+<div class="card"><p>Air flows at <b>0.358 kg/s</b> through a bed of <b>12.7 mm</b> spheres. The bed is <b>0.61 m</b> in diameter and <b>2.44 m</b> high, with a void fraction of <b>0.38</b>. Air: <b>1.221 kg/m³</b> and <b>1.9 × 10⁻⁵ Pa·s</b>. Calculate the pressure drop.</p><div class="path"><span>area</span><span>v<sub>c</sub></span><span>Re<sub>p</sub></span><span>f<sub>p</sub></span><span>ΔP</span></div><div data-ex="1"></div></div>
+</div></section>
+
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">52–70 min · Group challenge · Textbook Problem 4.1</span>
+<h2>Pressure drop in a sulphuric acid converter</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="grid2"><div class="card"><p>In a contact sulphuric acid plant, the last converter is <b>2.3 m</b> in diameter. It has <b>three layers</b> of catalyst, each <b>0.45 m</b> thick. The catalyst is in <b>cylinders, 9.5 mm in diameter and 9.5 mm long</b>. The void fraction is <b>0.35</b>.</p><p>The gas enters at <b>675 K</b> and leaves at <b>720 K</b>. The flow is <b>0.68 kg/m²s</b>, and the viscosity is <b>0.032 mN·s/m²</b>. Calculate the pressure drop.</p><table><thead><tr><th>Mole %</th><th class="n">SO₃</th><th class="n">SO₂</th><th class="n">O₂</th><th class="n">N₂</th></tr></thead><tbody><tr><td>Inlet</td><td class="n">6.6</td><td class="n">1.7</td><td class="n">10.0</td><td class="n">81.7</td></tr><tr><td>Outlet</td><td class="n">8.2</td><td class="n">0.2</td><td class="n">9.3</td><td class="n">82.3</td></tr></tbody></table></div>
+<div class="card"><h3>The converter</h3><svg class="fig" viewBox="0 0 360 270" role="img" aria-label="A tall vessel with three layers of catalyst. Gas enters at the top at 675 K and leaves at the bottom at 720 K."><path d="M110 50Q180 10 250 50V220Q180 260 110 220Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="3"/><g fill="var(--red)"><rect x="112" y="70" width="136" height="30"/><rect x="112" y="122" width="136" height="30"/><rect x="112" y="174" width="136" height="30"/></g><g style="font-weight:600"><text x="180" y="90" text-anchor="middle" style="fill:#fff">0.45 m</text><text x="180" y="142" text-anchor="middle" style="fill:#fff">0.45 m</text><text x="180" y="194" text-anchor="middle" style="fill:#fff">0.45 m</text></g><path d="M180 4V22M180 246V262" stroke="var(--soft)" stroke-width="3"/><path d="M180 30l-6-10h12zM180 270l-6-10h12z" fill="var(--soft)"/><text x="196" y="18">Gas in, 675 K</text><text x="196" y="264">Gas out, 720 K</text></svg><div class="word"><b>Share the work.</b> One student: S and Re<sub>1</sub>. One student: the gas density. One student: check with the Ergun equation. The pressure is about 1 atm.</div></div></div>
+<div class="card gap"><h3>Part A: the bed and the gas</h3><div data-ex="2"></div></div>
+<div class="card gap"><h3>Part B: the pressure drop</h3><div data-ex="3"></div></div>
+<div class="card gap"><h3>Part C: discuss</h3><div id="chq"></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Less air.</b> Repeat slide example 1 with 0.036 kg/s of air. What percentage of the pressure drop is now friction? Compare it with the example.</li><li><b>Same equation, two forms.</b> Start from the Ergun equation with 150 and 1.75. Put D<sub>p</sub> = 6/S and show that it becomes R<sub>1</sub>/ρv<sub>1</sub>² = 4.17/Re<sub>1</sub> + 0.29.</li><li><b>Small tube.</b> A laboratory reactor is 25 mm in diameter and holds 5 mm spheres. How much does the wall effect increase the streamline flow? Can the engineer use this result for a tube of 1 m? Explain.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 11</h3><p>We use the Ergun equation for design: beds with mixed sizes, particles that are not spheres, gas that expands, and the cost of the fan.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>Good to know</h2>
+<div class="grid2">
+<div class="card"><h3>Why does it never become fully turbulent?</h3><p style="margin:0">A bed has pores of many sizes. When the flow in the large pores is already turbulent, some small pores still have streamline flow. This is why the curve bends slowly, not suddenly as in a pipe.</p></div>
+<div class="card"><h3>Mixed spheres can surprise you</h3><p style="margin:0">If the large spheres are 5 times the small ones, the small ones can fill the gaps. Then e falls quickly and K″ changes too. The equations are safest when the particles are all about the same size.</p></div>
+<div class="card"><h3>Carman or Ergun?</h3><p style="margin:0">For the converter, the two methods differ by about 1%. At very high Re<sub>1</sub> they separate: curve A keeps falling slowly, but curve C stays at 0.29. Real beds differ from both by 10% or more, so good engineers add a margin.</p></div>
+</div></div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 12 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+
+
+setup([['0–3','Learning objectives','objectives'],['3–14','Bed structure and K″','structure'],['14–28','The Carman chart','chart'],['28–40','The Ergun equation','ergun'],['40–52','Slide example 1','ex1'],['52–70','Group challenge · SO₂ converter','challenge'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['structure','Bed structure'],['chart','Carman chart'],['ergun','Ergun'],['ex1','Example 1'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Explain how tortuosity, the wall and the shape change the flow.','structure','Bed structure'],['Calculate the bed Reynolds number and say which region the flow is in.','chart','Carman chart'],['Choose the right friction curve for solid particles or rings.','chart','Carman chart'],['Explain the two terms of the Ergun equation.','ergun','Ergun equation'],['Calculate the pressure drop in a packed bed.','ex1','Slide example 1'],['Solve a real converter with a gas mixture and pellets that are not spheres.','challenge','Group challenge']]);
+
+on(['wd'],()=>{const n=+$('wd').value,w=300/n,r=w/2,fw=(1+1/(3*n))**2;$('wdO').textContent=n;let c='';
+ for(let j=0,y=215-r;y>14;j++,y-=w*.866){const k=j%2?n-1:n;for(let i=0;i<k;i++)c+=`<circle cx="${(30+r+(j%2?r:0)+i*w).toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.95).toFixed(1)}"/>`;}
+ $('wall').innerHTML=`<rect x="30" y="0" width="${r}" height="215" fill="var(--red)" opacity=".55"/><rect x="${330-r}" y="0" width="${r}" height="215" fill="var(--red)" opacity=".55"/><g fill="var(--rock)" stroke="var(--soft)">${c}</g><path d="M30 0V215M330 0V215" stroke="var(--ink)" stroke-width="4"/><path d="M28 217H332" stroke="var(--ink)" stroke-width="4" stroke-dasharray="6 4"/>`;
+ out('wOut',[[f(fw,3),'correction factor f<sub>w</sub>'],['+'+f((fw-1)*100,1)+'%','more flow, because of the wall']]);});
+quiz('wq',[{q:'Two beds have the same S and e. Bed 2 has a higher tortuosity. For the same flow, its pressure drop is…',o:['Lower','Higher','The same'],a:1,why:'The path is longer, so K″ and the friction are larger.'},{q:'You test a catalyst in a very narrow tube. For the same velocity, the pressure drop you measure is…',o:['Lower than in the large reactor','Higher than in the large reactor'],a:0,why:'In the narrow tube a large part of the gas uses the easy path near the wall.'}]);
+
+// Carman chart: curves A, B, C
+const cA=r=>5/r+.4/r**.1,cB=r=>5/r+1/r**.1,cC=r=>4.17/r+.29;let pt=0;
+const cyl=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++)cyl.push([20+i*80+(j%2?40:0),18+j*77]);
+const lanes=[[56,1],[133,-1]],dots=[];for(const [y,s] of lanes)for(let i=0;i<11;i++)dots.push([y,s,i*36,((i*7)%5-2)*3]);
+function pore(dt){const r=10**+$('cr').value,t=Math.max(0,Math.min(1,(lg(r)-.3)/2.2));pt+=dt*(34+18*(lg(r)+1));
+ const ed=t>.03?cyl.map(([x,y],i)=>{const a=pt*.12*(i%2?1:-1),R=3+t*9;return [-1,1].map(s=>`<path transform="translate(${x+31+t*5} ${y+s*9}) rotate(${(a*57*s)%360})" d="M${-R} 0A${R} ${R} 0 1 1 0 ${R}" fill="none" stroke="var(--deep)" stroke-width="2.2" opacity="${Math.min(1,t*2)}"/>`).join('');}).join(''):'';
+ $('pore').innerHTML=`<g fill="var(--rock)" stroke="var(--soft)">${cyl.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="27"/>`).join('')}</g>${ed}`+dots.map(([y,s,x0,o],i)=>{const x=(x0+pt)%396-18,w=t*7;return `<circle cx="${(x+w*.6*Math.sin(pt*.21+i*2)).toFixed(1)}" cy="${(y+o*.8-s*11*Math.cos((x-20)/80*2*Math.PI)+w*Math.sin(pt*.3+i*1.7)).toFixed(1)}" r="4" fill="var(--red)"/>`;}).join('');}
+function carman(){const r=10**+$('cr').value,x=logAxes(-1,4,-1,2,52,34,330,250,dec);$('crO').textContent=r<10?f(r,2):f(r,0);
+ $('carman').innerHTML=`${x.s}${x.line(cB,.1,1e4,'stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 4"')}${x.line(cC,.1,1e4,'stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="2 4"')}${x.line(cA,.1,1e4,'stroke="var(--red)" stroke-width="3.5"')}<path d="M${x.X(r)} 34V250" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${x.X(r)}" cy="${x.Y(cA(r))}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>${tx(x.X(1e4)+12,x.Y(.42),'B')}${tx(x.X(1e4)+12,x.Y(.29)+5,'C','middle')}${tx(x.X(1e4)+12,x.Y(.155)+5,'A','middle','var(--deep)')}${tx(52,20,'Friction factor, R₁/ρv₁²','start')}${tx(199,292,'Bed Reynolds number, Re₁')}`;
+ $('cT').innerHTML=`<table><thead><tr><th>At this Re<sub>1</sub></th><th class="n">A, solids</th><th class="n">B, rings</th><th class="n">C, Ergun</th></tr></thead><tbody><tr><td>R<sub>1</sub>/ρv<sub>1</sub>²</td>${[cA,cB,cC].map(c=>{const v=c(r);return `<td class="n"><b>${v<10?f(v,2):f(v,1)}</b></td>`;}).join('')}</tr></tbody></table>`;
+ $('cM').textContent=r<2?'Streamline: smooth paths. Only the first term matters.':r<100?'Between: eddies start behind the particles.':'Mostly eddies. The curve is almost flat.';pore(0);}
+on(['cr'],carman);animate('pore','cB',pore);
+
+on(['ev','ed'],()=>{const v=10**+$('ev').value,d=+$('ed').value/1000,a=150*.36/.064*1.8e-5*v/d/d,b=1.75*.6/.064*1.2*v*v/d,p=a/(a+b),W=p*328;$('evO').textContent=v<.1?f(v,3):f(v,2);$('edO').textContent=f(d*1000,1);
+ $('split').innerHTML=`${tx(16,28,'Friction','start')}${tx(344,28,'Eddies','end','var(--deep)')}<rect x="16" y="40" width="${W}" height="70" fill="var(--ink)"/><rect x="${16+W}" y="40" width="${328-W}" height="70" fill="var(--red)"/>${p>.12?tx(24,81,f(p*100,0)+'%','start','var(--bg)'):''}${p<.88?tx(336,81,f(100-p*100,0)+'%','end','#fff'):''}${[[a,'Friction term','var(--ink)',138],[b,'Eddy term','var(--red)',188]].map(([q,n,c,y])=>`${tx(16,y,n+': '+(q<1?f(q,3):q<100?f(q,1):f(q,0))+' Pa per metre','start')}<rect x="16" y="${y+8}" width="${q/Math.max(a,b)*328}" height="14" fill="${c}"/>`).join('')}`;
+ const R=d*v*1.2/(1.8e-5*.6),t=a+b;out('eOut',[[(t<10?f(t,2):f(t,0))+' Pa/m','total pressure drop per metre'],[R<10?f(R,1):f(R,0),'Re<sub>p</sub>'],[R<10?f(R/6,2):f(R/6,0),'Re<sub>1</sub>']]);});
+quiz('erq',[{q:'A gas bed is in the turbulent region. We double the velocity. The pressure drop is about…',o:['2 times larger','4 times larger','8 times larger'],a:1,why:'The second term wins, and it has v<sub>c</sub>².'},{q:'In the streamline region, we warm the water and its viscosity falls to half. With the same flow, the pressure drop is…',o:['Half','The same','2 times larger'],a:0,why:'The first term has μ. The second term has no μ.'}]);
+
+examples({
+1:{u:'Give G in kg/m²s and ΔP in kPa.',f:[['Mass flow per area, G','kg/m²s',1.225,.015],['Re<sub>p</sub>','',1321,20],['ΔP','kPa',4.97,.08]],
+ k:[['Bed','diameter 0.61 m, L = 2.44 m, e = 0.38'],['Spheres','D<sub>p</sub> = 0.0127 m'],['Air','0.358 kg/s, 1.221 kg/m³, 1.9 × 10⁻⁵ Pa·s']],
+ s:[['Area and mass flow per area',`A = <span class="fr"><i>π</i><i>4</i></span> × 0.61² = 0.2922 m²<br>G = ρ v<sub>c</sub> = <span class="fr"><i>0.358</i><i>0.2922</i></span> = <b>1.225 kg/m²s</b><br>v<sub>c</sub> = <span class="fr"><i>1.225</i><i>1.221</i></span> = <b>1.00 m/s</b>`],
+ ['Reynolds number',`Re<sub>p</sub> = <span class="fr"><i>D<sub>p</sub> G</i><i>μ (1 − e)</i></span> = <span class="fr"><i>0.0127 × 1.225</i><i>1.9 × 10⁻⁵ × 0.62</i></span> = <b>1321</b><br>Re<sub>1</sub> = 1321 ÷ 6 = 220. Between streamline and turbulent.`],
+ ['Friction factor',`f<sub>p</sub> = <span class="fr"><i>150</i><i>1321</i></span> + 1.75 = 0.114 + 1.75 = <b>1.864</b><br>Only 6% is friction. The rest is eddies.`],
+ ['Pressure drop',`ΔP = f<sub>p</sub> · <span class="fr"><i>G² (1 − e) L</i><i>ρ D<sub>p</sub> e³</i></span> = 1.864 × <span class="fr"><i>1.225² × 0.62 × 2.44</i><i>1.221 × 0.0127 × 0.0549</i></span><br>ΔP = <b>4970 Pa = 4.97 kPa</b>`],
+ ['Note about the slide','The slide prints G = 1.1225. This is a typing mistake: 0.358 ÷ 0.2922 = 1.225. The Re<sub>p</sub> and the answer on the slide are right.']]},
+2:{u:'Give S in m²/m³ and the density in kg/m³. Use the inlet composition and the mean temperature.',f:[['S','m²/m³',632,6],['Re<sub>1</sub>','',51.8,.8],['Molar mass','kg/kmol',32.5,.3],['Density','kg/m³',.567,.012]],
+ k:[['Pellet','d = 9.5 mm, length 9.5 mm'],['Bed','e = 0.35'],['Gas','G = 0.68 kg/m²s, μ = 3.2 × 10⁻⁵ N·s/m²'],['Mean temperature','(675 + 720) ÷ 2 = 697.5 K']],
+ s:[['Specific surface of a cylinder',`S = <span class="fr"><i>2 (πd²/4) + π d²</i><i>πd³/4</i></span> = <span class="fr"><i>6</i><i>d</i></span> = <span class="fr"><i>6</i><i>0.0095</i></span> = <b>632 m²/m³</b><br>When the length is equal to the diameter, S is the same as for a sphere of diameter d.`],
+ ['Bed Reynolds number',`Re<sub>1</sub> = <span class="fr"><i>G</i><i>S (1 − e) μ</i></span> = <span class="fr"><i>0.68</i><i>632 × 0.65 × 3.2 × 10⁻⁵</i></span> = <b>51.8</b><br>With G, you do not need the density here.`],
+ ['Molar mass','0.066 × 80 + 0.017 × 64 + 0.10 × 32 + 0.817 × 28 = <b>32.5 kg/kmol</b>'],
+ ['Density',`ρ = <span class="fr"><i>P M</i><i>R T</i></span> = <span class="fr"><i>101 325 × 0.0325</i><i>8.314 × 697.5</i></span> = <b>0.567 kg/m³</b>`]]},
+3:{u:'Use the Carman curve A. Give ΔP in kPa.',f:[['Friction factor','',.366,.006],['v<sub>c</sub>','m/s',1.2,.03],['ΔP','kPa',3.86,.12]],
+ k:[['From Part A','S = 632 m²/m³, Re<sub>1</sub> = 51.8, ρ = 0.567 kg/m³'],['Total depth','L = 3 × 0.45 = 1.35 m']],
+ s:[['Friction factor, curve A',`<span class="fr"><i>R<sub>1</sub></i><i>ρ v<sub>1</sub>²</i></span> = <span class="fr"><i>5</i><i>51.8</i></span> + <span class="fr"><i>0.4</i><i>51.8<sup>0.1</sup></i></span> = 0.097 + 0.270 = <b>0.366</b>`],
+ ['Superficial velocity',`v<sub>c</sub> = <span class="fr"><i>0.68</i><i>0.567</i></span> = <b>1.20 m/s</b>`],
+ ['Pressure drop',`ΔP = 0.366 × <span class="fr"><i>632 × 0.65</i><i>0.35³</i></span> × 1.35 × 0.567 × 1.20²<br>ΔP = <b>3860 N/m² = 3.9 kPa</b>`],
+ ['Check with the Ergun equation',`<span class="fr"><i>4.17</i><i>51.8</i></span> + 0.29 = 0.371, so ΔP = <b>3.9 kPa</b>. The two methods agree ✓`],
+ ['Is the density a good choice?','The pressure falls by about 4% of 1 atm, and the temperature changes by 6%. The mean density is good enough.']]}});
+timer(18);
+quiz('chq',[{q:'You did not need the diameter of 2.3 m. Why?',o:['The flow was given per m² of area','The wall effect is large','The gas is ideal'],a:0,why:'G = 0.68 kg/m²s already includes the area. The diameter only shows that the wall effect is small: 2.3 m ÷ 9.5 mm = 242.'},{q:'After two years, dust fills part of the bed and e falls from 0.35 to 0.32. For the same flow, the pressure drop rises by about…',o:['3%','14%','About 40%'],a:2,why:'Most of the loss follows (1 − e)/e³, which rises by 37%. The friction part rises even more.'}]);
+quiz('exq',[{q:'1. In the Ergun equation, which term wins for very slow flow?',o:['The 150 term','The 1.75 term','They are equal'],a:0,why:'At low velocity, v<sub>c</sub> is much larger than v<sub>c</sub>².'},{q:'2. Re<sub>1</sub> = 50 in a bed of spheres. What is Re<sub>p</sub>?',o:['8.3','50','300'],a:2,why:'Re<sub>p</sub> = 6 Re<sub>1</sub> for spheres.'},{q:'3. Which curve do we use for hollow rings?',o:['Curve A','Curve B'],a:1,why:'Curve A gives a result that is too low for hollow packing.'},{q:'4. Which change gives the largest drop in pressure loss for a turbulent gas bed?',o:['Particles 2 times larger','Velocity 2 times smaller','Bed 2 times shorter, same velocity'],a:1,why:'Half the velocity gives about 4 times less. The other two give about 2 times less.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

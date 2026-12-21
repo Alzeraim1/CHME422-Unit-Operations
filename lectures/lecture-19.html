@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-18.html">Lecture 18</a><a href="lecture-20.html">Lecture 20</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 19 · Chapter 7</p>
+<h1>From one batch to a filter that never stops</h1>
+<p>Filtration 2: constant rate, washing, the filter cycle and equipment (Coulson &amp; Richardson §7.2–7.4, and the Chapter 4 Filtration slides).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 5</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">We use one equation from Lecture 18 all the time: dt/dV = K<sub>p</sub>V + B, with K<sub>p</sub> = μαc<sub>s</sub>/(A²ΔP) and B = μR<sub>m</sub>/(AΔP).</p>
+</div></section>
+
+<section class="band" id="rate"><div class="wrap">
+<span class="tag">3–21 min · Constant rate</span>
+<h2>Keep the flow, and the pressure climbs</h2>
+<div class="grid2">
+<div class="card"><h3>Run the pump</h3><svg class="fig" id="rp" viewBox="0 0 360 190" role="img" aria-label="Pressure drop against time. It rises in a line and then stays at the limit."></svg><svg class="fig" id="rq" viewBox="0 0 360 190" role="img" aria-label="Flow against time. It is constant and then falls."></svg><label for="ra">Flow of the pump: <span id="raO"></span> L/s</label><input type="range" id="ra" min="4" max="20" step="0.5" value="12"><label for="rl">Pressure limit: <span id="rlO"></span> kN/m²</label><input type="range" id="rl" min="150" max="600" step="1" value="338"><div class="outs" id="rOut"></div><p class="note" style="margin-top:10px">The press, slurry and cloth are from slide Example 2 (17.46 m²).</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>A pump that gives the same flow</h3><p>A positive displacement pump sends the same volume every second. So dV/dt is constant and <b>V = (dV/dt) t</b>.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>The pressure must pay for the cake</h3><div class="eqn">ΔP = <span class="fr"><i>μ α c<sub>s</sub></i><i>A²</i></span> <span class="fr"><i>dV</i><i>dt</i></span> V + <span class="fr"><i>μ R<sub>m</sub></i><i>A</i></span> <span class="fr"><i>dV</i><i>dt</i></span></div><p>This is a straight line again: <b>ΔP = K<sub>V</sub>V + C</b>. The first part is the cake. C is the cloth.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Real filters do both</h3><p>High pressure at the start pushes fine particles into the clean cloth and blocks it. So we start with a <b>constant rate</b>. When the pressure reaches its limit, we continue at <b>constant pressure</b>.</p></div></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Your turn: slide 31</h3><p>At a constant pressure drop of <b>38.7 psi</b>, a filter follows t/V = 6.10 × 10⁻⁵ V + 0.01, with t in s and V in litres. The cake is incompressible. Now we run at a constant <b>10 L/s</b>. When does the pressure drop reach <b>50 psi</b>?</p><div data-ex="1"></div></div>
+<div class="card"><h3>Solved together: slide 34</h3><p>A leaf filter runs at constant rate for <b>10 min</b>. Then it continues at the pressure reached. <b>One quarter</b> of the filtrate comes in the first 10 min. The cloth has no resistance. Find the total time.</p>
+<ol class="stp"><li><h4>Give the filter one constant</h4><p>Let a = <span class="fr"><i>A² ΔP</i><i>μ α c<sub>s</sub></i></span> at the final pressure. Then <span class="fr"><i>dV</i><i>dt</i></span> = <span class="fr"><i>a</i><i>V</i></span></p></li>
+<li><h4>End of constant rate</h4><p>The rate is V<sub>1</sub>/t<sub>1</sub>, so <span class="fr"><i>V<sub>1</sub></i><i>10</i></span> = <span class="fr"><i>a</i><i>V<sub>1</sub></i></span> and <b>V<sub>1</sub>² = 10a</b></p></li>
+<li><h4>Constant pressure, from V<sub>1</sub> to 4V<sub>1</sub></h4><p><span class="fr"><i>(4V<sub>1</sub>)² − V<sub>1</sub>²</i><i>2</i></span> = a (t − 10)<br>7.5 V<sub>1</sub>² = 75a, so <b>t − 10 = 75 min</b></p></li>
+<li><h4>Total</h4><p>t = 10 + 75 = <b>85 min</b><br>The last three quarters of the filtrate take 88% of the time.</p></li></ol></div></div>
+</div></section>
+
+<section class="band alt" id="wash"><div class="wrap">
+<span class="tag">21–36 min · Washing and the filter cycle</span>
+<h2>Filtering is only part of the day</h2>
+<div class="grid2">
+<div class="card"><h3>Follow the liquid in a plate and frame press</h3><svg class="fig" id="ws" viewBox="0 0 360 220" role="img" aria-label="One frame between two plates. In filtration the liquid leaves on both sides. In washing it crosses both cakes."></svg><div class="row" id="wsB"></div><p id="wsT" style="margin:14px 0 0;min-height:76px" aria-live="polite"></p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>During washing, the cake does not grow</h3><p>So the flow is constant. We start from the <b>final</b> rate of filtration, at V<sub>f</sub>.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>The rate depends on the machine</h3><table><tbody><tr><td><b>Leaf filter</b></td><td>Wash = final rate = <span class="fr"><i>1</i><i>K<sub>p</sub>V<sub>f</sub> + B</i></span></td></tr><tr><td><b>Plate and frame</b>, through-washing</td><td>Wash = <b>¼</b> of the final rate</td></tr></tbody></table><p style="margin-top:10px">This is for the same pressure, and a wash liquid with the same viscosity.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Add the times</h3><p><b>Cycle = filtration + washing + cleaning.</b> Cleaning means: open the press, remove the cake, close it again.</p></div></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Your turn: slide Example 3</h3><p>The press of slide Example 2 collected <b>3.37 m³</b> in <b>269.7 s</b>. K<sub>p</sub> = 37.93 s/m⁶ and B = 16.10 s/m³. We wash it with water: <b>10%</b> of the filtrate volume, through-washing. Cleaning takes <b>20 min</b>. Find the washing time and the total cycle.</p><div data-ex="2"></div></div>
+<div class="card"><h3>When should we stop and clean?</h3><svg class="fig" id="cy" viewBox="0 0 360 220" role="img" aria-label="Mean production against the filtrate volume of one cycle. The curve has a maximum."></svg><label for="cv">Stop after: <span id="cvO"></span> m³ of filtrate</label><input type="range" id="cv" min="0.5" max="16" step="0.01" value="3.37"><label for="cc">Cleaning time: <span id="ccO"></span> min</label><input type="range" id="cc" min="5" max="60" step="1" value="20"><div class="outs" id="cyO"></div><p class="msg" id="cyM" aria-live="polite"></p><p style="margin:0">The best volume is V = √(2 t<sub>clean</sub>/K<sub>p</sub>). If the cloth has no resistance, then <b>filtration time = cleaning time</b>.</p><p class="note" style="margin:8px 0 0">Same press, no washing. The frames must also be thick enough for this cake.</p></div></div>
+</div></section>
+
+<section class="band" id="equip"><div class="wrap">
+<span class="tag">36–44 min · Equipment</span>
+<h2>Four machines, one equation</h2>
+<style>.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}</style>
+<div class="pk" id="pk"></div>
+<div class="grid2"><div class="card"><h3>How to choose</h3><table><thead><tr><th>Your problem</th><th>First choice</th></tr></thead><tbody><tr><td>Large flow, liquid runs easily through the cake</td><td><b>Rotary vacuum drum</b></td></tr><tr><td>High cake resistance, so vacuum is too weak</td><td><b>Filter press</b></td></tr><tr><td>The cake must be washed very well</td><td><b>Leaf filter</b>, thin cakes</td></tr><tr><td>Very few, very fine solids</td><td><b>Cartridge filter</b> with a precoat</td></tr></tbody></table></div>
+<div class="card"><h3>You choose</h3><div id="eqq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="drum"><div class="wrap">
+<span class="tag">44–53 min · Rotary drum filter</span>
+<h2>A small batch filter, again and again</h2>
+<div class="grid2"><div class="card"><h3>Turn the drum</h3><svg class="fig" id="dr" viewBox="0 0 360 290" role="img" aria-label="A drum turns in a trough of slurry. The cake forms under the liquid, is washed and dried above it, and is removed by a knife."></svg><label for="dt">Time for one turn, t<sub>c</sub>: <span id="dtO"></span> s</label><input type="range" id="dt" min="60" max="500" step="5" value="250"><label for="df">Part of the drum in the slurry, f: <span id="dfO"></span></label><input type="range" id="df" min="0.2" max="0.4" step="0.01" value="0.33"><label for="dp">Pressure drop: <span id="dpO"></span> kN/m²</label><input type="range" id="dp" min="30" max="80" step="1" value="67"><div class="outs" id="dOut"></div><p class="msg" id="dM" aria-live="polite"></p><button class="ghost" id="dB">Pause</button><p class="note" style="margin-top:10px">A drum of 6.66 m² with the slurry of slide Example 4. The cake is drawn thicker than real.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>One place on the drum</h3><p>It goes down into the slurry and a cake forms. It comes up, water washes it, and air dries it. A knife removes the cake. Then it starts again.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Time for the cake</h3><p>The cake forms only under the liquid:</p><div class="eqn">t = f t<sub>c</sub></div><p>f is the part of the drum in the slurry. t<sub>c</sub> is the time for one turn.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Flow of filtrate for each m²</h3><p>Take t = K<sub>p</sub>V²/2, because we neglect the cloth:</p><div class="eqn"><span class="fr"><i>V</i><i>A t<sub>c</sub></i></span> = √(<span class="fr"><i>2 f ΔP</i><i>t<sub>c</sub> μ α c<sub>s</sub></i></span>)</div></div></div>
+<div class="card"><div class="no">4</div><div><h3>From slurry to filtrate</h3><p>c<sub>x</sub> is the mass fraction of solids in the slurry. m is kg of wet cake per kg of dry cake. W is the flow of slurry.</p><div class="eqn">c<sub>s</sub> = <span class="fr"><i>ρ c<sub>x</sub></i><i>1 − m c<sub>x</sub></i></span>, <span class="fr"><i>V</i><i>t<sub>c</sub></i></span> = W <span class="fr"><i>c<sub>x</sub></i><i>c<sub>s</sub></i></span></div></div></div>
+</div></div>
+</div></section>
+
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">53–70 min · Group challenge · Slide Example 4</span>
+<h2>Size a rotary drum filter</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>A rotary drum filter must take <b>0.778 kg/s</b> of calcium carbonate slurry. The slurry has <b>0.191 kg of solids per kg of slurry</b>. The wet cake is <b>2 kg per kg of dry cake</b>. The pressure drop is <b>67 kN/m²</b>, <b>33%</b> of the drum is in the slurry, and one turn takes <b>250 s</b>. The filtrate is water at 25 °C (996.9 kg/m³, 8.937 × 10⁻⁴ Pa·s). The cake is compressible: <b>α = 4.37 × 10⁹ ΔP<sup>0.3</sup></b>, with ΔP in Pa.</p><p style="margin:0">Find the area of the drum. Our extra question: what is the diameter, if the length is equal to the diameter?</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: the cake</h3><div data-ex="3"></div></div><div class="card"><h3>Part B: the filtrate</h3><div data-ex="4"></div></div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: the drum</h3><div data-ex="5"></div></div><div class="card"><h3>Part D: more flow from the same drum</h3><p>Textbook Problem 7.5. A rotary filter turns at <b>0.03 Hz</b> and gives <b>0.0075 m³/s</b>. How fast must it turn to give <b>0.0160 m³/s</b>? The vacuum is the same, and we neglect the cloth.</p><div data-ex="6"></div></div></div>
+<div class="card gap"><h3>Part E: decide as a team</h3><div id="chq"></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Textbook Problem 7.3.</b> A plate and frame press gave a total of 8 m³ of filtrate in 1800 s and 11.3 m³ in 3600 s, when filtration was stopped. Estimate the washing time for 3 m³ of wash water. Neglect the cloth. The pressure is constant all the time.</li><li><b>Textbook Problem 7.4, part (a).</b> A sludge is first filtered at constant rate, until the pressure drop reaches 400 kN/m². Then the pressure stays at this value. The constant rate period takes 900 s and gives one third of the total filtrate. Neglect the cloth. Find the total filtration time.</li><li><b>Chalk at constant rate (slide 33).</b> Use the chalk slurry and the leaf of the Lecture 18 challenge: α = 6.74 × 10¹⁰ m/kg, c<sub>s</sub> = 116 kg/m³, A = 0.0314 m². Now the rate is constant, and we measure ΔP = 168 t + 6670, with ΔP in Pa and t in s. We stop at 2.3 L of filtrate. Find the filtration rate, the time, and R<sub>m</sub>.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: membranes</h3><p>A filter cloth stops grains, but bacteria, proteins and salt pass through. Next we use a much finer wall: a <b>membrane</b>. The flux equation is almost the same as today.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about real filters</h2>
+<div class="grid2">
+<div class="card"><h3>If the cloth is important on the drum</h3><p>For short turns the cake is thin, so we cannot neglect R<sub>m</sub>. Solve f t<sub>c</sub> = K<sub>p</sub>V²/2 + BV for V:</p><div class="eqn" style="font-size:18px"><span class="fr"><i>V</i><i>A t<sub>c</sub></i></span> = <span class="fr"><i>−R<sub>m</sub>/t<sub>c</sub> + √[(R<sub>m</sub>/t<sub>c</sub>)² + 2αc<sub>s</sub>ΔP f/(μ t<sub>c</sub>)]</i><i>α c<sub>s</sub></i></span></div></div>
+<div class="card"><h3>What happens in the cake during washing?</h3><p style="margin:0">First the wash water <b>pushes out</b> the filtrate. This can remove up to 90% of it. Then the rest must <b>diffuse</b> out of small pores, and this is slow. Too much pressure can open channels in the cake. Then the water takes the easy way and leaves most of the cake unwashed.</p></div>
+<div class="card"><h3>Filter press: good and bad</h3><ul class="l"><li>Much area on a small floor.</li><li>Works at high pressure, and with many different slurries.</li><li>Low maintenance cost.</li><li>But it stops for every cycle, needs workers, and opening it often wears the cloths.</li></ul></div>
+<div class="card"><h3>Why does the vacuum have a limit?</h3><p style="margin:0">A vacuum filter can never have more than about 101 kN/m² of pressure drop, because the atmosphere does the pushing. Hot liquids give less, because they start to boil under vacuum. If the cake needs more pressure, use a press or a pressure leaf filter.</p></div>
+</div></div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 16 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+
+
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+setup([['0–3','Learning objectives','objectives'],['3–21','Constant rate','rate'],['21–36','Washing and the filter cycle','wash'],['36–44','Equipment','equip'],['44–53','Rotary drum filter','drum'],['53–70','Group challenge · Example 4','challenge'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['rate','Constant rate'],['wash','Washing and cycle'],['equip','Equipment'],['drum','Rotary drum'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Calculate the pressure drop and the time for constant rate filtration.','rate','Slide 31'],['Find the total time when constant rate is followed by constant pressure.','rate','Slide 34'],['Calculate the washing time and the total cycle of a batch filter.','wash','Slide Example 3'],['Choose a filter for a given slurry and explain the choice.','equip','Equipment'],['Find the area of a rotary drum filter.','challenge','Slide Example 4']]);
+const dot=(x,y,r=5,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const aq='light-dark(#2c6b88,#8cc7e2)';
+
+// ---------- pump then constant pressure: press of slide Example 2 ----------
+const PR={K:37.93*338e3,B:16.10*338e3}; // times 1/dP gives Kp and B
+on(['ra','rl'],()=>{const Q=$('ra').value/1e3,P=$('rl').value*1e3,V1=(P/Q-PR.B)/PR.K,t1=V1/Q,T=900,K=PR.K/P,B=PR.B/P;$('raO').textContent=f(Q*1e3,1);$('rlO').textContent=f(P/1e3);
+ const st=t=>{if(t<=t1){const V=Q*t;return [V,(PR.K*V+PR.B)*Q,Q];}const c=t-t1+K/2*V1*V1+B*V1,V=(-B+Math.sqrt(B*B+2*K*c))/K;return [V,P,1/(K*V+B)];};
+ const X=t=>48+t/T*296,draw=(id,k,top,step,lab,c)=>{const Y=v=>150-v/top*122;let d='';for(let i=0;i<=120;i++){const t=T*i/120;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(st(t)[k]).toFixed(1);}let s='';
+  for(let v=0;v<=top;v+=step)s+=`<path d="M48 ${Y(v)}H344" stroke="var(--line)"/>`+tx(42,Y(v)+5,k===1?v/1e3:f(v*1e3),'end');for(let m=0;m<=15;m+=5)s+=tx(X(m*60),168,m);
+  if(t1<T)s+=`<path d="M${X(t1)} 22V150" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  $(id).innerHTML=s+`<path d="M48 22V150H344" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${d}" fill="none" stroke="${c}" stroke-width="4"/>`+tx(52,16,lab,'start')+tx(196,185,'Time, min');};
+ draw('rp',1,6e5,2e5,'Pressure drop, kN/m²','var(--red)');draw('rq',2,.02,.005,'Flow, L/s','var(--ink)');
+ out('rOut',[[t1<T?f(t1/60,1)+' min':'> 15 min','constant rate ends'],[f(st(T)[0],1)+' m³','filtrate after 15 min'],[f(st(T)[2]*1e3,1)+' L/s','flow after 15 min']]);});
+
+// ---------- washing: filtration and through-washing in one frame ----------
+let wm=0;
+function wsh(){const pl=x=>`<rect x="${x}" y="24" width="34" height="164" fill="var(--rock)" stroke="var(--ink)" stroke-width="2"/>`,ck=(x)=>`<rect x="${x}" y="40" width="56" height="132" fill="light-dark(#d99a97,#7d3d3c)"/>`;
+ let s=pl(60)+pl(266)+`<path d="M94 32H266M94 180H266" stroke="var(--ink)" stroke-width="16"/>`+ck(98)+ck(206)+`<path d="M96 40V172M264 40V172" stroke="var(--ink)" stroke-width="4" stroke-dasharray="5 3"/>`;
+ if(!wm){s+=arr('M180 4V70m-7-8l7 8 7-8','var(--red)',5)+[96,130,160].map(y=>arr(`M172 ${y}H72m8-6l-8 6 8 6`,aq,4)+arr(`M188 ${y}H288m-8-6l8 6-8 6`,aq,4)).join('')+tx(196,16,'Slurry in','start')+tx(6,130,'Filtrate','start')+tx(354,130,'Filtrate','end');}
+ else s+=[70,106,142].map(y=>arr(`M72 ${y}H290m-9-6l9 6-9 6`,aq,4)).join('')+tx(6,112,'Water','start')+tx(354,112,'Water','end');
+ s+=tx(77,208,'Plate')+tx(180,208,'Frame, two cakes')+tx(283,208,'Plate');$('ws').innerHTML=s;
+ $('wsB').innerHTML=['Filtration','Washing'].map((n,i)=>`<button class="${i===wm?'':'ghost'}" data-i="${i}">${n}</button>`).join('');
+ $('wsT').innerHTML=wm?'The wash water enters behind one cloth. It crosses <b>both</b> cakes: 2 times the thickness. It uses only one side of the frame: ½ of the area. So the rate is ½ × ½ = <b>¼</b>.':'The slurry enters the frame. The filtrate leaves on <b>both</b> sides, and one cake grows on each cloth. When the two cakes meet, the frame is full.';}
+$('wsB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wm=+b.dataset.i;wsh();}});wsh();
+
+// ---------- best cycle ----------
+on(['cv','cc'],()=>{const V=+$('cv').value,tc=$('cc').value*60,K=37.93/2,B=16.1,R=v=>3600*v/(K*v*v+B*v+tc),Vb=Math.sqrt(tc/K),top=Math.ceil(R(Vb)/5+.2)*5,X=v=>44+v/16*300,Y=r=>178-r/top*150;$('cvO').textContent=f(V,1);$('ccO').textContent=$('cc').value;
+ let d='',s='';for(let i=0;i<=80;i++){const v=16*i/80;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(R(v)).toFixed(1);}for(const r of[0,top/2,top])s+=`<path d="M44 ${Y(r)}H344" stroke="var(--line)"/>`+tx(38,Y(r)+5,f(r,r%1?1:0),'end');for(let v=0;v<=16;v+=4)s+=tx(X(v),196,v);
+ $('cy').innerHTML=s+`<path d="M44 24V178H344" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M${X(Vb)} ${Y(R(Vb))}V178" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="3.5"/>${dot(X(V),Y(R(V)),8)}${tx(48,17,'Mean production, m³/h','start')}${tx(194,214,'Filtrate in one cycle, m³')}`;
+ out('cyO',[[f(R(V),1)+' m³/h','mean production'],[f((K*V*V+B*V)/60,1)+' min','filtration time'],[f(Vb,1)+' m³','best volume']]);const r=R(V)/R(Vb),m=$('cyM');m.textContent=r>.99?'This is the best cycle.':V<Vb?'We stop too early. Cleaning takes most of the day.':'We stop too late. The cake is thick and the flow is slow.';m.style.color=r>.99?'var(--ok)':'var(--ink)';});
+
+const ik='stroke="var(--ink)" stroke-width="3" fill="none"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"';
+$('pk').innerHTML=[['Filter press',`${[0,1,2,3,4,5].map(i=>`<rect x="${34+i*22}" y="26" width="16" height="70" ${i%2?cr:'fill="var(--rock)" stroke="var(--ink)" stroke-width="3"'}/>`).join('')}<path d="M10 102H190M24 20V108M172 20V108M172 60H192" ${ik}/>`,'Plates and frames in a row, with cloths between them. Batch. High pressure and much area on a small floor.'],
+['Pressure leaf filter',`<rect x="22" y="20" width="156" height="82" rx="38" ${cr}/><path d="M56 34V88M78 34V88M100 34V88M122 34V88M144 34V88" stroke="var(--ink)" stroke-width="7"/><path d="M56 88H190" ${ik}/>`,'Leaves with cloth on both sides hang in a closed tank. Batch. The cakes are thin, so washing is good.'],
+['Vacuum pan filter',`<path d="M40 18V70H160V18" ${cr}/><path d="M40 58H160" stroke="var(--red)" stroke-width="14"/><path d="M42 68H158" stroke="var(--ink)" stroke-width="5" stroke-dasharray="6 3"/><path d="M40 70L92 98V118H108V98L160 70M108 108H176m-8-6l8 6-8 6" ${ik}/>`,'A large Buchner funnel. Batch, simple and cheap. Someone must remove the cake by hand.'],
+['Rotary drum filter',`<circle cx="100" cy="58" r="44" ${cr}/><circle cx="100" cy="58" r="12" ${ik}/><path d="M34 72V112H166V72M144 66L176 52" ${ik}/><path d="M36 82H60M140 82H164" stroke="${aq}" stroke-width="4"/>`,'A drum with cloth turns in the slurry, with vacuum inside. Continuous, with few workers. Vacuum only.']].map(p=>`<div class="card"><svg viewBox="0 0 200 126" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('eqq',[{q:'A mine makes 40 t/h of coarse crystals, all day. The liquid runs easily through the cake.',o:['Filter press','Rotary drum','Vacuum pan'],a:1,why:'Large flow and low resistance: a continuous vacuum filter is best.'},{q:'A clay cake has a very high resistance.',o:['Filter press','Rotary drum'],a:0,why:'The drum has only vacuum, less than 101 kN/m². A press can use several times more.'},{q:'A dye must be washed until almost no salt is left.',o:['Leaf filter','Rotary drum'],a:0,why:'The leaf filter makes thin cakes, so the water crosses all of the cake evenly.'}]);
+
+// ---------- drum: t from the bottom, turning clockwise ----------
+let da=0;const DA=6.66,mu=8.937e-4,CS=308.1;
+function drum(dt){const tc=+$('dt').value,ff=+$('df').value,P=$('dp').value*1e3,al=4.37e9*P**.3,q=Math.sqrt(2*ff*P/(tc*mu*al*CS)),kg=q*tc*CS,mm=kg*(1/996.9+1/2710)*1e3;da=(da+dt*2*Math.PI/(tc/31))%(2*Math.PI);
+ const cx=180,cy=128,R=86,h=Math.PI*ff,kn=2*Math.PI-h-.32,XY=(a,r)=>[(cx-r*Math.sin(a)).toFixed(1),(cy+r*Math.cos(a)).toFixed(1)].join(' '),th=Math.min(15,mm*1.9),yl=cy+R*Math.cos(h);
+ let s=`<path d="M62 ${yl}V262H298V${yl}Z" fill="light-dark(#e9d9d6,#443031)"/><path d="M62 ${yl-26}V262H298V${yl-26}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+ let o='M'+XY(-h,R);for(let i=0;i<=60;i++){const a=-h+(kn+h)*i/60,g=a<h?Math.sqrt((a+h)/(2*h)):1;o+='L'+XY(a,R+th*g);}o+='L'+XY(kn,R);for(let i=60;i>=0;i--)o+='L'+XY(-h+(kn+h)*i/60,R);
+ s+=`<path d="${o}Z" fill="var(--red)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;for(let i=0;i<8;i++){const a=da+i*Math.PI/4;s+=`<path d="M${XY(a,31)}L${XY(a,R-2)}" stroke="var(--line)" stroke-width="4"/>`;}
+ for(const a of[-.5*h,.35*h,h+.75,Math.PI])s+=`<path d="M${XY(a,R-10)}L${XY(a,R-28)}" stroke="${aq}" stroke-width="4"/><circle cx="${XY(a,R-30).split(' ')[0]}" cy="${XY(a,R-30).split(' ')[1]}" r="4" fill="${aq}"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="31" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>`+tx(cx,cy+5,'vacuum').replace('<text','<text class="ov"');
+ const [kx,ky]=XY(kn,R+2).split(' ').map(Number);s+=`<path d="M${kx} ${ky}l46 -8" stroke="var(--ink)" stroke-width="6"/>`;
+ for(const [x,y] of[[62,60],[76,40],[94,24]])s+=dot(x,y,3,aq)+dot(x+9,y+9,3,aq);
+ s+=tx(180,250,'1 Cake forms')+tx(8,44,'2 Wash','start')+tx(180,22,'3 Dry with air')+tx(354,ky-22,'4 Knife','end')+arr('M262 40a118 118 0 0 1 28 34m-1-12l1 12-11-3','var(--soft)');$('dr').innerHTML=s;return {q,mm,W:q*DA*CS/.191};}
+on(['dt','df','dp'],()=>{const r=drum(0);$('dtO').textContent=$('dt').value;$('dfO').textContent=f(+$('df').value,2);$('dpO').textContent=$('dp').value;
+ out('dOut',[[f(r.W,2)+' kg/s','slurry this drum can take'],[f(r.mm,1)+' mm','cake thickness'],[f($('df').value*$('dt').value,0)+' s','time in the slurry']]);const ok=r.mm>=5,m=$('dM');m.textContent=ok?'The knife can remove this cake.':'The cake is too thin for the knife. About 5 mm is a common minimum.';m.style.color=ok?'var(--ok)':'var(--bad)';});animate('dr','dB',drum);
+
+examples({
+1:{u:'Keep psi, litres and seconds. The formula already uses them.',f:[['K<sub>p</sub> at 38.7 psi','× 10⁻⁴ s/L²',1.22,.01],['V at 50 psi','L',977,10],['Time','s',97.7,1.5]],
+ k:[['Test at 38.7 psi','slope 6.10 × 10⁻⁵ s/L², B = 0.01 s/L'],['New run','dV/dt = 10 L/s, final ΔP = 50 psi']],
+ s:[['Slope and intercept','K<sub>p</sub>/2 = 6.10 × 10⁻⁵, so <b>K<sub>p</sub> = 1.22 × 10⁻⁴ s/L²</b>'],['Take the pressure out','K<sub>p</sub> and B both depend on 1/ΔP. For any pressure:<br>'+fr('dt','dV')+' = '+fr('38.7','ΔP')+' (1.22 × 10⁻⁴ V + 0.01)'],['Put in the constant rate',`${fr('dt','dV')} = 0.1 s/L, so ΔP = 387 (1.22 × 10⁻⁴ V + 0.01)`],['Volume at 50 psi',`${fr('50','387')} = 0.1292 = 1.22 × 10⁻⁴ V + 0.01<br>V = <b>977 L</b>`],['Time',`t = ${fr('977','10')} = <b>97.7 s</b>`]]},
+2:{u:'Rate as a number × 10⁻³ m³/s. 20 min = 1200 s.',f:[['Washing rate','× 10⁻³ m³/s',1.737,.02],['Washing time','s',194,3],['Total cycle','min',27.7,.2]],
+ k:[['End of filtration','V<sub>f</sub> = 3.37 m³, t = 269.7 s'],['Constants','K<sub>p</sub> = 37.93 s/m⁶, B = 16.10 s/m³'],['Wash water','10% of 3.37 = 0.337 m³']],
+ s:[['Final rate of filtration',`${fr('1','37.93 × 3.37 + 16.10')} = <b>6.95 × 10⁻³ m³/s</b>`],['Washing rate','¼ × 6.95 × 10⁻³ = <b>1.737 × 10⁻³ m³/s</b>'],['Washing time',`${fr('0.337','1.737 × 10⁻³')} = <b>194 s</b>`],['Total cycle','269.7 + 194 + 1200 = 1663.7 s = <b>27.7 min</b>'],['Look at the result','The press filters only <b>16%</b> of the time. Cleaning takes 72%.']]},
+3:{u:'ΔP in Pa for α. Give α as a number × 10¹¹.',f:[['c<sub>s</sub>','kg/m³',308.1,2],['α','× 10¹¹ m/kg',1.225,.015]],
+ k:[['Slurry','c<sub>x</sub> = 0.191'],['Wet cake','m = 2'],['Filtrate','ρ = 996.9 kg/m³']],
+ s:[['Solids per m³ of filtrate',`c<sub>s</sub> = ${fr('996.9 × 0.191','1 − 2 × 0.191')} = <b>308.1 kg/m³</b>`],['Resistance of the cake','α = 4.37 × 10⁹ × (67,000)<sup>0.3</sup> = <b>1.225 × 10¹¹ m/kg</b>']]},
+4:{u:'Give the flow as a number × 10⁻⁴ m³/s.',f:[['Filtrate flow, V/t<sub>c</sub>','× 10⁻⁴ m³/s',4.823,.05],['Time in the slurry','s',82.5,.6]],
+ k:[['Slurry','W = 0.778 kg/s, c<sub>x</sub> = 0.191'],['Drum','f = 0.33, t<sub>c</sub> = 250 s']],
+ s:[['Solids, then filtrate',`${fr('V','t<sub>c</sub>')} = ${fr('0.778 × 0.191','308.1')} = <b>4.823 × 10⁻⁴ m³/s</b>`],['Time for the cake to form','t = 0.33 × 250 = <b>82.5 s</b>']]},
+5:{u:'The area of the drum is πD × length.',f:[['Area','m²',6.66,.07],['Diameter','m',1.46,.02]],
+ k:[['Cake','α = 1.225 × 10¹¹ m/kg, c<sub>s</sub> = 308.1 kg/m³'],['Filtrate','4.823 × 10⁻⁴ m³/s, μ = 8.937 × 10⁻⁴ Pa·s'],['Drum','ΔP = 67,000 Pa, f = 0.33, t<sub>c</sub> = 250 s']],
+ s:[['Flow for each m²',`${fr('V','A t<sub>c</sub>')} = √(${fr('2 × 0.33 × 67,000','250 × 8.937 × 10⁻⁴ × 1.225 × 10¹¹ × 308.1')})<br>= <b>7.24 × 10⁻⁵ m/s</b>`],['Area',`A = ${fr('4.823 × 10⁻⁴','7.24 × 10⁻⁵')} = <b>6.66 m²</b>`],['Diameter',`πD² = 6.66, so D = √(${fr('6.66','π')}) = <b>1.46 m</b>`]]},
+6:{u:'n is the speed in Hz, so n = 1/t<sub>c</sub>.',f:[['New speed','Hz',.1365,.003]],
+ k:[['Now','n<sub>1</sub> = 0.03 Hz, 0.0075 m³/s'],['We want','0.0160 m³/s, same vacuum']],
+ s:[['What does the flow depend on?','The flow depends on √(1/t<sub>c</sub>), so on <b>√n</b>'],['New speed',`n<sub>2</sub> = 0.03 × (${fr('0.0160','0.0075')})² = <b>0.137 Hz</b>`],['Meaning','2.1 times more flow needs 4.6 times more speed. The cake is also 2.1 times thinner. Can the knife still remove it?']]}
+});
+timer(17);
+quiz('chq',[{q:'The factory wants more flow from the same drum. The cake is 8 mm thick. What do you try first?',o:['Turn the drum faster','Turn the drum slower'],a:0,why:'A faster drum has thinner cakes and more flow. Stop before the cake is thinner than about 5 mm.'},{q:'The cake is compressible: α grows with ΔP<sup>0.3</sup>. We double the pressure drop. The flow goes up by…',o:['2 times','1.27 times','No change'],a:1,why:'The flow depends on √(ΔP/α) = √(ΔP<sup>0.7</sup>). And 2<sup>0.35</sup> = 1.27.'}]);
+quiz('exq',[{q:'1. At constant rate, the cake grows. The pressure drop…',o:['Goes up','Goes down','Stays the same'],a:0,why:'More cake means more resistance, so the pump must push harder.'},{q:'2. Through-washing in a plate and frame press is slow because…',o:['Water is thicker than the filtrate','The path is 2 times longer and the area is half'],a:1,why:'½ × ½ = ¼ of the final filtration rate.'},{q:'3. We want 2 times more flow from the same drum, with the same vacuum. The speed must be…',o:['2 times higher','4 times higher'],a:1,why:'The flow depends on the square root of the speed.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

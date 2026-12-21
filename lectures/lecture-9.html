@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-8.html">Lecture 8</a><a href="lecture-10.html">Lecture 10</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 9 · Chapter 4</p>
+<h1>The particles stay, the fluid moves</h1>
+<p>Voidage, Darcy’s law and the Carman–Kozeny equation: how a fluid finds its way between the grains (Coulson &amp; Richardson §4.1–4.2).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–4 min · Learning objectives · CLO 2</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">CLO 2: pressure drop and flow through packed beds. This is the first of four lectures on Chapter 4. In the course slides, this topic is called Chapter 5.</p>
+</div></section>
+
+<section class="band" id="bed"><div class="wrap">
+<span class="tag">4–15 min · Voidage and surface</span>
+<h2>Two numbers describe a bed</h2>
+<div class="bridge"><p><b>Think of a glass full of ice.</b> It looks full, but you can still pour water in. The water fills the empty space between the pieces. This empty space is the <b>voidage</b>.</p></div>
+<div class="grid2">
+<div class="card"><h3>Pack your own bed</h3><svg class="fig" id="pack" viewBox="0 0 360 220" role="img" aria-label="Side view of a bed of round particles. The size and the gaps change with the sliders."></svg>
+<label for="pd">Particle diameter, D<sub>p</sub>: <span id="pdO"></span> mm</label><input type="range" id="pd" min="0.5" max="10" step="0.1" value="4">
+<label for="pe">Voidage, e: <span id="peO"></span></label><input type="range" id="pe" min="0.3" max="0.6" step="0.01" value="0.4">
+<div class="outs" id="pOut"></div><p class="note" style="margin-top:10px">The window is 40 mm wide. The drawing is flat, but the gaps follow the real 3D voidage.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Voidage, e</h3><p>The part of the bed volume that is empty. It has no units.</p><div class="eqn">e = <span class="fr"><i>V<sub>bed</sub> − V<sub>particles</sub></i><i>V<sub>bed</sub></i></span></div><p>The solid part is (1 − e). For a random bed of spheres, e is about <b>0.4</b>. Other names: porosity, void fraction, ε.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Specific surface of the particles, S</h3><p>The surface of a particle divided by its volume. For a sphere:</p><div class="eqn">S = <span class="fr"><i>πd²</i><i>πd³/6</i></span> = <span class="fr"><i>6</i><i>d</i></span></div><p>The unit is m²/m³, or 1/m. Small particles have a large S.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Specific surface of the bed, S<sub>B</sub></h3><p>The surface in 1 m³ of <b>bed</b>. The bed is not all solid, so</p><div class="eqn">S<sub>B</sub> = S (1 − e)</div><p>This surface is what the fluid rubs against.</p></div></div>
+</div></div>
+<div class="card gap"><h3>Where do we use beds?</h3><div class="scroll"><table><thead><tr><th>Bed</th><th>What the fluid does</th></tr></thead><tbody>
+<tr><td><b>Catalytic reactor</b></td><td>Gas flows between catalyst pellets and reacts on the surface</td></tr>
+<tr><td><b>Oil and gas reservoir</b></td><td>Oil flows through porous rock to the well</td></tr>
+<tr><td><b>Sand filter</b></td><td>Water passes, and the sand keeps the dirt</td></tr>
+<tr><td><b>Gas dryer</b></td><td>Wet gas flows through silica gel or molecular sieves</td></tr>
+<tr><td><b>Absorption column</b></td><td>Gas goes up and liquid comes down over the packing (Lecture 12)</td></tr></tbody></table></div></div>
+</div></section>
+
+<section class="band alt" id="ex1"><div class="wrap">
+<span class="tag">15–23 min · Slide example</span>
+<h2>Is this reactor really full?</h2>
+<div class="grid2"><div class="card"><p>A reactor is <b>1 m</b> long and <b>0.2 m</b> in diameter. We put in <b>1000 spheres</b> with a diameter of <b>0.01 m</b>. What is the porosity? How many spheres do we need for a normal packed bed with e = 0.40?</p><div class="path"><span>bed volume</span><span>volume of the spheres</span><span>e</span></div><div data-ex="1"></div></div>
+<div class="card"><h3>Always check: does e make sense?</h3><table><thead><tr><th>Packing</th><th>e</th></tr></thead><tbody><tr><td>Mixed sizes, small ones fill the gaps</td><td>below 0.35</td></tr><tr><td>Spheres, one size, poured in</td><td>about 0.4</td></tr><tr><td>Spheres in a simple cubic pattern</td><td>0.476</td></tr><tr><td>Spheres and similar shapes, upper limit</td><td>about 0.6</td></tr><tr><td>Rings and fibres</td><td>0.6 to 0.95</td></tr></tbody></table><div class="word"><b>Rule:</b> if solid spheres give e above 0.6, the vessel is not full, or there is a mistake in the numbers.</div><div id="eq"></div></div></div>
+</div></section>
+
+<section class="band" id="darcy"><div class="wrap">
+<span class="tag">23–34 min · Darcy’s law</span>
+<h2>Push twice as hard, get twice the flow</h2>
+<div class="grid2">
+<div class="card"><h3>Run Darcy’s sand column</h3><svg class="fig" id="rig" viewBox="0 0 360 330" role="img" aria-label="Water flows down through a bed of sand. Next to it is a graph of velocity against pressure gradient."></svg>
+<label for="dP">Pressure drop, ΔP: <span id="dPO"></span> kPa</label><input type="range" id="dP" min="0.5" max="10" step="0.1" value="5">
+<label for="dL">Bed depth, L: <span id="dLO"></span> m</label><input type="range" id="dL" min="0.3" max="1" step="0.05" value="0.5">
+<div class="outs" id="dOut"></div><div class="row" style="margin-top:12px"><button class="ghost" id="dB">Pause</button><span class="note" style="flex:1 1 200px">Sand of 0.5 mm, e = 0.40, water at 20 °C. Teaching numbers.</span></div></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>What Darcy found</h3><p>Darcy studied the water of the fountains of Dijon, in France. He let it flow through beds of sand and found:</p><div class="eqn">v<sub>c</sub> = B <span class="fr"><i>ΔP</i><i>μ L</i></span></div><p><b>B</b> is the <b>permeability</b>, in m². It depends only on the bed. A large B means an easy path.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Superficial velocity, v<sub>c</sub></h3><p>The velocity <b>as if the pipe were empty</b>:</p><div class="eqn">v<sub>c</sub> = <span class="fr"><i>Q</i><i>A</i></span></div><p>We use v<sub>c</sub> in every equation, because it is easy to measure.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Velocity in the pores, v<sub>1</sub></h3><p>The fluid has only the empty part of the area, so it must move faster:</p><div class="eqn">v<sub>1</sub> = <span class="fr"><i>v<sub>c</sub></i><i>e</i></span></div><p>With e = 0.4 the fluid in the pores is 2.5 times faster.</p></div></div>
+</div></div>
+<div class="card gap" id="dq"></div>
+</div></section>
+
+<section class="band alt" id="ck"><div class="wrap">
+<span class="tag">34–47 min · Carman–Kozeny equation</span>
+<h2>Treat the bed as a bundle of thin, crooked tubes</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Start from a tube</h3><p>For streamline (laminar) flow in a tube:</p><div class="eqn">v = <span class="fr"><i>d<sub>t</sub>² ΔP</i><i>32 μ L<sub>t</sub></i></span></div></div></div>
+<div class="card"><div class="no">2</div><div><h3>Find the size of a pore</h3><p>Use the space for the fluid, divided by the surface it touches:</p><div class="eqn">d<sub>m</sub> = <span class="fr"><i>e</i><i>S<sub>B</sub></i></span> = <span class="fr"><i>e</i><i>S (1 − e)</i></span></div></div></div>
+<div class="card"><div class="no">3</div><div><h3>Put them together</h3><p>Replace d<sub>t</sub> with d<sub>m</sub> and v with v<sub>c</sub>/e. All the constants go into one number, K″:</p><div class="eqn">v<sub>c</sub> = <span class="fr"><i>1</i><i>K″</i></span> · <span class="fr"><i>e³</i><i>S² (1 − e)²</i></span> · <span class="fr"><i>ΔP</i><i>μ L</i></span></div><p>This is the <b>Carman–Kozeny equation</b> (4.9). <b>K″ is about 5.</b> Compare it with Darcy: everything before ΔP is B.</p></div></div>
+<div class="card"><div class="no">4</div><div><h3>For spheres, S = 6/D<sub>p</sub></h3><div class="eqn">v<sub>c</sub> = <span class="fr"><i>1</i><i>180</i></span> · <span class="fr"><i>e³ D<sub>p</sub>²</i><i>(1 − e)²</i></span> · <span class="fr"><i>ΔP</i><i>μ L</i></span></div><p>The number 180 is 5 × 6². For mixed sizes, use the <b>Sauter mean diameter</b> from Lecture 2.</p></div></div>
+</div>
+<div class="stack2"><div class="card"><h3>What changes the flow most?</h3><p>Start: D<sub>p</sub> = 1 mm and e = 0.40. The pressure drop stays the same.</p><svg class="fig" id="sens" viewBox="0 0 360 150" role="img" aria-label="Two bars compare the flow of the new bed with the starting bed."></svg>
+<label for="sd">Particle diameter: <span id="sdO"></span> mm</label><input type="range" id="sd" min="0.25" max="2" step="0.05" value="1"><label for="se">Voidage: <span id="seO"></span></label><input type="range" id="se" min="0.3" max="0.5" step="0.01" value="0.4"><p class="msg" id="sM" aria-live="polite"></p><div class="word"><b>Be careful with e.</b> A small mistake in e gives a large mistake in the answer. Measure it.</div></div>
+<div class="card"><h3>When can we use it?</h3><ul class="l"><li>The flow must be <b>streamline</b>. Check with the bed Reynolds number: Re<sub>1</sub> = <span class="fr"><i>v<sub>c</sub> ρ</i><i>S (1 − e) μ</i></span> must be <b>below about 2</b>.</li><li>The particles are small and nearly round.</li><li>For fast gas flow we need another equation. That is Lecture 10.</li></ul></div>
+<div class="card"><h3>Know the symbols</h3><table><tbody><tr><td><b>v<sub>c</sub></b></td><td>Superficial velocity, m/s (textbook u<sub>c</sub>)</td></tr><tr><td><b>v<sub>1</sub></b></td><td>Velocity in the pores, m/s (textbook u<sub>1</sub>)</td></tr><tr><td><b>ΔP</b></td><td>Pressure lost in the bed, N/m². We use a positive number. The slides write −ΔP.</td></tr><tr><td><b>L</b></td><td>Bed depth, m (textbook l)</td></tr><tr><td><b>e</b></td><td>Voidage (ε in the Part 2 slides)</td></tr><tr><td><b>D<sub>p</sub></b></td><td>Particle diameter, m (textbook d)</td></tr></tbody></table></div></div>
+</div></div></section>
+
+<section class="band" id="ex2"><div class="wrap">
+<span class="tag">47–56 min · Textbook Table 4.1, bed 1</span>
+<h2>Does the theory agree with a real bed?</h2>
+<div class="grid2"><div class="card"><p>A bed of <b>0.794 mm</b> spheres has a voidage of <b>0.393</b>. Its measured permeability is <b>6.2 × 10⁻¹⁰ m²</b>. Predict the permeability with K″ = 5. Then find the superficial velocity of water (1000 kg/m³, 0.001 N·s/m²) through <b>0.5 m</b> of this bed with a pressure drop of <b>2 kPa</b>. Is the flow streamline?</p><div class="path"><span>S</span><span>B</span><span>v<sub>c</sub></span><span>check Re<sub>1</sub></span></div><div data-ex="2"></div></div>
+<div class="card"><h3>Theory against measurement</h3><p>Four beds of spheres from textbook Table 4.1. B is in 10⁻⁹ m².</p><div id="tab"></div><p class="note" style="margin-top:10px">The theory uses the measured S from the table and K″ = 5. It is always a little low here. A value of K″ near 4.8 or less fits spheres better.</p></div></div>
+</div></section>
+
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">56–70 min · Group challenge</span>
+<h2>Measure the surface of cement with air</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="grid2"><div class="card"><p>Fine cement reacts faster with water, so factories test its surface every day. You cannot measure millions of grains one by one. But you can blow air through them.</p><p>Your sample is pressed into a small cell, as in the Lea and Nurse apparatus (textbook Figure 4.4):</p><table><tbody><tr><td>Cell diameter</td><td><b>25 mm</b></td></tr><tr><td>Depth of powder</td><td><b>10 mm</b></td></tr><tr><td>Mass of powder</td><td><b>7.61 g</b></td></tr><tr><td>Density of the cement</td><td><b>3100 kg/m³</b></td></tr><tr><td>Pressure drop</td><td><b>2.5 kPa</b></td></tr><tr><td>Air flow</td><td><b>0.68 cm³/s</b></td></tr><tr><td>Viscosity of air</td><td><b>1.8 × 10⁻⁵ N·s/m²</b></td></tr></tbody></table><p class="note" style="margin-top:10px">Teaching numbers.</p></div>
+<div class="card"><h3>The cell</h3><svg class="fig" viewBox="0 0 360 240" role="img" aria-label="Air goes down through a plug of powder in a cell. A manometer reads the pressure drop."><path d="M120 20V150M200 20V150" stroke="var(--ink)" stroke-width="3"/><rect x="122" y="90" width="76" height="42" fill="var(--red)"/><path d="M120 134H200" stroke="var(--ink)" stroke-width="4" stroke-dasharray="4 4"/><path d="M160 24V74M160 146V190" stroke="var(--soft)" stroke-width="3"/><path d="M160 82l-7-12h14zM160 198l-7-12h14z" fill="var(--soft)"/><text x="160" y="116" text-anchor="middle" style="fill:#fff">Cement</text><text x="104" y="50" text-anchor="end">Air in</text><text x="160" y="222" text-anchor="middle">Air out, to the flow meter</text><path d="M200 60H262V160A20 20 0 0 0 302 160V146H200" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M262 130V160A20 20 0 0 0 302 160V152" fill="none" stroke="var(--red)" stroke-width="6"/><text x="282" y="50" text-anchor="middle">ΔP</text></svg><div class="word"><b>Plan the work.</b> One student finds e. One student finds v<sub>c</sub>. Then turn the Carman–Kozeny equation around to get S.</div></div></div>
+<div class="card gap"><h3>Part A: the bed</h3><div data-ex="3"></div></div>
+<div class="card gap"><h3>Part B: the surface</h3><div class="eqn">S² = <span class="fr"><i>e³ ΔP</i><i>5 (1 − e)² μ L v<sub>c</sub></i></span></div><div data-ex="4"></div></div>
+<div class="card gap"><h3>Part C: explain it to the plant manager</h3><div id="chq"></div></div>
+</div></section>
+
+<section class="band" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Voidage from a balance.</b> A column has a diameter of 0.10 m. It holds 6.0 kg of glass beads (2500 kg/m³) to a depth of 0.50 m. Find e.</li><li><b>Sand filter.</b> Water (0.001 N·s/m²) goes through 0.8 m of sand with D<sub>p</sub> = 0.6 mm and e = 0.42. The superficial velocity is 2 mm/s. Find the pressure drop, and check that the equation is valid.</li><li><b>Cubes.</b> Table 4.1 gives two beds of the same 3.175 mm cubes, S = 1860 m²/m³. One has e = 0.190 and the other e = 0.425. Predict the ratio of the two permeabilities. The table gives 4.6 × 10⁻¹⁰ and 1.5 × 10⁻⁸ m². Is your answer close? Explain any difference.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 10</h3><p>Today the flow was slow. When it is fast, eddies form in the pores and the pressure drop grows much faster. We need the Carman chart and the Ergun equation.</p></div></div>
+</div></section>
+
+<section class="band alt" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>Three details behind the equation</h2>
+<div class="grid2">
+<div class="card"><h3>Is v<sub>1</sub> = v<sub>c</sub>/e always true?</h3><p style="margin:0">It is a good average for a random bed. In a bed of spheres in a cubic pattern, e is 0.476. But the open area changes from 0.215, through the centres of the spheres, to 1.0 between two layers. So the real velocity goes up and down all the time.</p></div>
+<div class="card"><h3>Pore size is not a real diameter</h3><p style="margin:0">For a round tube, the area divided by the wetted perimeter is d/4. So d<sub>m</sub> = e/S<sub>B</sub> is like one quarter of a tube diameter. This factor is hidden inside K″.</p></div>
+<div class="card"><h3>Very fine powders</h3><p style="margin:0">If the particles are smaller than about 5 µm, the pores are so small that the gas slips along the walls. Then the flow is higher than the equation gives, and a correction is needed. The air method gives only a mean surface. It cannot give the size distribution.</p></div>
+</div></div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 12 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+
+
+setup([['0–4','Learning objectives','objectives'],['4–15','Voidage and surface','bed'],['15–23','Slide example · porosity','ex1'],['23–34','Darcy’s law','darcy'],['34–47','Carman–Kozeny equation','ck'],['47–56','Test it on a real bed','ex2'],['56–70','Group challenge · cement','challenge'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['bed','Voidage'],['ex1','Porosity example'],['darcy','Darcy'],['ck','Carman–Kozeny'],['ex2','Real bed'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Define voidage and specific surface, and calculate them.','bed','Voidage and surface'],['Tell the difference between superficial velocity and velocity in the pores.','darcy','Darcy’s law'],['Use Darcy’s law and explain what permeability means.','darcy','Darcy’s law'],['Explain where the Carman–Kozeny equation comes from.','ck','Carman–Kozeny equation'],['Use it to find the flow or the pressure drop, and check that the flow is streamline.','ex2','Real bed'],['Find the surface of a powder from a flow test.','challenge','Group challenge']]);
+
+// bed drawing: hexagonal grid; gap from the real voidage (closest packing has 0.74 solid)
+function pack(){const d=+$('pd').value,e=+$('pe').value,k=9,r=d*k/2,s=2*r*Math.cbrt(.74/(1-e)),h=s*.866;$('pdO').textContent=f(d,1);$('peO').textContent=f(e,2);
+ let c='';for(let j=0,y=220-r;y>-r;j++,y-=h)for(let x=j%2?s/2:0;x<360+r;x+=s)c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`;
+ $('pack').innerHTML=`<g fill="var(--red)">${c}</g>`;
+ const S=6000/d;out('pOut',[[f(S*(1-e),0)+' m²','surface in 1 m³ of bed, S<sub>B</sub>'],[f(S,0)+' /m','surface of the particles, S'],[f(e*1000,0)+' L','empty space in 1 m³ of bed']]);}
+on(['pd','pe'],pack);
+quiz('eq',[{q:'We shake the bed and it settles. What happens to e?',o:['It goes up','It goes down','No change'],a:1,why:'The particles come closer, so there is less empty space.'}]);
+
+// Darcy column
+const B=(d,e)=>e**3*d*d/(180*(1-e)**2),B0=B(5e-4,.4);let ph=0;
+const sand=[];{let a=7;const rnd=()=>(a=(a*16807)%2147483647)/2147483647;for(let y=0;y<46;y++)for(let x=0;x<13;x++)sand.push([x*8+(y%2)*4+rnd()*1.6-3,y*5.2+rnd()*1.6]);}
+const drops=[0,1,2,3,4,5,6].map(i=>({x:46+i*14,o:(i*.37)%1}));
+function rig(dt){const P=+$('dP').value,L=+$('dL').value,v=B0*P*1000/(.001*L)*1000;ph+=dt*v*.07;
+ const top=80,H=L*180,bot=top+H;let s=`<rect x="36" y="22" width="108" height="${bot-22}" fill="var(--pink)"/>`;
+ s+=`<g fill="var(--rock)" stroke="var(--soft)" stroke-width=".6">${sand.filter(p=>p[1]<H-3).map(p=>`<circle cx="${(p[0]+42).toFixed(1)}" cy="${(p[1]+top+3).toFixed(1)}" r="3.4"/>`).join('')}</g>`;
+ s+=drops.map(q=>{const len=bot-26,w=(ph+q.o)%1,y=26+w*len,x=q.x+(y>top?4*Math.sin(y*.35):0);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--red)" stroke="var(--bg)" stroke-width="1.5"/>`;}).join('');
+ s+=`<path d="M36 14V${bot+30}M144 14V${bot+30}" stroke="var(--ink)" stroke-width="3"/><path d="M36 ${bot}H144" stroke="var(--ink)" stroke-width="4" stroke-dasharray="5 4"/>${tx(90,16,'Water in')}<path d="M154 ${top}V${bot}M150 ${top}h8M150 ${bot}h8" stroke="var(--soft)" stroke-width="2"/>${tx(162,(top+bot)/2+5,'L','start')}`;
+ const X=q=>204+q/34*140,Y=q=>240-q/9*190,q=P/L;
+ s+=`<path d="M204 40V240H350" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M204 240L${X(34)} ${Y(B0*34e3/.001*1000)}" stroke="var(--red)" stroke-width="3"/><circle cx="${X(q)}" cy="${Y(v)}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>${tx(204,30,'Velocity, mm/s')}${tx(277,280,'ΔP/L, kPa/m')}${[0,10,20,30].map(t=>tx(X(t),258,t)).join('')}${[2,4,6,8].map(t=>tx(198,Y(t)+5,t,'end')).join('')}`;
+ $('rig').innerHTML=s;}
+function darcy(){const P=+$('dP').value,L=+$('dL').value,v=B0*P*1000/(.001*L);$('dPO').textContent=f(P,1);$('dLO').textContent=f(L,2);
+ out('dOut',[[f(v*1000,2)+' mm/s','superficial velocity, v<sub>c</sub>'],[f(v*1000/.4,2)+' mm/s','velocity in the pores, v<sub>1</sub>'],[f(v*3600,1)+' m³/h','through 1 m² of bed'],[f(v*1000/(12000*.6*.001),2),'Re<sub>1</sub>: below 2, streamline']]);rig(0);}
+on(['dP','dL'],darcy);animate('rig','dB',rig);
+quiz('dq',[{q:'We make the bed two times deeper and keep the same pressure drop. The flow is…',o:['2 times larger','Half','The same'],a:1,why:'The velocity depends on ΔP/L. The same push must move the water through two times more sand.'},{q:'Water moves at v<sub>c</sub> = 3 mm/s in a bed with e = 0.4. How fast does it move in the pores?',o:['1.2 mm/s','3 mm/s','7.5 mm/s'],a:2,why:'v<sub>1</sub> = 3 ÷ 0.4 = 7.5 mm/s.'}]);
+
+// sensitivity of the Carman-Kozeny flow
+on(['sd','se'],()=>{const d=+$('sd').value,e=+$('se').value,r=B(d,e)/B(1,.4),m=Math.max(r,1),W=v=>v/m*250;$('sdO').textContent=f(d,2);$('seO').textContent=f(e,2);
+ $('sens').innerHTML=`${tx(16,30,'Starting bed','start')}<rect x="16" y="38" width="${W(1)}" height="28" fill="var(--rock)"/>${tx(22+W(1),58,'1 ×','start')}${tx(16,98,'Your bed','start')}<rect x="16" y="106" width="${Math.max(2,W(r))}" height="28" fill="var(--red)"/>${tx(22+W(r),126,f(r,2)+' ×','start')}`;
+ $('sM').textContent=Math.abs(r-1)<.005?'Try e = 0.45. Then try half the diameter.':`The flow is ${f(r,2)} times the flow of the starting bed.`;});
+
+// Table 4.1 beds of spheres: diameter mm, e, S, measured B
+$('tab').innerHTML=`<table><thead><tr><th>Sphere</th><th class="n">e</th><th class="n">Theory</th><th class="n">Measured</th></tr></thead><tbody>${[[.794,.393,7600,.62],[1.588,.405,3759,2.8],[3.175,.393,1895,9.4],[6.35,.405,948,49]].map(r=>{const b=r[1]**3/(5*r[2]**2*(1-r[1])**2)*1e9;return `<tr><td>${r[0]} mm</td><td class="n">${r[1]}</td><td class="n">${b<10?f(b,2):f(b,1)}</td><td class="n">${b<1?f(r[3],2):f(r[3],1)}</td></tr>`;}).join('')}</tbody></table>`;
+
+examples({
+1:{u:'Use metres. e has no units.',f:[['Porosity, e','',.983,.002],['Spheres for e = 0.40','',36000,400]],
+ k:[['Reactor','L = 1 m, diameter 0.2 m'],['Spheres','1000, each 0.01 m']],
+ s:[['Volume of the bed',`<span class="fr"><i>π</i><i>4</i></span> × 0.2² × 1 = <b>0.0314 m³</b>`],
+ ['Volume of the spheres',`1000 × <span class="fr"><i>π</i><i>6</i></span> × 0.01³ = <b>5.24 × 10⁻⁴ m³</b>`],
+ ['Find e',`e = <span class="fr"><i>0.0314 − 0.000524</i><i>0.0314</i></span> = <b>0.983</b>`],
+ ['Is this a packed bed?','No. Only 1.7% of the reactor is solid. The spheres cover the bottom, and the rest is empty.'],
+ ['How many spheres fill it?',`Solid volume = (1 − 0.40) × 0.0314 = 0.01885 m³<br>Number = <span class="fr"><i>0.01885</i><i>5.24 × 10⁻⁷</i></span> = <b>36 000 spheres</b>`],
+ ['Note about the slide','The slide shows 0.833. The set-up on the slide is right, but the result should be 0.983.']]},
+2:{u:'Change mm to m. Give B in 10⁻¹⁰ m² and v<sub>c</sub> in mm/s.',f:[['S','m²/m³',7557,60],['B','10⁻¹⁰ m²',5.77,.08],['v<sub>c</sub>','mm/s',2.31,.04],['Re<sub>1</sub>','',.5,.02]],
+ k:[['Spheres','D<sub>p</sub> = 7.94 × 10⁻⁴ m, e = 0.393'],['Bed','L = 0.5 m, ΔP = 2000 N/m²'],['Water','1000 kg/m³, 0.001 N·s/m²']],
+ s:[['Specific surface',`S = <span class="fr"><i>6</i><i>7.94 × 10⁻⁴</i></span> = <b>7557 m²/m³</b>`],
+ ['Permeability',`B = <span class="fr"><i>e³</i><i>5 S² (1 − e)²</i></span> = <span class="fr"><i>0.0607</i><i>5 × 7557² × 0.607²</i></span> = <b>5.77 × 10⁻¹⁰ m²</b><br>Measured: 6.2 × 10⁻¹⁰. The theory is only 7% low.`],
+ ['Velocity',`v<sub>c</sub> = B <span class="fr"><i>ΔP</i><i>μ L</i></span> = 5.77 × 10⁻¹⁰ × <span class="fr"><i>2000</i><i>0.001 × 0.5</i></span> = <b>2.31 × 10⁻³ m/s</b>`],
+ ['Check the flow',`Re<sub>1</sub> = <span class="fr"><i>0.00231 × 1000</i><i>7557 × 0.607 × 0.001</i></span> = <b>0.50</b><br>This is below 2, so the flow is streamline and the equation is valid ✓`]]},
+3:{u:'Give the velocity in mm/s.',f:[['Voidage, e','',.5,.005],['v<sub>c</sub>','mm/s',1.385,.02]],
+ k:[['Cell','25 mm diameter, 10 mm deep'],['Powder','7.61 g, 3100 kg/m³'],['Flow','0.68 cm³/s']],
+ s:[['Area and volume of the bed',`A = <span class="fr"><i>π</i><i>4</i></span> × 0.025² = <b>4.91 × 10⁻⁴ m²</b><br>V = 4.91 × 10⁻⁴ × 0.010 = 4.91 × 10⁻⁶ m³`],
+ ['Volume of the solid',`<span class="fr"><i>0.00761</i><i>3100</i></span> = 2.45 × 10⁻⁶ m³`],
+ ['Voidage',`e = 1 − <span class="fr"><i>2.45</i><i>4.91</i></span> = <b>0.50</b>`],
+ ['Superficial velocity',`v<sub>c</sub> = <span class="fr"><i>0.68 × 10⁻⁶</i><i>4.91 × 10⁻⁴</i></span> = <b>1.39 × 10⁻³ m/s</b>`]]},
+4:{u:'Give S in 10⁶ m²/m³, the surface per kg in m²/kg and the diameter in µm.',f:[['S','10⁶ m²/m³',1,.015],['Surface per kg','m²/kg',323,6],['Mean diameter','µm',6,.1]],
+ k:[['From Part A','e = 0.50, v<sub>c</sub> = 1.39 × 10⁻³ m/s'],['Bed','L = 0.010 m, ΔP = 2500 N/m²'],['Air','1.8 × 10⁻⁵ N·s/m²']],
+ s:[['Find S²',`S² = <span class="fr"><i>0.5³ × 2500</i><i>5 × 0.5² × 1.8 × 10⁻⁵ × 0.010 × 1.39 × 10⁻³</i></span> = <span class="fr"><i>312.5</i><i>3.12 × 10⁻¹⁰</i></span> = 1.0 × 10¹²`],
+ ['Find S','S = <b>1.0 × 10⁶ m²/m³</b>'],
+ ['Surface per kg',`<span class="fr"><i>1.0 × 10⁶</i><i>3100</i></span> = <b>323 m²/kg</b><br>One kilogram of this cement has more surface than a tennis court (about 260 m²).`],
+ ['Mean diameter',`d<sub>s</sub> = <span class="fr"><i>6</i><i>S</i></span> = <b>6 µm</b>. This is the Sauter mean diameter.`],
+ ['Check the flow',`Take air as 1.2 kg/m³. Re<sub>1</sub> = <span class="fr"><i>1.39 × 10⁻³ × 1.2</i><i>10⁶ × 0.5 × 1.8 × 10⁻⁵</i></span> = 0.0002. Streamline ✓`]]}});
+timer(14);
+quiz('chq',[{q:'The next sample has the same e and the same pressure drop, but the air flow is lower. What do you report?',o:['The cement is finer','The cement is coarser','The cement is heavier'],a:0,why:'A lower flow means a larger S. A larger S means smaller particles.'},{q:'A student reads e as 0.52, but the real value is 0.50. Is this a small mistake?',o:['Yes, S changes by less than 1%','No, S is about 10% too high'],a:1,why:'S follows √[e³/(1 − e)²]. With 0.52 it is about 10% higher.'},{q:'Why do we blow air, and not count particles under a microscope?',o:['Air gives the size of each particle','Air is fast, and it gives the mean surface of the whole sample','Air makes the particles smaller'],a:1,why:'It takes minutes. But it gives only a mean, not the size distribution.'}]);
+quiz('exq',[{q:'1. A bed has e = 0.4. What part of its volume is solid?',o:['0.4','0.6','0.16'],a:1,why:'The solid part is 1 − e.'},{q:'2. Which velocity goes in Darcy’s law?',o:['Velocity in the pores','Superficial velocity','Terminal velocity'],a:1,why:'It is the flow divided by the whole area of the empty pipe.'},{q:'3. The particles become 2 times smaller. The voidage and pressure drop stay the same. The flow becomes…',o:['2 times smaller','4 times smaller','8 times smaller'],a:1,why:'The flow depends on D<sub>p</sub>².'},{q:'4. When is the Carman–Kozeny equation valid?',o:['When Re<sub>1</sub> is below about 2','When Re<sub>1</sub> is above 100','Always'],a:0,why:'It comes from streamline flow in tubes.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--soft)}.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.rt{display:inline-flex;align-items:center;vertical-align:middle}.rt::before{content:"√";font-size:1.7em;line-height:1;font-weight:400}.rt>span{border-top:2px solid currentColor;padding:2px 2px 0}
+sub{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:22px 0 0;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:17px}.fr{margin:0 2px}}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-5.html">Lecture 5</a><a href="lecture-7.html">Lecture 7</a><a href="../index.html#homework">Homework</a></nav>
+<style>
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}header.top p{color:#fff}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+</style>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 6 · Chapter 3</p>
+<h1>When Stokes’ law is not enough</h1>
+<p>Terminal velocity in every flow regime, and what happens when the particle is not a ball (Coulson &amp; Richardson §3.3.3 and §3.4).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 1</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">Lecture 5 covered the drag force and Stokes’ law. Today we use them for any size, and then for any shape.</p>
+</div></section>
+
+<style>
+.cmp{display:grid;gap:10px;margin:14px 0 0}.cmp div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;font-weight:700}.cmp i{display:block;font-style:normal;color:#fff;background:var(--red);border-radius:8px;padding:9px 12px;white-space:nowrap}.cmp i.o{background:#1d6b45}
+</style>
+<style>
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.ans input{width:120px;display:block;margin-top:4px}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{margin:0;width:104px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp p b{white-space:nowrap}.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band" id="fall"><div class="wrap">
+<span class="tag">3–11 min · Your homework, Problem 3.2</span>
+<h2>Stokes’ law gave a wrong answer</h2>
+<div class="bridge" style="margin:0 0 22px"><p><b>Textbook Problem 3.2.</b> A steel ball of 2 mm and 7870 kg/m³ falls in an oil of 900 kg/m³ and 50 mN s/m². You used Stokes’ law, then checked Re. Can you trust the answer?</p></div>
+<div class="grid2">
+<div class="card"><h3>What you calculated at home</h3>
+<ol class="stp"><li><h4>Use Stokes’ law</h4><p>u<sub>t</sub> = <span class="fr"><i>9.81 × 0.002² × 6970</i><i>18 × 0.050</i></span> = <b>0.304 m/s</b></p></li><li><h4>Check Re</h4><p>Re = <span class="fr"><i>0.002 × 0.304 × 900</i><i>0.050</i></span> = <b>10.9</b></p></li><li><h4>Decide</h4><p>Stokes’ law needs Re below 1. So <b>we cannot trust 0.304 m/s</b>.</p></li></ol>
+<div class="cmp"><div>Stokes<i style="width:100%">0.30 m/s</i></div><div>Better<i class="o" style="width:62%">0.19 m/s</i></div></div>
+<p class="note" style="margin:10px 0 0">Stokes’ law is about 60% too high here. At Re = 11 the real drag is larger than Stokes’ law says. You will find 0.19 m/s yourself with the table today.</p></div>
+<div class="card"><h3>Keep the balance, change the drag</h3>
+<p>From Lecture 5, at terminal velocity:</p>
+<div class="eqn">weight − buoyancy − drag = 0</div>
+<p>This is true in <b>every</b> region. Now use the general drag formula, with C<sub>D</sub>, for a ball:</p>
+<div class="eqn">u<sub>t</sub> = <span class="rt"><span><span class="fr"><i>4 g D<sub>p</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>)</i><i>3 C<sub>D</sub> ρ<sub>f</sub></i></span></span></span></div>
+<table><thead><tr><th>Region</th><th>C<sub>D</sub></th></tr></thead><tbody><tr><td>Stokes</td><td>24/Re</td></tr><tr><td>Intermediate</td><td>read the chart</td></tr><tr><td>Newton</td><td>0.44</td></tr></tbody></table></div>
+</div>
+<div class="bridge"><p><b>Here is the problem.</b> To find u<sub>t</sub> we need C<sub>D</sub>. C<sub>D</sub> depends on Re. And Re = D<sub>p</sub> u<sub>t</sub> ρ<sub>f</sub> / μ needs u<sub>t</sub>. We go in a circle! Today you learn three ways out.</p></div>
+<div class="card gap"><h3>Quick check</h3><div id="fq"></div></div>
+</div></section>
+
+<style>
+.reg{display:grid;grid-template-columns:1fr 1.5fr 1fr;border-radius:10px;overflow:hidden;font-weight:700;text-align:center;font-size:14px}.reg span{padding:10px 4px;background:var(--rock)}.reg span.on{background:var(--red);color:#fff}
+.rw{position:relative;margin-top:12px;padding-top:20px}.rw u{position:absolute;top:2px;margin-left:-9px;border:9px solid transparent;border-top:14px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{padding:6px 14px}
+</style>
+<section class="band alt" id="regime"><div class="wrap">
+<span class="tag">11–20 min · Way out 1: the number K</span>
+<h2>K tells you which formula to use</h2>
+<p class="lede">K has no velocity inside it. So we can calculate it first, before we know u<sub>t</sub>.</p>
+<div class="grid2">
+<div class="card"><h3>The rule</h3><div class="eqn">K = D<sub>p</sub> <span style="font-size:1.5em;font-weight:400;vertical-align:middle">[</span><span class="fr"><i>g ρ<sub>f</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>)</i><i>μ²</i></span><span style="font-size:1.5em;font-weight:400;vertical-align:middle">]</span><sup style="font-size:.7em">1/3</sup></div>
+<table><thead><tr><th>K</th><th>Region</th><th>Do this</th></tr></thead><tbody>
+<tr><td><b>below 2.6</b></td><td>Stokes<br><span class="note">Re below 1</span></td><td>u<sub>t</sub> = <span class="fr"><i>g D<sub>p</sub>² (ρ<sub>p</sub> − ρ<sub>f</sub>)</i><i>18 μ</i></span></td></tr>
+<tr><td><b>2.6 to 68.9</b></td><td>Intermediate<br><span class="note">Re 1 to 1000</span></td><td>Chart or table, next two sections</td></tr>
+<tr><td><b>68.9 to 2360</b></td><td>Newton<br><span class="note">Re 1000 to 200,000</span></td><td>u<sub>t</sub> = 1.75 <span class="rt"><span><span class="fr"><i>g D<sub>p</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>)</i><i>ρ<sub>f</sub></i></span></span></span></td></tr></tbody></table>
+<p class="note" style="margin:12px 0 0">The textbook is stricter. It stops Stokes’ law at Re = 0.2. At Re = 1, Stokes’ law gives a speed more than 10% too high.</p></div>
+<div class="card"><h3>Change the particle and watch K</h3>
+<div class="chips" id="kp"></div>
+<label for="kf">Fluid</label> <select id="kf"><option value="a">Air at 38 °C</option><option value="w">Water at 20 °C</option></select>
+<div style="height:12px"></div>
+<label for="ks">Diameter: <span id="ksO"></span></label><input type="range" id="ks" min="0.7" max="4.3" step="0.01" value="1.3">
+<label for="kr">Particle density: <span id="krO"></span> kg/m³</label><input type="range" id="kr" min="1100" max="8000" step="50" value="2650">
+<div class="rw"><div class="reg" id="reg"><span>Stokes</span><span>Intermediate</span><span>Newton</span></div><u id="ku"></u></div>
+<div class="outs" id="kO"></div><p class="msg" id="kM" aria-live="polite"></p></div>
+</div>
+<div class="card gap"><h3>Slide Examples 1 and 4: µm or mm? One letter changes everything</h3>
+<p>You solved the 20 µm drop in Lecture 5. Now make it 20 mm. Oil drops of <b>900 kg/m³</b> fall in air at 311 K (ρ<sub>f</sub> = <b>1.137 kg/m³</b>, μ = <b>1.90 × 10⁻⁵ Pa·s</b>). Treat each drop as a solid ball.</p>
+<div class="scroll"><table><thead><tr><th></th><th>20 µm drop (mist)</th><th>20 mm drop (very large)</th></tr></thead><tbody>
+<tr><td><b>D<sub>p</sub> in metres</b></td><td>0.000020</td><td>0.020</td></tr>
+<tr><td><b>K</b></td><td>0.60</td><td>about 600</td></tr>
+<tr><td><b>Region</b></td><td>Stokes</td><td>Newton</td></tr>
+<tr><td><b>Working</b></td><td>9.81 × (2 × 10⁻⁵)² × 898.9 ÷ (18 × 1.90 × 10⁻⁵)</td><td>1.75 × √(9.81 × 0.020 × 898.9 ÷ 1.137)</td></tr>
+<tr><td><b>u<sub>t</sub></b></td><td><b>0.0103 m/s</b>, 1 cm each second</td><td><b>21.8 m/s</b>, about 78 km/h</td></tr></tbody></table></div>
+<p class="note" style="margin:12px 0 0">1000 times bigger, about 2100 times faster. A real 20 mm drop would break into small drops before it got this fast.</p></div>
+<div class="card gap"><h3>Quick check</h3><div id="kq"></div></div>
+</div></section>
+
+<section class="band" id="guess"><div class="wrap">
+<span class="tag">20–34 min · Way out 2: guess and check</span>
+<h2>Guess Re, then check your guess</h2>
+<p class="lede">In the intermediate region there is no simple formula for u<sub>t</sub>. So we guess, calculate, and guess better.</p>
+<div class="grid2">
+<div class="card"><h3>Four steps</h3><ol class="stp"><li><h4>Guess Re</h4><p>Any number from 1 to 1000. Try 10.</p></li><li><h4>Read C<sub>D</sub> from the chart</h4><p>Go up from Re to the curve, then left to C<sub>D</sub>.</p></li><li><h4>Calculate u<sub>t</sub></h4><p>u<sub>t</sub> = <span class="rt"><span><span class="fr"><i>4 g D<sub>p</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>)</i><i>3 C<sub>D</sub> ρ<sub>f</sub></i></span></span></span></p></li><li><h4>Calculate Re with this u<sub>t</sub></h4><p>Is it close to your guess? <b>Yes:</b> stop. <b>No:</b> use the new Re as your next guess.</p></li></ol></div>
+<div class="card"><h3>Try it with the coffee grain</h3>
+<svg class="fig" id="cd" viewBox="0 0 440 330" role="img" aria-label="Chart of drag coefficient against Reynolds number for a ball, with the guess marked"></svg>
+<label for="gr">Your guess, Re = <span id="grO"></span></label><input type="range" id="gr" min="0" max="3" step="0.01" value="1">
+<div class="outs" id="grOut"></div><p class="msg" id="grM" aria-live="polite"></p>
+<div class="row"><button id="grN">Use the new Re as my next guess</button><button class="ghost" id="grL">Show the line</button></div>
+<p class="note" id="grT" style="margin:10px 0 0">The curve is drawn from textbook Table 3.4.</p></div>
+</div>
+<div class="grid2 gap">
+<div class="card"><h3>Slide Example 2: solved</h3><p>Coffee grains of <b>400 µm</b> and <b>1030 kg/m³</b> fall from a dryer in air at <b>422 K</b> (ρ<sub>f</sub> = <b>0.838 kg/m³</b>, μ = <b>2.37 × 10⁻⁵ Pa·s</b>). Find u<sub>t</sub> and the distance of fall in 5 s.</p>
+<ol class="stp"><li><h4>Find K</h4><p>K = 0.0004 × [9.81 × 0.838 × 1029 ÷ (2.37 × 10⁻⁵)²]<sup>1/3</sup> = <b>9.88</b><br>Between 2.6 and 68.9, so <b>intermediate</b>.</p></li>
+<li><h4>First guess: Re = 10</h4><p>The chart gives C<sub>D</sub> ≈ 5.<br>u<sub>t</sub> = <span class="rt"><span><span class="fr"><i>4 × 9.81 × 0.0004 × 1029</i><i>3 × 5 × 0.838</i></span></span></span> = <b>1.134 m/s</b><br>Re = <span class="fr"><i>0.0004 × 1.134 × 0.838</i><i>2.37 × 10⁻⁵</i></span> = <b>16</b>. Not 10. Try again.</p></li>
+<li><h4>Second guess: Re = 20</h4><p>The chart gives C<sub>D</sub> ≈ 3.<br>u<sub>t</sub> = <b>1.46 m/s</b>, and Re = <b>20.7</b>. Close to 20, so stop.</p></li>
+<li><h4>Distance in 5 s</h4><p>1.46 × 5 = <b>7.3 m</b>. The grain speeds up in less than 1 second, so we ignore that part.</p></li></ol></div>
+<div><div class="card"><h3>How good is a chart reading?</h3><p>The chart steps are 1, 10, 100. It is hard to read C<sub>D</sub> by eye. Different readings give:</p>
+<table><thead><tr><th>Method</th><th>u<sub>t</sub></th></tr></thead><tbody><tr><td>Line on the chart, read by eye</td><td>1.41 m/s</td></tr><tr><td>Guess and check, read by eye</td><td>1.46 m/s</td></tr><tr><td>Table 3.4, next section</td><td><b>1.59 m/s</b></td></tr></tbody></table>
+<p style="margin:12px 0 0">All are acceptable for hand work. In an exam, <b>write the C<sub>D</sub> you read</b>.</p></div>
+<div class="card gap"><h3>Why does the line work?</h3><p>Put u<sub>t</sub> into the drag equation and the velocity disappears:</p><div class="eqn">C<sub>D</sub> Re² = <span class="fr"><i>4 D<sub>p</sub>³ ρ<sub>f</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>) g</i><i>3 μ²</i></span></div><p>For the coffee grain this is <b>1285</b>. So every possible answer is on the line C<sub>D</sub> = 1285 ÷ Re². The real answer is where the line <b>crosses</b> the curve.</p><p style="margin:0">Tap <b>Show the line</b> on the chart to see it.</p></div></div>
+</div>
+</div></section>
+
+<style>
+.t34{min-width:500px;font-size:13px;font-variant-numeric:tabular-nums}.t34 td,.t34 th{text-align:right;padding:8px 3px}.t34 td:first-child{font-weight:700;background:var(--pink)}.t34 td.hit{background:var(--red);color:#fff;font-weight:700}
+</style>
+<section class="band alt" id="table"><div class="wrap">
+<span class="tag">34–45 min · Way out 3: the table</span>
+<h2>No guessing: calculate X, read Re</h2>
+<p class="lede">The same idea as the line, but with a table in place of the chart. It is faster and more exact.</p>
+<div class="grid2">
+<div class="card"><h3>Four steps</h3><ol class="stp"><li><h4>Calculate X</h4><p>X = <span class="fr"><i>2 D<sub>p</sub>³ ρ<sub>f</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>) g</i><i>3 μ²</i></span></p></li><li><h4>Take log X</h4><p>Use log base 10.</p></li><li><h4>Read log Re from the table</h4><p>Then Re = 10<sup>log Re</sup>.</p></li><li><h4>Calculate the velocity</h4><p>u<sub>t</sub> = <span class="fr"><i>Re μ</i><i>ρ<sub>f</sub> D<sub>p</sub></i></span></p></li></ol>
+<div class="word"><b>X in your textbook</b> is written (R′/ρu²)Re². It is half of C<sub>D</sub>Re². If you already have K, then X = ⅔ K³.</div></div>
+<div class="card"><h3>Table 3.4: find log Re</h3><label for="lx">Type log X</label> <span class="in" style="display:inline-flex;gap:8px"><input id="lx" inputmode="decimal" value="3.99" style="width:100px" autocomplete="off"></span>
+<p class="msg" id="lxM" aria-live="polite"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3.4"><table class="t34" id="t34"></table></div>
+<p class="note" style="margin:10px 0 0">How to read: for log X = 3.9, take row 3 and column 0.9. Textbook Table 3.4, rows 1 to 5, with negative values written in the normal way. The book prints 0.008 for log X = 1.2. The numbers beside it show this should be 0.058.</p></div>
+</div>
+<div class="grid2 gap">
+<div class="card"><h3>Slide Example 8: solved</h3><p>A glass ball of <b>1 mm</b> and <b>2500 kg/m³</b> falls in water (1000 kg/m³, 0.001 Pa·s). Find u<sub>t</sub>.</p>
+<ol class="stp"><li><h4>Calculate X</h4><p>X = <span class="fr"><i>2 × 0.001³ × 1000 × 1500 × 9.81</i><i>3 × 0.001²</i></span> = <b>9810</b></p></li><li><h4>Take the log</h4><p>log 9810 = <b>3.992</b></p></li><li><h4>Read the table</h4><p>3.9 gives 2.106 and 4.0 gives 2.171.<br>For 3.992: 2.106 + 0.92 × 0.065 = <b>2.166</b><br>Re = 10<sup>2.166</sup> = <b>146</b></p></li><li><h4>Calculate the velocity</h4><p>u<sub>t</sub> = <span class="fr"><i>146 × 0.001</i><i>1000 × 0.001</i></span> = <b>0.146 m/s</b></p></li></ol><p class="note" style="margin:10px 0 0">The slide reads 2.16 and gets 0.145 m/s. Both are correct.</p></div>
+<div class="card"><h3>Problem 3.2: now finish it</h3><p>The steel ball from the start of the lecture: <b>2 mm</b> and <b>7870 kg/m³</b>, in oil of <b>900 kg/m³</b> and <b>50 mN s/m²</b>. Find the correct terminal velocity.</p><div data-ex="5"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="shape"><div class="wrap">
+<span class="tag">45–57 min · When it is not a ball</span>
+<h2>Same weight, different shape, different speed</h2>
+<div class="bridge" style="margin:0 0 22px"><p><b>Try it now.</b> Take two equal sheets of paper. Crush one into a ball and keep the other flat. Drop them together. The weight is the same. Why does the flat one lose?</p></div>
+<div class="grid2">
+<div class="card"><h3>It also depends on how it falls</h3><svg class="fig" viewBox="0 0 380 190" role="img" aria-label="A plate falls on its edge when Re is low and flat when Re is high" id="ori"></svg>
+<ul class="l" style="margin-top:12px"><li><b>Low Re (slow, thick fluid):</b> the long side stays nearly parallel to the motion.</li><li><b>High Re (Newton region):</b> it falls <b>flat</b>, with its largest face to the fluid. The drag is high.</li><li><b>In between:</b> it can turn, rock and spiral, like a falling leaf.</li></ul></div>
+<div class="card"><h3>Two numbers describe the shape</h3>
+<table><tbody><tr><td><b>d<sub>p</sub></b></td><td>Look from above. Find the circle with the <b>same area</b>.<br>A = π d<sub>p</sub>² / 4</td></tr><tr><td><b>k′</b></td><td>How thick it is:<br><span class="eqn" style="font-size:19px">k′ = <span class="fr"><i>volume</i><i>d<sub>p</sub>³</i></span></span></td></tr></tbody></table>
+<table style="margin-top:14px"><thead><tr><th>Shape</th><th>k′</th></tr></thead><tbody><tr><td>Ball</td><td>π/6 = 0.52</td></tr><tr><td>Rounded grain</td><td>about 0.5</td></tr><tr><td>Grain with sharp corners</td><td>about 0.4</td></tr><tr><td>Plate 4 mm thick, d<sub>p</sub> = 31 mm</td><td>0.10</td></tr></tbody></table><p class="note" style="margin:10px 0 0">A small k′ means a thin, flat particle.</p></div>
+</div>
+<div class="card gap"><h3>Flatten a stone chip</h3><div class="grid2"><div><svg class="fig" id="flat" viewBox="0 0 380 200" role="img" aria-label="A ball and a plate of the same volume, with their speeds"></svg><label for="fl">Make it flatter. k′ = <span id="flO"></span></label><input type="range" id="fl" min="0.1" max="0.4" step="0.01" value="0.4"></div>
+<div><p>Both have the same volume, <b>20 mm³</b>, so the same weight. They fall in water.</p><div class="outs" id="flOut"></div><p class="msg" id="flM" aria-live="polite"></p><p class="note">Made-up example for teaching: a round plate, 2650 kg/m³, with textbook Tables 3.4 and 3.7.</p></div></div></div>
+<div class="grid2 gap">
+<div class="card"><h3>What changes in the method?</h3><ol class="stp"><li><h4>Use d<sub>p</sub> and k′ in X</h4><p>X = <span class="fr"><i>4 k′</i><i>π</i></span> × <span class="fr"><i>d<sub>p</sub>³ ρ<sub>f</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>) g</i><i>μ²</i></span></p></li><li><h4>Read log Re from Table 3.4</h4><p>The same table as for a ball.</p></li><li><h4>Add the shape correction</h4><p>Read it from Table 3.7. Keep the minus sign.</p></li><li><h4>Finish with d<sub>p</sub></h4><p>u<sub>t</sub> = <span class="fr"><i>Re μ</i><i>ρ<sub>f</sub> d<sub>p</sub></i></span></p></li></ol><div class="word"><b>Check:</b> for a ball, k′ = π/6, and 4k′/π becomes ⅔. It is the same X as before.</div></div>
+<div class="card"><h3>Table 3.7: correction to log Re</h3><div class="scroll"><table id="t37"></table></div><p class="note" style="margin:10px 0 0">Textbook Table 3.7, rows 3 to 6. The method is approximate, because two different shapes can have the same k′.</p></div>
+</div>
+<div class="card gap"><h3>Slide Example 12: solved</h3><p>A silica plate has an area of <b>750 mm²</b> and a thickness of <b>4 mm</b>. It settles in oil. Silica is <b>2500 kg/m³</b>. The oil is <b>750 kg/m³</b> and <b>20 mN s/m²</b>. Find u<sub>t</sub>.</p>
+<div class="grid2"><ol class="stp"><li><h4>Find d<sub>p</sub></h4><p>A = 750 mm² = 7.5 × 10⁻⁴ m²<br>d<sub>p</sub> = √(4 × 7.5 × 10⁻⁴ ÷ π) = <b>0.0309 m</b></p></li><li><h4>Find k′</h4><p>Volume = 7.5 × 10⁻⁴ × 0.004 = 3.0 × 10⁻⁶ m³<br>k′ = <span class="fr"><i>3.0 × 10⁻⁶</i><i>0.0309³</i></span> = <b>0.10</b></p></li><li><h4>Find log X</h4><p>X = <b>1.23 × 10⁵</b>, so log X = <b>5.09</b></p></li></ol>
+<ol class="stp" style="counter-reset:s 3"><li><h4>Read Table 3.4</h4><p>5.0 gives 2.783 and 5.1 gives 2.841.<br>For 5.09: <b>2.835</b></p></li><li><h4>Read Table 3.7, column k′ = 0.1</h4><p>5.0 gives −0.186 and 5.5 gives −0.224.<br>For 5.09: <b>−0.193</b></p></li><li><h4>Correct, then finish</h4><p>log Re = 2.835 − 0.193 = 2.642, so Re = <b>439</b><br>u<sub>t</sub> = <span class="fr"><i>439 × 0.020</i><i>750 × 0.0309</i></span> = <b>0.38 m/s</b></p></li></ol></div></div>
+<div class="card gap"><h3>Quick check</h3><div id="pq"></div></div>
+</div></section>
+
+<style>#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}</style>
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">57–70 min · Group challenge</span>
+<h2>Plate or ball: which lands first?</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer">13:00</div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="bridge" style="margin:0 0 22px"><p>Your factory drops silica pieces into a tank of oil. The oil is <b>900 kg/m³</b> and <b>40 mN s/m²</b>. Silica is <b>4000 kg/m³</b>. Half of each team does Part A. The other half does Part B.</p></div>
+<div class="grid2">
+<div class="card"><h3>Part A · Slide Example 13: the plate</h3><p>The plate has an area of <b>1200 mm²</b> and a thickness of <b>15 mm</b>.</p><div data-ex="2"></div></div>
+<div class="card"><h3>Part B: the ball</h3><p>The same piece of silica, but shaped into a ball. Its volume is 1200 × 15 = <b>18,000 mm³</b>. For a ball, V = πD³/6.</p><div data-ex="3"></div></div>
+</div>
+<div class="card gap"><h3>Part C: compare as a team</h3><div id="cq"></div></div>
+</div></section>
+
+<style>
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+</style>
+<section class="band" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol style="padding-left:20px;margin:0"><li style="margin-bottom:10px"><b>Slide Exercise 2.</b> Find the terminal velocity of a steel ball of 3 mm diameter and density 6570 kg/m³ in an oil of density 950 kg/m³ and viscosity 24 mN s/m². State the region first.</li><li><b>Slide Exercise 3.</b> What is the mass of a ball of density 7500 kg/m³ if its terminal velocity in a large deep tank of water is 0.6 m/s? Read “Speed known, size unknown” below first. You need Table 3.5 in your textbook.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 7</h3><p>How long does a particle take to reach its terminal velocity? And how do we make it settle faster? We spin it.</p></div></div>
+</div></section>
+
+<section class="band alt" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>For your homework and practice</h2>
+<div class="grid2">
+<div class="card"><h3>Speed known, size unknown</h3><p>Now D<sub>p</sub> is the unknown, so we need a group with no D<sub>p</sub> in it. Call it Y:</p><div class="eqn">Y = <span class="fr"><i>2 μ g (ρ<sub>p</sub> − ρ<sub>f</sub>)</i><i>3 ρ<sub>f</sub>² u<sub>t</sub>³</i></span></div><p>Take log Y, read log Re from <b>Table 3.5</b>, then D<sub>p</sub> = Re μ / (ρ<sub>f</sub> u<sub>t</sub>).</p>
+<h3 style="margin-top:18px">Slide Example 6: solved</h3><p>A ball of <b>2500 kg/m³</b> falls at <b>0.20 m/s</b> in a fluid of <b>850 kg/m³</b> and <b>0.005 Pa·s</b>. Find its diameter and mass.</p>
+<ol class="stp"><li><h4>Calculate Y</h4><p>Y = <span class="fr"><i>2 × 0.005 × 9.81 × 1650</i><i>3 × 850² × 0.20³</i></span> = <b>0.00933</b></p></li><li><h4>Take the log</h4><p>log Y = <b>−2.03</b></p></li><li><h4>Read Table 3.5</h4><p>−2.1 gives 1.894 and −2.0 gives 1.829.<br>For −2.03: 1.849, so Re = <b>70.6</b></p></li><li><h4>Find the diameter</h4><p>D<sub>p</sub> = <span class="fr"><i>70.6 × 0.005</i><i>850 × 0.20</i></span> = 0.00208 m = <b>2.08 mm</b></p></li><li><h4>Find the mass</h4><p>V = π × 0.00208³ ÷ 6 = 4.7 × 10⁻⁹ m³<br>m = 4.7 × 10⁻⁹ × 2500 = 1.2 × 10⁻⁵ kg = <b>about 12 mg</b></p></li></ol>
+<div class="word"><b>Reading the book’s minus signs:</b> 3̄.9 means −3 + 0.9 = −2.1. Only the 3 is negative.</div></div>
+<div><div class="card"><h3>Slide Example 3: practise</h3><p>Limestone grains pass 80 mesh (0.175 mm) and stay on 100 mesh (0.147 mm). Their density is <b>2800 kg/m³</b>. They fall in water at 30 °C (<b>995.7 kg/m³</b>, <b>0.801 × 10⁻³ Pa·s</b>). Treat them as balls. Find K and u<sub>t</sub>.</p><div data-ex="4"></div></div>
+<div class="card gap"><h3>Textbook Example 3.1: practise</h3><p>A steel ball of <b>0.40 mm</b> settles in oil of density <b>820 kg/m³</b> and viscosity <b>10 mN s/m²</b>. The density of steel is <b>7870 kg/m³</b>. Find its terminal velocity.</p><div data-ex="1"></div></div>
+<div class="card gap"><h3>When is our answer wrong?</h3><ul class="l"><li><b>Many particles:</b> they slow each other down. This is hindered settling, in Lecture 13.</li><li><b>A narrow tube:</b> the wall slows the particle. In the Stokes region, if D<sub>p</sub> is 1% of the tube diameter, the speed drops by about 2%.</li><li><b>Very fine particles:</b> in a gas they slip between the molecules and fall faster.</li><li><b>Drops and bubbles:</b> they can change shape.</li></ul><p class="note" style="margin:12px 0 0">Coulson &amp; Richardson §3.3.5, 3.3.6 and 3.5.</p></div></div>
+</div>
+</div></section>
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const plan=[['0–3','Learning objectives','objectives'],['3–11','Stokes gave a wrong answer · Problem 3.2','fall'],['11–20','The number K · Examples 1 and 4','regime'],['20–34','Guess and check · Example 2','guess'],['34–45','The table · Example 8, Problem 3.2','table'],['45–57','Not a ball · Example 12','shape'],['57–70','Group challenge · Example 13','challenge'],['70–75','Exit ticket','exit']];
+$('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+$('nav').innerHTML=[['objectives','Objectives'],['fall','Homework'],['regime','K'],['guess','Guess and check'],['table','Table'],['shape','Shape'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']].map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+const objs=[['Explain why Stokes’ law gives a wrong velocity when Re is above 1.','fall','Problem 3.2'],['Use K to choose Stokes, intermediate or Newton.','regime','Examples 1 and 4'],['Find the terminal velocity by guess and check with the C<sub>D</sub> chart.','guess','Example 2'],['Find the terminal velocity without guessing, with Table 3.4.','table','Example 8 and Problem 3.2'],['Explain how shape and direction change the speed.','shape','When it is not a ball'],['Calculate the terminal velocity of a plate.','shape','Examples 12 and 13']];
+$('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+$('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+$('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===6?'All 6 ticked. Well done.':`${n} of 6 ticked. Review the rest before the next lecture.`;});
+
+function quiz(el,qs){el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(el.id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+
+// textbook Table 3.4 (rows 1-5; 0.008 at 1.2 corrected to 0.058) and Table 3.7
+const T34=[[-.126,-.033,.058,.148,.236,.324,.410,.495,.577,.659],[.738,.817,.895,.972,1.048,1.124,1.199,1.273,1.346,1.419],[1.491,1.562,1.632,1.702,1.771,1.839,1.907,1.974,2.040,2.106],[2.171,2.236,2.300,2.363,2.425,2.487,2.548,2.608,2.667,2.725],[2.783,2.841,2.899,2.956,3.013,3.070,3.127,3.183,3.239,3.295]],TT=T34.flat();
+const T37=[[3,-.038,-.032,-.022,.025],[3.5,-.051,-.052,-.056,-.040],[4,-.068,-.074,-.089,-.098],[4.5,-.083,-.093,-.114,-.146],[5,-.097,-.110,-.135,-.186],[5.5,-.109,-.125,-.154,-.224],[6,-.120,-.134,-.172,-.255]];
+const lre=l=>{const p=(l-1)*10,i=Math.max(0,Math.min(48,Math.floor(p+1e-9)));return TT[i]+(p-i)*(TT[i+1]-TT[i]);};
+const corr=(l,k)=>{const i=Math.max(0,Math.min(5,Math.floor((l-3)*2))),t=(l-3)*2-i,j=Math.max(0,Math.min(2,Math.floor((.4-k)*10+1e-9))),s=(.4-k)*10-j,h=r=>r[j+1]+s*(r[j+2]-r[j+1]);return h(T37[i])*(1-t)+h(T37[i+1])*t;};
+const cdOf=lr=>{if(lr<=TT[0])return 24/10**lr*(1+.15*10**(lr*.687));if(lr>=TT[49])return .43;let i=0;while(TT[i+1]<lr)i++;const l=1+i/10+(lr-TT[i])/(TT[i+1]-TT[i])/10;return 2*10**(l-2*lr);};
+const ink='fill="var(--ink)"',red='fill="var(--red)"',rk='fill="var(--rock)" stroke="var(--ink)" stroke-width="2.5"';
+const tx=(x,y,t,a='middle',w=600,c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,Arial" font-size="15" font-weight="${w}" fill="${c}">${t}</text>`;
+
+const G=9.81;
+quiz($('fq'),[{q:'You use Stokes’ law and get Re = 0.3. Can you keep the answer?',o:['Yes','No'],a:0,why:'0.3 is below 1. The textbook is stricter and asks for 0.2.'},{q:'A particle has Re = 50. You use Stokes’ law by mistake. Your velocity is…',o:['too high','too low','correct'],a:0,why:'The real drag is larger than Stokes’ law says, so the particle is slower.'},{q:'A skydiver opens the parachute. The weight is the same, but the area is much larger. The terminal velocity…',o:['goes up','goes down','does not change'],a:1,why:'More area gives more drag. The forces balance at a lower speed.'}]);
+
+// regime finder
+const FL={a:[1.137,1.9e-5],w:[1000,.001]},pre=[['Dust, 20 µm','a',20,2650],['Oil mist, 20 µm (Ex. 1)','a',20,900],['Sand in water, 0.5 mm','w',500,2650],['Pebble in water, 10 mm','w',10000,2650]];
+$('kr').min=850;$('kp').innerHTML=pre.map((p,i)=>`<button class="ghost" data-i="${i}">${p[0]}</button>`).join('');
+$('kp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=pre[b.dataset.i];$('kf').value=p[1];$('ks').value=Math.log10(p[2]);$('kr').value=p[3];kk();});
+function kk(){const d=10**+$('ks').value,[rf,mu]=FL[$('kf').value],rp=+$('kr').value,D=d*1e-6;$('ksO').textContent=d<999.5?f(d,0)+' µm':f(d/1000,1)+' mm';$('krO').textContent=rp;
+ if(rp<=rf){$('kO').innerHTML='';$('kM').textContent='Lighter than the fluid. It rises or floats.';$('ku').style.display='none';[...$('reg').children].forEach(s=>s.className='');return;}
+ const K=D*(G*rf*(rp-rf)/mu**2)**(1/3),i=K<2.6?0:K<68.9?1:2,u=i===0?G*D*D*(rp-rf)/18/mu:i===2?1.75*Math.sqrt(G*D*(rp-rf)/rf):10**lre(Math.log10(2/3*K**3))*mu/rf/D;
+ [...$('reg').children].forEach((s,j)=>s.className=j===i?'on':'');const l=Math.log10(K),a=Math.log10(2.6),b=Math.log10(68.9);$('ku').style.display='';$('ku').style.left=(i===0?Math.max(2,(l+1)/(a+1)*28.57):i===1?28.57+(l-a)/(b-a)*42.86:Math.min(98,71.43+(l-b)/(3.373-b)*28.57))+'%';
+ $('kO').innerHTML=`<div class="key"><b>${K<10?f(K,2):f(K,0)}</b><span>K</span></div><div><b>${u<.01?f(u*1000,u<.001?3:1)+' mm/s':u<1?f(u*100,1)+' cm/s':f(u,1)+' m/s'}</b><span>Terminal velocity</span></div><div><b>${f(1/u<90?1/u:1/u/60,1)} ${1/u<90?'s':'min'}</b><span>To fall 1 m</span></div>`;
+ $('kM').textContent=K>2360?'K is above 2360. These formulas stop here.':['Use Stokes’ law.','No simple formula. Use the chart or the table.','Use Newton’s law.'][i];}
+['ks','kr','kf'].forEach(i=>$(i).addEventListener('input',kk));$('kf').addEventListener('change',kk);kk();
+quiz($('kq'),[{q:'K = 1.5. What do you do?',o:['Use Stokes’ law','Guess and check','Use Newton’s law'],a:0,why:'1.5 is below 2.6.'},{q:'In the Stokes region, the diameter becomes 2 times bigger. The velocity becomes…',o:['2 times bigger','4 times bigger','8 times bigger'],a:1,why:'u<sub>t</sub> depends on D<sub>p</sub>², and 2² = 4.'},{q:'In the Newton region, the diameter becomes 4 times bigger. The velocity becomes…',o:['2 times bigger','4 times bigger','16 times bigger'],a:0,why:'u<sub>t</sub> depends on √D<sub>p</sub>, and √4 = 2.'}]);
+
+// CD chart, coffee grain
+const M=1285.34,cx=l=>58+(l+1)*61,cy=l=>18+(3-l)*66,sup=n=>({'-1':'0.1',0:'1',1:'10',2:'100',3:'1000',4:'10⁴',5:'10⁵'})[n];let line=false,tries=1;
+const curve=Array.from({length:121},(_,i)=>{const l=-1+i/20;return `${cx(l).toFixed(1)} ${cy(Math.log10(cdOf(l))).toFixed(1)}`;}).join('L');
+function chart(){const l=+$('gr').value,C=cdOf(l),Re=10**l,u=Math.sqrt(4*G*4e-4*(1030-.838)/(3*C*.838)),R2=4e-4*u*.838/2.37e-5,off=Math.abs(R2-Re)/Re,X=cx(l),Y=cy(Math.log10(C));$('grO').textContent=Re<10?f(Re,1):f(Re,0);
+ let s='';for(let i=-1;i<=5;i++)s+=`<path d="M${cx(i)} 18V282" stroke="var(--line)"/>`+tx(cx(i),300,sup(i));for(let i=-1;i<=3;i++)s+=`<path d="M58 ${cy(i)}H424" stroke="var(--line)"/>`+tx(52,cy(i)+5,sup(i),'end');
+ const p=r=>`${cx(r)} ${cy(Math.log10(M)-2*r)}`,xr=lre(Math.log10(M/2));
+ if(line)s+=`<path d="M${p(.055)}L${p(2.05)}" stroke="var(--ok)" stroke-width="3.5"/>`;
+ s+=`<path d="M${curve}" fill="none" stroke="var(--ink)" stroke-width="3.5"/><path d="M${X} 282V${Y}H58" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${X}" cy="${Y}" r="7" ${red}/>`;
+ if(line)s+=`<circle cx="${cx(xr)}" cy="${cy(Math.log10(M)-2*xr)}" r="10" fill="none" stroke="var(--ok)" stroke-width="4"/>`+tx(cx(1.95),cy(1.35),'They cross at Re ≈ 22','start',700,'var(--ok)');
+ $('cd').innerHTML=s+tx(241,322,'Re')+tx(66,34,'C<tspan font-size="11" dy="4">D</tspan>','start',700);
+ $('grOut').innerHTML=`<div><b>${f(C,C<1?2:1)}</b><span>C<sub>D</sub> from the chart</span></div><div><b>${f(u,2)} m/s</b><span>u<sub>t</sub></span></div><div class="key"><b>${f(R2,R2<10?1:0)}</b><span>New Re</span></div>`;
+ const ok=off<.05;$('grM').textContent=ok?'Close enough. This is your answer.':`You guessed ${$('grO').textContent}, but got ${f(R2,R2<10?1:0)}. Guess again.`;$('grM').style.color=ok?'var(--ok)':'var(--bad)';return R2;}
+$('gr').addEventListener('input',chart);$('grN').addEventListener('click',()=>{const r=chart();$('gr').value=Math.max(0,Math.min(3,Math.log10(r)));chart();});
+$('grL').addEventListener('click',()=>{line=!line;$('grL').textContent=line?'Hide the line':'Show the line';chart();});chart();
+
+// tables
+function look(){const l=parseFloat($('lx').value.replace('−','-')),ok=l>=1&&l<=5.9,i=ok?Math.min(49,Math.floor((l-1)*10+1e-6)):-9,ex=ok&&Math.abs((l-1)*10-i)<1e-6;
+ $('t34').innerHTML=`<thead><tr><th>log X</th>${[...Array(10)].map((_,j)=>`<th>0.${j}</th>`).join('')}</tr></thead><tbody>${T34.map((r,a)=>`<tr><td>${a+1}</td>${r.map((v,b)=>{const n=a*10+b;return `<td class="${n===i||(n===i+1&&ok&&!ex)?'hit':''}">${f(v,3).replace('-','−')}</td>`;}).join('')}</tr>`).join('')}</tbody>`;
+ $('lxM').innerHTML=ok?`log Re = ${f(lre(l),3).replace('-','−')}, so Re = ${f(10**lre(l),10**lre(l)<10?2:0)}`:l>5.9?'The table ends at 5.9. This is the Newton region.':l<1?'Below 1 is the Stokes region. Use Stokes’ law.':'Type a number from 1 to 5.9.';}
+$('lx').addEventListener('input',look);look();
+$('t37').innerHTML=`<thead><tr><th>log X</th>${[.4,.3,.2,.1].map(k=>`<th>k′ = ${k}</th>`).join('')}</tr></thead><tbody>${T37.map(r=>`<tr><td><b>${f(r[0],1)}</b></td>${r.slice(1).map(v=>`<td>${v>0?'+':'−'}${f(Math.abs(v),3)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+// orientation and flattening
+const dn=(x,y)=>`<path d="M${x} ${y}v30" stroke="var(--ink)" stroke-width="4"/><path d="M${x} ${y+42}l-8-13h16z" ${ink}/>`;
+$('ori').innerHTML=`<rect x="88" y="20" width="14" height="74" rx="3" ${red}/>${dn(95,102)}<rect x="248" y="54" width="84" height="14" rx="3" ${red}/>${dn(290,76)}${tx(95,166,'Low Re','middle',700)}${tx(95,184,'on its edge')}${tx(290,166,'High Re','middle',700)}${tx(290,184,'flat')}`;
+function flat(){const k=+$('fl').value,V=20e-9,D=(6*V/Math.PI)**(1/3),X=4*V*1000*1650*G/Math.PI/1e-6,l=Math.log10(X),ub=10**lre(l)*1e-6/D,d=(V/k)**(1/3),th=V/(Math.PI*d*d/4),Re=10**(lre(l)+corr(l,k)),u=Re*1e-6/d,s=17000,w=d*s,h=th*s,r=D*s/2;$('flO').textContent=f(k,2);
+ const L=v=>v/ub*62;$('flat').innerHTML=`<circle cx="95" cy="55" r="${r}" ${rk}/><rect x="${275-w/2}" y="${55-h/2}" width="${w}" height="${h}" rx="3" ${red}/>${[[95,ub],[275,u]].map(([x,v])=>`<path d="M${x} 100v${L(v)-12}" stroke="var(--ink)" stroke-width="5"/><path d="M${x} ${100+L(v)}l-10-15h20z" ${ink}/>`).join('')}${tx(95,190,'Ball','middle',700)}${tx(275,190,'Plate','middle',700)}`;
+ $('flOut').innerHTML=`<div><b>${f(ub*100,0)} cm/s</b><span>Ball, ${f(D*1000,1)} mm</span></div><div class="key"><b>${f(u*100,0)} cm/s</b><span>Plate, ${f(d*1000,1)} mm wide and ${f(th*1000,1)} mm thick</span></div>`;$('flM').textContent=`The plate is ${f((1-u/ub)*100,0)}% slower than the ball.`;}
+$('fl').addEventListener('input',flat);flat();
+quiz($('pq'),[{q:'Two particles have the same volume and density. One is a ball and one is a thin plate. Both have high Re. Which falls faster?',o:['The ball','The plate','The same'],a:0,why:'The plate falls flat, so it meets more fluid and has more drag.'},{q:'A plate has k′ = 0.2 and log X = 4.0. What is the correction?',o:['−0.089','+0.089','−0.074'],a:0,why:'Row 4.0, column k′ = 0.2. Keep the minus sign.'},{q:'Which diameter do we use for a plate?',o:['Its thickness','The circle with the same area, seen from above','Its longest side'],a:1,why:'This is d<sub>p</sub>. We find it from A = πd<sub>p</sub>²/4.'}]);
+
+// examples: f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,Q=x=>`<span class="rt"><span>${x}</span></span>`,ut='u<sub>t</sub>',RF='ρ<sub>f</sub>',RP='ρ<sub>p</sub>',dp='d<sub>p</sub>';
+const EX={
+1:{u:'Change mm to m. 10 mN s/m² = 0.010 Pa·s.',f:[['log X','',1.384,.01],['Re','',1.67,.05],['Terminal velocity','m/s',.0508,.0015]],
+ k:[['Diameter, D<sub>p</sub>','0.40 mm = 0.0004 m'],['Steel, '+RP,'7870 kg/m³'],['Oil, '+RF,'820 kg/m³'],['Viscosity, μ','0.010 Pa·s']],
+ s:[['Calculate X',`X = ${F('2 × 0.0004³ × 820 × 7050 × 9.81','3 × 0.010²')} = <b>24.2</b>`],['Take the log','log 24.2 = <b>1.384</b>'],['Read Table 3.4','1.3 gives 0.148 and 1.4 gives 0.236.<br>For 1.384: 0.148 + 0.84 × 0.088 = <b>0.222</b><br>Re = 10<sup>0.222</sup> = <b>1.67</b>'],['Calculate the velocity',`${ut} = ${F('1.67 × 0.010','820 × 0.0004')} = <b>0.051 m/s</b>, or 51 mm/s`],['Check','K = 3.3, so it is just inside the intermediate region ✓']]},
+2:{u:'Change mm² to m²: divide by 1,000,000. 40 mN s/m² = 0.040 Pa·s.',f:[[dp,'mm',39.1,.4],['k′','',.301,.006],['log X','',5.593,.02],['Terminal velocity','m/s',1.13,.04]],
+ k:[['Area, A','1200 mm² = 0.0012 m²'],['Thickness','15 mm = 0.015 m'],['Silica, '+RP,'4000 kg/m³'],['Oil, '+RF,'900 kg/m³'],['Viscosity, μ','0.040 Pa·s']],
+ s:[['Find '+dp,`${dp} = ${Q(F('4 × 0.0012','π'))} = <b>0.0391 m</b>`],['Find k′',`Volume = 0.0012 × 0.015 = 1.8 × 10⁻⁵ m³<br>k′ = ${F('1.8 × 10⁻⁵','0.0391³')} = <b>0.30</b>`],['Find log X',`X = ${F('4 × 0.301','π')} × ${F('0.0391³ × 900 × 3100 × 9.81','0.040²')} = <b>3.92 × 10⁵</b><br>log X = <b>5.593</b>`],['Read Table 3.4','5.5 gives 3.070 and 5.6 gives 3.127.<br>For 5.593: <b>3.123</b>'],['Read Table 3.7, column k′ = 0.3','5.5 gives −0.125 and 6.0 gives −0.134.<br>For 5.593: <b>−0.127</b>'],['Correct, then finish',`log Re = 3.123 − 0.127 = 2.996, so Re = <b>992</b><br>${ut} = ${F('992 × 0.040','900 × 0.0391')} = <b>1.13 m/s</b>`]]},
+3:{u:'18,000 mm³ = 1.8 × 10⁻⁵ m³.',f:[['Diameter','mm',32.5,.4],['K','',83.8,1.2],['Terminal velocity','m/s',1.83,.04]],
+ k:[['Volume, V','1.8 × 10⁻⁵ m³'],['Silica, '+RP,'4000 kg/m³'],['Oil, '+RF,'900 kg/m³'],['Viscosity, μ','0.040 Pa·s']],
+ s:[['Find the diameter','D³ = 6 × 1.8 × 10⁻⁵ ÷ π = 3.44 × 10⁻⁵ m³<br>D = <b>0.0325 m</b>'],['Find K',`K = 0.0325 × [${F('9.81 × 900 × 3100','0.040²')}]<sup>1/3</sup> = <b>84</b><br>Above 68.9, so use <b>Newton’s law</b>.`],['Calculate the velocity',`${ut} = 1.75 × ${Q(F('9.81 × 0.0325 × 3100','900'))} = <b>1.83 m/s</b>`],['Check with Table 3.4','X = ⅔ K³ = 3.92 × 10⁵. This is the <b>same X as the plate</b>, because the volume is the same.<br>The table gives 1.82 m/s ✓']]},
+4:{u:'Use the average of the two screen sizes, in metres.',f:[['Average size','mm',.161,.001],['K','',4.86,.08],['Terminal velocity','m/s',.0221,.0009]],
+ k:[['Diameter, D<sub>p</sub>','(0.175 + 0.147) ÷ 2 = 0.161 mm'],['Limestone, '+RP,'2800 kg/m³'],['Water, '+RF,'995.7 kg/m³'],['Viscosity, μ','0.000801 Pa·s']],
+ s:[['Find K','K = 0.000161 × 30,170 = <b>4.86</b><br>Between 2.6 and 68.9, so <b>intermediate</b>.'],['Find log X','X = ⅔ × 4.86³ = 76.4<br>log X = <b>1.883</b>'],['Read Table 3.4','log Re = <b>0.645</b>, so Re = <b>4.4</b>'],['Calculate the velocity',`${ut} = ${F('4.42 × 0.000801','995.7 × 0.000161')} = <b>0.022 m/s</b>`]]},
+5:{u:'Change mm to m. 50 mN s/m² = 0.050 Pa·s.',f:[['log X','',2.118,.012],['Re','',6.78,.15],['Terminal velocity','m/s',.188,.005]],
+ k:[['Diameter, D<sub>p</sub>','2 mm = 0.002 m'],['Steel, '+RP,'7870 kg/m³'],['Oil, '+RF,'900 kg/m³'],['Viscosity, μ','0.050 Pa·s']],
+ s:[['Calculate X',`X = ${F('2 × 0.002³ × 900 × 6970 × 9.81','3 × 0.050²')} = <b>131</b>`],['Take the log','log 131 = <b>2.118</b>'],['Read Table 3.4','2.1 gives 0.817 and 2.2 gives 0.895.<br>For 2.118: 0.817 + 0.18 × 0.078 = <b>0.831</b><br>Re = 10<sup>0.831</sup> = <b>6.8</b>'],['Calculate the velocity',`${ut} = ${F('6.78 × 0.050','900 × 0.002')} = <b>0.19 m/s</b>`],['Compare','Stokes’ law gave 0.304 m/s, about 60% too high.']]}};
+document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4><p>${r[1]}</p></li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value)-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});
+
+quiz($('cq'),[{q:'Same silica, same weight, same oil. How much slower is the plate?',o:['About 10%','About 40%','About 80%'],a:1,why:'1.13 ÷ 1.83 = 0.62, so the plate is 38% slower.'},{q:'The tank is 3 m deep. How long does the plate take to reach the bottom?',o:['About 1.6 s','About 2.7 s','About 3.4 s'],a:1,why:'3 ÷ 1.13 = 2.7 s. The ball takes 3 ÷ 1.83 = 1.6 s.'},{q:'You must design the tank for a mixture of both shapes. Which one decides the settling time?',o:['The ball','The plate'],a:1,why:'Design for the slowest particle. If the plate has time to settle, the ball does too.'}]);
+let left=780,tick=null;const showT=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};
+$('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=780;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));showT();if(!left){stop();$('timer').textContent='Time!';}},500);});
+$('tReset').addEventListener('click',()=>{stop();left=780;showT();});
+
+
+quiz($('exq'),[{q:'1. K = 25. Which method do you use?',o:['Stokes’ law','Table or chart','Newton’s law'],a:1,why:'25 is between 2.6 and 68.9, the intermediate region.'},{q:'2. You guess Re = 50 and calculate Re = 120. What next?',o:['Stop. The answer is 50','Guess again, near 120'],a:1,why:'The two numbers must be close.'},{q:'3. log X = 2.0 for a ball. What is log Re?',o:['0.738','0.817','1.491'],a:0,why:'Row 2, column 0.0 in Table 3.4.'},{q:'4. We flatten a grain. Its weight does not change. At high Re, its terminal velocity…',o:['goes up','goes down','stays the same'],a:1,why:'It falls flat, so the drag is higher at the same speed.'}]);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

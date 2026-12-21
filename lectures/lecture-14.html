@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-13.html">Lecture 13</a><a href="lecture-15.html">Lecture 15</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 14 · Chapter 5</p>
+<h1>Settling in a tank, settling in a spin</h1>
+<p>Sedimentation 2: thickeners, clarifiers and centrifuges (Coulson &amp; Richardson §5.2.4 and 9.5, and the Chapter 6 slides).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 1</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">In Lecture 13 you measured how fast a slurry settles. Today you use this number to choose the size of a machine.</p>
+</div></section>
+
+<section class="band" id="thick"><div class="wrap">
+<span class="tag">3–21 min · Thickeners and clarifiers</span>
+<h2>The same settling, but it never stops</h2>
+<div class="grid2">
+<div class="card"><h3>Look inside a thickener</h3><svg class="fig" id="thS" viewBox="0 0 360 270" role="img" aria-label="Side view of a round thickener tank with its parts."></svg><div class="row" id="thB"></div><div id="thT" style="margin-top:14px;min-height:90px" aria-live="polite"></div></div>
+<div class="stack2"><div class="card"><h3>Two names, one tank</h3><table><thead><tr><th></th><th>Thickener</th><th>Clarifier</th></tr></thead><tbody><tr><td><b>We want</b></td><td>Thick sludge</td><td>Clear liquid</td></tr><tr><td><b>Feed</b></td><td>Many solids</td><td>Few solids</td></tr><tr><td><b>Example</b></td><td>Mineral slurry before a filter</td><td>Drinking water, wastewater</td></tr></tbody></table></div>
+<div class="card"><h3>Area and depth do different jobs</h3><ul class="l"><li><b>Area</b> decides how much clear liquid we can take. If the tank is too narrow, the water rises too fast and carries solids over the edge.</li><li><b>Depth</b> gives the sludge time to become thick. A deeper tank does <b>not</b> replace area.</li></ul></div></div></div>
+<div class="grid2 gap">
+<div class="bld"><div class="card"><div class="no">1</div><div><h3>Count the water, for 1 kg of solids</h3><p>At one level there are <b>Y</b> kg of water with each kg of solids. The sludge leaves with <b>U</b> kg. The difference, <b>Y − U</b>, must go up.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Find the speed of the rising water</h3><div class="eqn"><span class="fr"><i>W (Y − U)</i><i>ρ A</i></span></div><p>W is the flow of solids in kg/s, and ρ is the density of water.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>The rule: water up must be slower than solids down</h3><div class="eqn">A = <span class="fr"><i>W (Y − U)</i><i>ρ u<sub>s</sub></i></span></div><p>Do this for <b>every</b> level between the feed and the sludge. The <b>largest</b> area is the minimum area of the tank.</p></div></div></div>
+<div class="card"><h3>Make the tank wide enough</h3><label for="ta">Area of the tank, A: <span id="taO"></span> m²</label><input type="range" id="ta" min="20" max="70" step="1" value="35"><style>.lv{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;align-items:center;margin:12px 0;font-size:14px}.lv b{font-size:15px}.lv .bars{display:grid;gap:3px}.lv .bars i{display:block;height:15px;font-style:normal;border-radius:0 4px 4px 0}.lk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600}.lk i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}</style><div id="lv"></div><div class="lk"><span><i style="background:var(--ink)"></i>Solids down, u<sub>s</sub></span><span><i style="background:var(--red)"></i>Water up</span></div><p class="msg" id="lvM" aria-live="polite"></p><p class="note">Made-up numbers for teaching: W = 2 kg/s of solids, U = 2. The settling speeds are from jar tests at five concentrations.</p></div></div>
+</div></section>
+
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">21–37 min · Group challenge · Textbook Example 5.1</span>
+<h2>How wide must this thickener be?</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="grid2"><div class="card"><p>A slurry has <b>5 kg of water for each kg of solids</b>. A thickener must give a sludge with <b>1.5 kg of water for each kg of solids</b>. It works continuously. The flow of solids is <b>1.33 kg/s</b>.</p><p style="margin:0">Find the minimum area of the thickener. Our extra questions: what is the diameter, and how much clear water do we get?</p></div>
+<div class="card"><h3>Jar test results</h3><table><thead><tr><th>Y, kg water/kg solids</th><th class="n">5.0</th><th class="n">4.2</th><th class="n">3.7</th><th class="n">3.1</th><th class="n">2.5</th></tr></thead><tbody><tr><td><b>u<sub>s</sub>, mm/s</b></td><td class="n">0.20</td><td class="n">0.12</td><td class="n">0.094</td><td class="n">0.070</td><td class="n">0.050</td></tr></tbody></table><div class="word" style="margin-bottom:0"><b>Share the work:</b> each student takes one concentration. Then compare.</div></div></div>
+<div class="card gap"><h3>Part A: which level needs the most area?</h3><p>Calculate (Y − U)/u<sub>s</sub> for each concentration.</p><div data-ex="3"></div></div>
+<div class="grid2 gap"><div class="card"><h3>Part B: area and diameter</h3><p>The tank is round.</p><div data-ex="4"></div></div>
+<div class="card"><h3>Part C: clear water</h3><p>How much clear water leaves over the edge?</p><div data-ex="5"></div></div></div>
+<div class="card gap"><h3>Part D: decide as a team</h3><div id="chq"></div></div>
+</div></section>
+
+<section class="band" id="spin"><div class="wrap">
+<span class="tag">37–44 min · Centrifuges</span>
+<h2>Too small for a tank? Spin it</h2>
+<div class="bridge"><p><b>Think of a washing machine.</b> It spins fast and pushes the water to the wall. A centrifuge does the same with particles. In place of g, the particle feels <b>rω²</b>, and this can be 13,000 times larger.</p></div>
+<style>.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}</style>
+<div class="pk" id="pk"></div>
+<div class="grid2"><div class="card"><h3>Which machine for which job?</h3><table><thead><tr><th>Job</th><th>First choice</th></tr></thead><tbody><tr><td>Large flow, settles in hours</td><td><b>Thickener</b></td></tr><tr><td>Sand and coarse grains, little space</td><td><b>Hydrocyclone</b> (Lecture 8)</td></tr><tr><td>Traces of very fine solids in oil or juice</td><td><b>Tubular or disk</b> centrifuge</td></tr><tr><td>Many solids, continuous</td><td><b>Decanter</b> centrifuge</td></tr></tbody></table></div>
+<div class="card"><h3>Which centrifuge?</h3><div id="spq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="cut"><div class="wrap">
+<span class="tag">44–57 min · The smallest particle we catch</span>
+<h2>Reach the wall before the liquid leaves</h2>
+<div class="grid2">
+<div class="card"><h3>Run the centrifuge</h3><svg class="fig" id="bowl" viewBox="0 0 360 330" role="img" aria-label="Half of a tubular centrifuge bowl. A particle moves up with the liquid and out to the wall."></svg><label for="cn">Speed: <span id="cnO"></span> rpm</label><input type="range" id="cn" min="5000" max="25000" step="500" value="23000"><label for="cq2">Flow of liquid: <span id="cqO"></span> L/h</label><input type="range" id="cq2" min="1" max="15" step="0.01" value="2.83"><label for="cd">Particle size: <span id="cdO"></span> µm</label><input type="range" id="cd" min="0.2" max="3" step="0.01" value="0.6"><div class="outs" id="cOut"></div><p class="msg" id="cM" aria-live="polite"></p><button class="ghost" id="cB">Pause</button><p class="note" style="margin-top:10px">The bowl and the liquid are from the slide example below. The width is drawn larger than real.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Two movements</h3><p>The liquid carries the particle <b>up</b>. The spin moves it <b>out</b> to the wall with:</p><div class="eqn">u = <span class="fr"><i>D<sub>p</sub>² (ρ<sub>p</sub> − ρ) r ω²</i><i>18 μ</i></span></div><p>This is Stokes’ law from Lecture 7, with rω² in place of g.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Time in the bowl</h3><div class="eqn">t = <span class="fr"><i>V</i><i>q</i></span>, V = π b (r<sub>2</sub>² − r<sub>1</sub>²)</div><p>r<sub>1</sub> is the liquid surface, r<sub>2</sub> is the wall, b is the height and q is the flow.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>The cut diameter, D<sub>pc</sub></h3><p>This particle starts in the <b>middle</b> of the liquid layer and just reaches the wall:</p><div class="eqn">q = <span class="fr"><i>D<sub>pc</sub>² (ρ<sub>p</sub> − ρ) ω² V</i><i>18 μ ln[2r<sub>2</sub> / (r<sub>1</sub> + r<sub>2</sub>)]</i></span></div><p>Larger particles are mostly caught. Smaller ones mostly leave with the liquid.</p></div></div>
+</div></div>
+<div class="card gap"><h3>Slide example: solved</h3><p>A thick solution (801 kg/m³, 0.1 Pa·s) contains particles of 1461 kg/m³. The bowl has r<sub>2</sub> = 0.02225 m, r<sub>1</sub> = 0.00716 m and b = 0.197 m. It turns at <b>23,000 rpm</b>. The flow is <b>0.002832 m³/h</b>. Find the cut diameter.</p>
+<ol class="stp"><li><h4>Speed and flow in SI units</h4><p>ω = <span class="fr"><i>2π × 23,000</i><i>60</i></span> = <b>2409 rad/s</b><br>q = <span class="fr"><i>0.002832</i><i>3600</i></span> = <b>7.87 × 10⁻⁷ m³/s</b></p></li>
+<li><h4>Liquid volume</h4><p>V = π × 0.197 × (0.02225² − 0.00716²) = <b>2.75 × 10⁻⁴ m³</b><br>So the liquid stays 349 s, about 6 min.</p></li>
+<li><h4>The ln term</h4><p>ln <span class="fr"><i>2 × 0.02225</i><i>0.00716 + 0.02225</i></span> = ln 1.513 = <b>0.414</b></p></li>
+<li><h4>Cut diameter</h4><p>D<sub>pc</sub>² = <span class="fr"><i>18 × 0.1 × 7.87 × 10⁻⁷ × 0.414</i><i>660 × 2409² × 2.75 × 10⁻⁴</i></span> = 5.58 × 10⁻¹³ m²<br>D<sub>pc</sub> = 7.47 × 10⁻⁷ m = <b>0.75 µm</b></p></li>
+<li><h4>Check Stokes’ law at the wall</h4><p>u = <span class="fr"><i>5.58 × 10⁻¹³ × 660 × 0.02225 × 2409²</i><i>18 × 0.1</i></span> = <b>2.6 × 10⁻⁵ m/s</b><br>Re = <b>1.6 × 10⁻⁷</b>, far below 1 ✓</p></li></ol></div>
+</div></section>
+
+<section class="band" id="sigma"><div class="wrap">
+<span class="tag">57–70 min · Compare and scale up</span>
+<h2>Σ: one number for every centrifuge</h2>
+<div class="grid2">
+<div class="stack2"><div class="card"><h3>Split the equation in two</h3><div class="eqn">q = 2 u<sub>tg</sub> Σ</div><table><tbody><tr><td><b>u<sub>tg</sub></b></td><td>Settling speed of the particle under <b>gravity</b>. It depends only on the particle and the liquid.</td></tr><tr><td><b>Σ</b></td><td>Depends only on the <b>machine</b>: its size and speed. The unit is m².</td></tr></tbody></table><div class="eqn">Σ = <span class="fr"><i>ω² V</i><i>2 g ln[2r<sub>2</sub> / (r<sub>1</sub> + r<sub>2</sub>)]</i></span></div><div class="word" style="margin-bottom:0"><b>Meaning:</b> Σ is the area of a gravity tank that does the same job.</div></div>
+<div class="card"><h3>A small tube against a large tank</h3><svg class="fig" id="sg" viewBox="0 0 360 170" role="img" aria-label="A tube of 4.5 cm diameter has the same capacity as a round tank of 15.8 m diameter."></svg><p style="margin:0">The bowl of the slide example is only 4.5 cm wide. Its Σ is <b>196 m²</b>. This is a round tank of <b>15.8 m</b> diameter.</p></div></div>
+<div class="stack2"><div class="card"><h3>Scale-up rule</h3><p>For the same slurry and the same cut diameter, u<sub>tg</sub> is the same. So:</p><div class="eqn"><span class="fr"><i>q<sub>1</sub></i><i>Σ<sub>1</sub></i></span> = <span class="fr"><i>q<sub>2</sub></i><i>Σ<sub>2</sub></i></span></div></div>
+<div class="card"><h3>Table 29.4 from the slides</h3><table><thead><tr><th>Type</th><th class="n">Bowl, in</th><th class="n">rpm</th><th class="n">Σ, ft²</th></tr></thead><tbody><tr><td>Tubular</td><td class="n">4.125</td><td class="n">15,000</td><td class="n">27,000</td></tr><tr><td>Disk</td><td class="n">9.5</td><td class="n">6,500</td><td class="n">215,000</td></tr><tr><td>Disk</td><td class="n">19.5</td><td class="n">4,240</td><td class="n">1,050,000</td></tr><tr><td>Screw (decanter)</td><td class="n">14</td><td class="n">4,000</td><td class="n">13,400</td></tr><tr><td>Screw (decanter)</td><td class="n">25</td><td class="n">3,000</td><td class="n">61,000</td></tr></tbody></table></div></div></div>
+<div class="grid2 gap"><div class="card"><h3>Your turn 1: slide example</h3><p>A test in the 4.125 in tubular centrifuge gives a good result at <b>15 lb/h</b> of solution. What flow can we expect from the <b>19.5 in disk</b> centrifuge?</p><div data-ex="6"></div></div>
+<div class="card"><h3>Your turn 2: textbook Example 9.1</h3><p>A centrifuge removes <b>all</b> particles of <b>5 µm</b> and 2800 kg/m³ from water (1000 kg/m³, 0.001 Pa·s) at <b>0.25 m³/s</b>. Find Σ. Then find the smallest coal particle (1300 kg/m³) it removes from oil (850 kg/m³, 0.01 Pa·s) at <b>0.04 m³/s</b>.</p><div class="word"><b>Careful:</b> the textbook counts <b>all</b> particles, from the liquid surface to the wall. It uses <b>Q = u<sub>tg</sub> Σ</b>, without the 2.</div><div data-ex="7"></div></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Finish Example 5.2.</b> Take your table from Lecture 13. Add these points: c = 692, 818 and 1000 kg/m³ with u<sub>s</sub> = 1.21, 0.80 and 0.40 mm/min. The feed is 2 m³/min with 200 kg/m³. The sludge must have c<sub>u</sub> = 1200 kg/m³. Find the area with <span style="white-space:nowrap">A = Q<sub>0</sub> c<sub>0</sub> (1/c − 1/c<sub>u</sub>)/u<sub>s</sub></span>. It is the same rule as today, with 1/c in place of Y.</li><li><b>A thicker sludge.</b> Repeat Example 5.1 for 2.0 kg/s of solids and a sludge with 1.2 kg of water per kg of solids. Which concentration decides the area now? Explain why it changed.</li><li><b>Textbook Problem 9.3.</b> A centrifuge basket is 600 mm long, 100 mm in internal diameter, and has a discharge weir of 25 mm diameter. It turns at 200 Hz. What is the largest flow of water (1000 kg/m³, 0.001 Pa·s) if <b>all</b> particles larger than 1 µm must stay on the wall? The solid is 2000 kg/m³.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: fluidisation</h3><p>In settling, the particles fall and push the liquid up. Next, we pump the liquid up and hold the particles in place. The same equation, with e<sup>n</sup>, tells us how much the bed expands.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about the machines</h2>
+<div class="grid2">
+<div class="card"><h3>How deep is a thickener?</h3><p>The sludge must stay long enough to become thick. If this takes a time t<sub>R</sub>, the depth of the thickening zone is:</p><div class="eqn"><span class="fr"><i>W t<sub>R</sub></i><i>A ρ<sub>p</sub></i></span> (1 + <span class="fr"><i>ρ<sub>p</sub></i><i>ρ</i></span> X)</div><p style="margin:0">X is the mean kg of water per kg of solids in this zone. The textbook then adds about 1 m for safety, and up to 1 m more for the feed pipe and for changes in the feed.</p></div>
+<div class="card"><h3>From the minimum to a real tank</h3><p style="margin:0">Our area is the <b>minimum</b>. In a real tank the feed enters in the centre and the water also flows to the side. The feed changes from day to day too. So engineers build the tank larger, and they test the real slurry first.</p></div>
+<div class="card"><h3>Two meanings of “cut”</h3><p style="margin:0">The slides start the particle in the <b>middle</b> of the layer, so the equation has q = 2 u<sub>tg</sub> Σ. The textbook starts it at the <b>liquid surface</b>, so all larger particles are caught. Then use ln(r<sub>2</sub>/r<sub>1</sub>) in place of ln[2r<sub>2</sub>/(r<sub>1</sub> + r<sub>2</sub>)]. Always check which one a problem wants.</p></div>
+<div class="card"><h3>If the liquid layer is thin</h3><p>When r<sub>1</sub> is close to r<sub>2</sub>, the ln term becomes simple:</p><div class="eqn">Σ = <span class="fr"><i>2π b r<sub>2</sub>² ω²</i><i>g</i></span></div><p style="margin:0">This is the wall area, 2πr<sub>2</sub>b, times r<sub>2</sub>ω²/g, the separation factor from Lecture 8. Real machines have a lower capacity than Σ predicts, so scale up between machines of the same type.</p></div>
+</div></div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 14 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+
+
+setup([['0–3','Learning objectives','objectives'],['3–21','Thickeners and clarifiers','thick'],['21–37','Group challenge · Example 5.1','challenge'],['37–44','Centrifuges','spin'],['44–57','The smallest particle we catch','cut'],['57–70','Compare and scale up with Σ','sigma'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['thick','Thickeners'],['challenge','Challenge'],['spin','Centrifuges'],['cut','Cut diameter'],['sigma','Scale-up'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Explain what the area and the depth of a thickener do.','thick','Thickeners and clarifiers'],['Calculate the minimum area of a thickener from jar test data.','challenge','Example 5.1'],['Choose between a thickener, a hydrocyclone and a centrifuge.','spin','Centrifuges'],['Calculate the cut diameter of a tubular centrifuge.','cut','Slide example'],['Use Σ to compare centrifuges and to scale up.','sigma','Slide example and Example 9.1']]);
+
+// thickener parts
+const TH=[['Feed well','The slurry enters here, in the middle and below the surface. The well slows the feed, so that it does not disturb the tank.'],['Clear liquid','The clear water rises slowly over the whole area.'],['Overflow','The clear water runs over the edge into a channel around the tank.'],['Settling solids','The solids settle here, and the concentration increases with depth. The area of the tank is most important here.'],['Rake','Slow arms push the sludge to the centre. They also help water to escape from the sludge.'],['Underflow','The thick sludge leaves at the bottom, in the centre. A pump takes it away.']];let ts=0;
+function thk(){const F=(i,b)=>ts===i?'var(--red)':b,t=(x,y,i,l,a='middle')=>tx(x,y,l,a,ts===i?'var(--deep)':'var(--ink)');
+ $('thS').innerHTML=`<path d="M40 60H320V172L180 212L40 172Z" fill="${F(1,'var(--bg)')}"/><path d="M40 108H320V172L180 212L40 172Z" fill="${ts===3?'var(--red)':'var(--pink)'}"/><path d="M40 156H320V172L180 212L40 172Z" fill="light-dark(#b9a7a5,#6d5a59)"/><path d="M40 46V172L172 210V240M320 46V172L188 210V240" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M38 56H18V74H38M322 56H342V74H322" fill="none" stroke="${F(2,'var(--ink)')}" stroke-width="5"/><path d="M156 40V100M204 40V100" stroke="${F(0,'var(--ink)')}" stroke-width="5"/><path d="M20 26H168V52" fill="none" stroke="${F(0,'var(--soft)')}" stroke-width="7"/><path d="M180 30V200" stroke="${F(4,'var(--ink)')}" stroke-width="5"/><path d="M180 196L54 160M180 196L306 160${[72,100,128,152].map(x=>`M${x} ${165+(x-72)*.286}v9M${360-x} ${165+(x-72)*.286}v9`).join('')}" stroke="${F(4,'var(--ink)')}" stroke-width="4"/><path d="M180 222V252m-8-9l8 11 8-11" fill="none" stroke="${F(5,'var(--soft)')}" stroke-width="5"/>${t(20,18,0,'Feed','start')}${ts===1?tx(262,88,'Clear liquid','middle','#fff'):t(262,88,1,'Clear liquid')}${t(355,40,2,'Overflow','end')}${ts===3?tx(262,137,'Solids settle','middle','#fff'):t(262,137,3,'Solids settle')}${t(200,256,5,'Underflow (sludge)','start')}${t(56,204,4,'Rake','start')}`;
+ $('thB').innerHTML=TH.map((p,i)=>`<button class="${i===ts?'':'ghost'}" data-p="${i}">${p[0]}</button>`).join('');$('thT').innerHTML=`<h3>${TH[ts][0]}</h3><p style="margin:0">${TH[ts][1]}</p>`;}
+$('thB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ts=+b.dataset.p;thk();}});thk();
+
+// area check at five levels: W = 2 kg/s, U = 2
+const LV=[[8,.30],[6,.16],[5,.115],[4,.085],[3,.06]];
+on(['ta'],()=>{const A=+$('ta').value;$('taO').textContent=A;let bad=[];
+ $('lv').innerHTML=LV.map(([Y,u])=>{const w=2*(Y-2)/A,ok=w<=u;if(!ok)bad.push(Y);return `<div class="lv"><b>Y = ${Y}</b><div class="bars"><i style="width:${u/.62*100}%;background:var(--ink)"></i><i style="width:${w/.62*100}%;background:var(--red)"></i></div><span></span><span style="color:var(--${ok?'ok':'bad'});font-weight:600">down ${f(u,3)}, up ${f(w,3)} mm/s: ${ok?'solids settle':'solids cannot pass'}</span></div>`;}).join('');
+ const m=$('lvM');m.textContent=bad.length?`The tank is too small. Problem at Y = ${bad.join(', ')}.`:'Every level is fine. The solids reach the bottom.';m.style.color=bad.length?'var(--bad)':'var(--ok)';});
+
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+examples({
+3:{u:'Change u<sub>s</sub> to m/s first. Give the answers in s/m.',f:[['Y = 5.0','s/m',17500,150],['Y = 4.2','s/m',22500,200],['Y = 3.7','s/m',23400,200],['Y = 3.1','s/m',22860,200],['Y = 2.5','s/m',20000,200]],
+ k:[['Sludge','U = 1.5 kg water/kg solids'],['Settling speeds','from the jar tests']],
+ s:[['One value, for example Y = 5.0',`${fr('5.0 − 1.5','0.20 × 10⁻³')} = <b>17,500 s/m</b>`],
+ ['All five values',`<table><thead><tr><th class="n">Y</th><th class="n">Y − U</th><th class="n">u<sub>s</sub>, mm/s</th><th class="n">(Y − U)/u<sub>s</sub></th></tr></thead><tbody>${[[5,.2,17500],[4.2,.12,22500],[3.7,.094,23400],[3.1,.07,22860],[2.5,.05,20000]].map(r=>`<tr${r[0]===3.7?' class="good"':''}><td class="n">${f(r[0],1)}</td><td class="n">${f(r[0]-1.5,1)}</td><td class="n">${f(r[1],3)}</td><td class="n">${r[2].toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>`],
+ ['Choose the largest','The largest value is <b>23,400 s/m</b>, at <b>Y = 3.7</b>. This level decides the size of the tank.']]},
+4:{u:'ρ = 1000 kg/m³ for water.',f:[['Minimum area','m²',31.1,.3],['Diameter','m',6.3,.06]],
+ k:[['Solids','W = 1.33 kg/s'],['Largest (Y − U)/u<sub>s</sub>','23,400 s/m']],
+ s:[['Area',`A = ${fr('1.33 × 23,400','1000')} = <b>31.1 m²</b>`],['Diameter',`D = √(${fr('4 × 31.1','π')}) = <b>6.3 m</b>`],['What if we use only the feed?',`With Y = 5.0 we get ${fr('1.33 × 17,500','1000')} = 23.3 m². This is <b>25% too small</b>. The solids would collect in the tank and come out with the clear water.`]]},
+5:{u:'1 m³ of water is 1000 kg.',f:[['Clear water','kg/s',4.66,.05],['Clear water','m³/h',16.8,.2]],
+ k:[['Water in the feed','5 kg per kg of solids'],['Water in the sludge','1.5 kg per kg of solids'],['Solids','1.33 kg/s']],
+ s:[['Water balance','Clear water = 1.33 × (5 − 1.5) = <b>4.66 kg/s</b>'],['Change the units',`${fr('4.66 × 3600','1000')} = <b>16.8 m³/h</b>`],['Compare','The feed brings 6.65 kg/s of water. We take back <b>70%</b> of it as clear water.']]},
+6:{u:'Both Σ values are in ft², so q stays in lb/h.',f:[['Flow, q<sub>2</sub>','lb/h',583,6]],
+ k:[['Tubular, 4.125 in','q<sub>1</sub> = 15 lb/h, Σ<sub>1</sub> = 27,000 ft²'],['Disk, 19.5 in','Σ<sub>2</sub> = 1,050,000 ft²']],
+ s:[['Compare the machines',`${fr('Σ<sub>2</sub>','Σ<sub>1</sub>')} = ${fr('1,050,000','27,000')} = <b>38.9</b>`],['Scale up','q<sub>2</sub> = 15 × 38.9 = <b>583 lb/h</b>'],['Careful','The two machines are different types. Test the real machine before you buy it.']]},
+7:{u:'5 µm = 5 × 10⁻⁶ m. Give d in µm.',f:[['Σ','m²',10200,150],['Smallest coal particle','µm',12.6,.3]],
+ k:[['Test in water','5 µm, ρ<sub>p</sub> − ρ = 1800 kg/m³, 0.001 Pa·s, 0.25 m³/s'],['Coal in oil','ρ<sub>p</sub> − ρ = 450 kg/m³, 0.01 Pa·s, 0.04 m³/s']],
+ s:[['Settling speed in water, under gravity',`u<sub>tg</sub> = ${fr('9.81 × (5 × 10⁻⁶)² × 1800','18 × 0.001')} = <b>2.45 × 10⁻⁵ m/s</b>`],['Capacity of the machine',`Σ = ${fr('0.25','2.45 × 10⁻⁵')} = <b>10,200 m²</b>`],['Settling speed for coal in oil',`u<sub>tg</sub> = ${fr('0.04','10,200')} = <b>3.92 × 10⁻⁶ m/s</b>`],['Size of the coal',`d² = ${fr('18 × 0.01 × 3.92 × 10⁻⁶','450 × 9.81')} = 1.6 × 10⁻¹⁰ m²<br>d = 1.26 × 10⁻⁵ m = <b>12.6 µm</b>`],['If you compare with the textbook','The book prints 4.0 µm. The square root of 1.6 × 10⁻¹⁰ is 1.26 × 10⁻⁵, so 12.6 µm is correct.']]}
+});
+timer(16);
+quiz('chq',[{q:'The feed settles fastest, and the thick slurry settles slowest. Why does neither of them decide the area?',o:['The jar tests are wrong','The area depends on both Y − U and u<sub>s</sub>','Only the depth is important'],a:1,why:'A thin slurry has much water to send up but settles fast. A thick slurry settles slowly but has little water left. The worst case is in the middle.'},{q:'The manager wants a narrow tank of 2 m² that is 15 times deeper. Your answer?',o:['Good, the volume is the same','No, the water would rise too fast'],a:1,why:'Area sets the speed of the rising water. More depth does not help.'}]);
+
+const ck='stroke="var(--ink)" stroke-width="3"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"',ar=(x,y,d)=>`<path d="M${x} ${y}l${d}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+$('pk').innerHTML=[['Tubular',`<rect x="84" y="16" width="32" height="92" ${cr}/><path d="M100 4V122" ${ck} stroke-dasharray="7 4"/><path d="M87 20V104M113 20V104" stroke="var(--red)" stroke-width="5"/>`,'Tall and narrow: 100 to 150 mm, about 15,000 rpm. For traces of solids. Stop it to clean it.'],
+['Disk',`<path d="M50 96V60L82 20H118L150 60V96Z" ${cr}/><path d="M100 4V104" ${ck} stroke-dasharray="7 4"/><path d="M92 40L64 74M92 54L64 88M108 40L136 74M108 54L136 88" ${ck}/>`,'Short and wide: 200 to 500 mm. The cones make many thin layers, so particles travel only a short way.'],
+['Nozzle discharge',`<path d="M34 62L80 20H120L166 62L120 104H80Z" ${cr}/><path d="M100 4V122" ${ck} stroke-dasharray="7 4"/><path d="M34 62H14M166 62H186" stroke="var(--red)" stroke-width="6"/><path d="M92 40L66 64M108 40L134 64M92 54L74 72M108 54L126 72" ${ck}/>`,'A disk machine with a double cone. Solids leave through nozzles. For more than a few percent of solids.'],
+['Decanter',`<path d="M14 34H130L186 52V74L130 92H14Z" ${cr}/><path d="M4 63H196" ${ck}/><path d="M26 88L40 38M50 88L64 38M74 88L88 38M98 88L112 38M122 88L134 40M146 82L154 46" ${ck}/>`,'It lies on its side. A screw turns at a slightly different speed and moves the solids out. Continuous.']].map(p=>`<div class="card"><svg viewBox="0 0 200 126" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('spq',[{q:'Used lubricating oil has 0.1% of fine dust. Which machine?',o:['Tubular centrifuge','Decanter centrifuge','Thickener'],a:0,why:'There are few solids, and they are very fine. The oil is thick, so gravity is too slow.'},{q:'Wastewater sludge must become drier, all day, without stopping. Which machine?',o:['Tubular centrifuge','Decanter centrifuge'],a:1,why:'The screw takes the solids out all the time.'}]);
+
+// tubular bowl of the slide example; the particle starts half way through the liquid layer
+const bw={r2:.02225,r1:.00716,b:.197,dr:660,mu:.1},bV=Math.PI*bw.b*(bw.r2**2-bw.r1**2),bL=Math.log(2*bw.r2/(bw.r1+bw.r2));let bt=0;
+function bowl(dt){const w=2*Math.PI*$('cn').value/60,q=$('cq2').value/3.6e6,D=+$('cd').value,Dc=Math.sqrt(18*bw.mu*q*bL/(bw.dr*w*w*bV))*1e6,k=(D/Dc)**2;bt=(bt+dt/3)%1.25;
+ const X=r=>40+r/bw.r2*250,Y=z=>290-z*240,rm=(bw.r1+bw.r2)/2,R=z=>Math.min(bw.r2,rm*Math.exp(bL*z*k)),zw=1/k;let d='';for(let i=0;i<=40;i++){const z=i/40;d+=(i?'L':'M')+X(R(z)).toFixed(1)+' '+Y(z);if(z>=zw)break;}
+ const zp=Math.min(1,bt,zw);
+ let s=`<rect x="${X(bw.r1)}" y="${Y(1)}" width="${X(bw.r2)-X(bw.r1)}" height="240" fill="var(--pink)"/><path d="M${X(bw.r1)} ${Y(1)}V${Y(0)}" stroke="var(--deep)" stroke-width="2"/><path d="M40 34V304" stroke="var(--ink)" stroke-width="3" stroke-dasharray="9 5"/><path d="M${X(bw.r1)} 294H294V46" fill="none" stroke="var(--ink)" stroke-width="7"/>`;
+ for(const x of[150,205,260])for(let i=0;i<2;i++){const y=280-((bt/1.25+i/2)%1)*215;s+=`<path d="M${x-5} ${y+6}l5-8 5 8" fill="none" stroke="var(--soft)" stroke-width="2.5"/>`;}
+ s+=`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${X(R(zp))-(k>=1&&zp>=zw?6:0)}" cy="${Y(zp)}" r="8" fill="var(--red)"/>${tx(40,24,'axis')}${tx(X(bw.r1),38,'surface')}${tx(294,34,'wall')}${tx(X(rm),322,'particle starts in the middle')}`;
+ $('bowl').innerHTML=s;return {w,q,D,Dc};}
+on(['cn','cq2','cd'],()=>{const r=bowl(0);$('cnO').textContent=(+$('cn').value).toLocaleString('en-US');$('cqO').textContent=f(+$('cq2').value,1);$('cdO').textContent=f(r.D,2);
+ out('cOut',[[f(r.Dc,2)+' µm','cut diameter'],[(Math.round(bw.r2*r.w**2/98.1)*10).toLocaleString('en-US'),'times gravity at the wall'],[f(bV/r.q/60,1)+' min','time in the bowl']]);const ok=r.D>=r.Dc,m=$('cM');m.textContent=ok?'Caught. The particle reaches the wall in time.':'Not caught. The particle leaves with the liquid.';m.style.color=ok?'var(--ok)':'var(--bad)';});animate('bowl','cB',bowl);
+$('sg').innerHTML=`<rect x="52" y="62" width="4" height="26" fill="var(--red)"/>${tx(54,112,'4.5 cm tube')}${tx(116,82,'=')}<ellipse cx="240" cy="66" rx="106" ry="24" fill="var(--pink)" stroke="var(--red)" stroke-width="3"/><path d="M134 66V92A106 24 0 0 0 346 92V66" fill="none" stroke="var(--red)" stroke-width="3"/>${tx(240,71,'196 m²')}${tx(240,142,'15.8 m gravity tank')}${tx(180,163,'tube drawn larger than scale','middle','var(--soft)')}`;
+quiz('exq',[{q:'1. The clear water from a thickener is dirty. The best long-term change is…',o:['A deeper tank','A larger area, or a flocculant'],a:1,why:'A larger area lowers the speed of the water. A flocculant makes the solids settle faster.'},{q:'2. We double the speed of a centrifuge and keep the flow. The cut diameter becomes…',o:['Half','The same','Double'],a:0,why:'D<sub>pc</sub> depends on 1/ω.'},{q:'3. We change the slurry but not the centrifuge or its speed. Σ…',o:['Changes','Stays the same'],a:1,why:'Σ depends only on the machine.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

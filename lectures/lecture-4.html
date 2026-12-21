@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--soft)}.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.rt{display:inline-flex;align-items:center;vertical-align:middle}.rt::before{content:"√";font-size:1.7em;line-height:1;font-weight:400}.rt>span{border-top:2px solid currentColor;padding:2px 2px 0}
+sub{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:22px 0 0;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:17px}.fr{margin:0 2px}}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-3.html">Lecture 3</a><a href="lecture-5.html">Lecture 5</a><a href="../index.html#homework">Homework</a></nav>
+<style>
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}header.top p{color:#fff}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+</style>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 4 · Chapter 2</p>
+<h1>Which machine breaks it best?</h1>
+<p>Size reduction, part 2: crushers, grinders and cutters, how to run them, and how to find the right speed for a ball mill (Coulson &amp; Richardson §2.2.4–2.3).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 4</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">CLO 4: estimate size reduction energy, equipment performance, and select and size equipment. Lecture 3 covered the energy. Today covers selecting and sizing the machines.</p>
+</div></section>
+
+<style>
+.lad{display:grid;gap:14px;margin:16px 0 6px}.lad>div{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center;padding:8px 10px;border-radius:10px;border:2px solid transparent}.lad>div.on{border-color:var(--red);background:var(--pink)}
+.lad .tr{position:relative;height:34px;background:var(--panel);border-radius:6px}.lad .on .tr{background:var(--bg)}.lad .tr i{position:absolute;height:13px;border-radius:4px}.lad .tr i.f{top:3px;background:var(--soft)}.lad .tr i.p{bottom:3px;background:var(--red)}.lad .tr u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink)}
+.ax{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:0 12px;font-size:13px;color:var(--soft)}.ax div{position:relative;height:22px}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:700px){.lad>div{grid-template-columns:1fr;gap:6px}.ax{grid-template-columns:1fr}.ax>i{display:none}}
+</style>
+<section class="band" id="size"><div class="wrap">
+<span class="tag">3–9 min · Size decides the machine</span>
+<h2>No single machine turns a boulder into powder</h2>
+<p class="lede">Each machine works in its own size range. So we use several machines, one after the other.</p>
+<div class="card"><h3>How big is your feed? Move the slider.</h3>
+<label for="fs">Feed size: <span id="fsO"></span></label><input type="range" id="fs" min="-0.7" max="3.17" step="0.01" value="2.48">
+<div class="lad" id="lad"></div><div class="ax"><i></i><div id="ax"></div></div>
+<p class="msg" id="fsM" aria-live="polite"></p>
+<p class="note">Grey bar: feed the machine accepts. Red bar: product it makes. Textbook Table 2.1. Each number on the scale is 100 times the one before it.</p></div>
+<div class="grid2 gap">
+<div class="card"><h3>Reduction ratio</h3><div class="eqn">Reduction ratio = <span class="fr"><i>feed size</i><i>product size</i></span></div>
+<p>A crusher seldom gives more than <b>6 to 8</b>. A grinder can reach <b>100</b>.</p><div class="word"><b>Example:</b> from 300 mm rock to 0.1 mm powder is 300 ÷ 0.1 = <b>3000</b>. One machine cannot do that. We need stages.</div></div>
+<div class="card"><h3>Crusher or grinder?</h3><table><thead><tr><th></th><th>Crusher</th><th>Grinder</th></tr></thead><tbody><tr><td><b>Job</b></td><td>Big pieces to small lumps</td><td>Small lumps to powder</td></tr><tr><td><b>Breaks by</b></td><td>Squeezing</td><td>Blows and rubbing</td></tr><tr><td><b>Machine</b></td><td>Heavy and slow</td><td>Lighter and fast</td></tr><tr><td><b>Feed</b></td><td>Dry</td><td>Dry or wet</td></tr><tr><td><b>Energy per tonne</b></td><td>Low</td><td>High</td></tr></tbody></table></div>
+</div>
+<div class="card gap"><h3>Quick check</h3><div id="sq"></div></div>
+</div></section>
+
+<style>
+.mach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:16px 0 0}.mach .card{padding:16px}.mach svg{display:block;width:100%;height:170px;background:var(--panel);border-radius:10px;margin-bottom:12px}.mach p{margin:0 0 8px;font-size:15.5px}
+@keyframes jaw{50%{transform:rotate(7deg)}}@keyframes gyr{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ips{to{transform:rotate(-360deg)}}@keyframes cut{50%{transform:translateY(26px)}}
+.mv{animation:jaw 1.1s ease-in-out infinite}.mv.g{animation-name:gyr;animation-duration:1.6s}.mv.r{animation:spin 4s linear infinite}.mv.l{animation:ips 4s linear infinite}.mv.h{animation:spin 1.2s linear infinite}.mv.l3{animation:ips 12s linear infinite}.mv.c{animation:cut 1.4s ease-in-out infinite}
+body.still .mv{animation-play-state:paused}
+</style>
+<section class="band alt" id="crushers"><div class="wrap">
+<span class="tag">9–20 min · Crushers</span>
+<h2>Three ways to squeeze a rock</h2>
+<div class="row"><button class="ghost" id="stopA">Stop the machines</button><span class="note">Class videos: Chapter 2 slides 17, 18 and 20.</span></div>
+<div class="mach" id="crush"></div>
+<div class="grid2 gap">
+<div class="card"><h3>Where is the hinge?</h3><svg class="fig" viewBox="0 0 340 190" role="img" aria-label="Two jaw crushers. Blake or Stag type: hinge at the top, the bottom moves. Dodge type: hinge at the bottom, the top moves." id="hinge"></svg>
+<ul class="l" style="margin-top:12px"><li><b>Blake and Stag:</b> the bottom moves most, so rock falls out easily. It <b>seldom clogs</b>.</li><li><b>Dodge:</b> the bottom hardly moves, so the product is <b>more uniform</b>, but it <b>chokes</b> more easily.</li></ul></div>
+<div class="card"><h3>Jaw or gyratory? Tap your answer.</h3><div id="jg"></div></div>
+</div>
+<div class="bridge"><p><b>One part is made weak on purpose.</b> If a lump of metal falls into a jaw crusher, one toggle plate breaks first. It is cheap to replace, like a fuse in your house.</p></div>
+</div></section>
+
+<style>
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.ans input{width:120px;display:block;margin-top:4px}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{margin:0;width:104px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp p b{white-space:nowrap}.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band" id="rolls"><div class="wrap">
+<span class="tag">20–30 min · Sizing the crushing rolls</span>
+<h2>Too big, and the rolls only spin</h2>
+<div class="bridge" style="margin:0 0 22px"><p><b>Think of biting an apple.</b> A small piece goes in. A whole large apple slips off your teeth. Rolls are the same: they must <b>grip</b> the particle.</p></div>
+<div class="grid2">
+<div class="card"><h3>Feed a particle to the rolls</h3>
+<svg class="fig" id="nip" viewBox="0 0 360 300" role="img" aria-label="A particle resting between two rolls, with the angle of nip marked"></svg>
+<label for="np">Particle diameter: <span id="npO"></span> mm</label><input type="range" id="np" min="10" max="120" value="40">
+<label for="ng">Gap between the rolls: <span id="ngO"></span> mm</label><input type="range" id="ng" min="5" max="30" step="0.5" value="12.5">
+<label for="nd">Roll diameter: <span id="ndO"></span> mm</label><input type="range" id="nd" min="300" max="1200" step="50" value="1000">
+<div class="outs" id="nipO"></div><p class="msg" id="nipM" aria-live="polite"></p></div>
+<div><div class="card"><h3>The angle of nip, 2α</h3><p>Draw a line where each roll touches the particle. The angle between the two lines is the <b>angle of nip</b>.</p>
+<div class="eqn">cos α = <span class="fr"><i>r<sub>1</sub> + b</i><i>r<sub>1</sub> + r<sub>2</sub></i></span></div>
+<table><tbody><tr><td><b>r<sub>1</sub></b></td><td>radius of the roll</td></tr><tr><td><b>r<sub>2</sub></b></td><td>radius of the particle</td></tr><tr><td><b>b</b></td><td>half of the gap (the gap is 2b)</td></tr></tbody></table>
+<div class="word"><b>Rule for steel rolls:</b> 2α must be about 32° or less. Above that, the particle slips.</div></div>
+<div class="card gap"><h3>How much can the rolls handle?</h3><p>Imagine a flat ribbon of rock coming out of the gap:</p><div class="eqn">ṁ = gap × width × roll speed × ρ<sub>bulk</sub></div><p style="margin:0">Real rolls give only <b>one-tenth to one-third</b> of this, because the ribbon has holes in it. The roll speed is at the surface: <b>π&nbsp;D&nbsp;N</b>.</p></div></div>
+</div>
+<div class="card gap"><h3>Textbook Example 2.2: crushing rolls</h3><p>Rolls of <b>1 m</b> diameter are set <b>12.5 mm</b> apart. The angle of nip is <b>31°</b>. What is the largest particle we should feed? Then find the throughput if the real capacity is <b>12%</b> of the theoretical. The rolls run at <b>2.0 Hz</b>, the working face is <b>0.4 m</b> long and the bulk density is <b>2500 kg/m³</b>.</p><div data-ex="1"></div></div>
+</div></section>
+
+<section class="band alt" id="grinders"><div class="wrap">
+<span class="tag">30–37 min · Grinders and cutters</span>
+<h2>From small lumps to powder</h2>
+<div class="mach" id="grind"></div>
+<div class="grid2 gap">
+<div class="card"><h3>Six questions before you choose</h3><table><thead><tr><th>Ask</th><th>Why it matters</th></tr></thead><tbody><tr><td><b>Feed size?</b></td><td>The piece must fit and be gripped.</td></tr><tr><td><b>Product size?</b></td><td>Finer needs rubbing and more energy.</td></tr><tr><td><b>How hard?</b></td><td>Hard rock wears the machine, so run it slowly.</td></tr><tr><td><b>Brittle or fibrous?</b></td><td>Brittle breaks. Fibres must be torn.</td></tr><tr><td><b>Plastic or sticky?</b></td><td>It bends or clogs. Cut it, or cool it first.</td></tr><tr><td><b>Can it burn or explode?</b></td><td>Grind it wet or in an inert gas.</td></tr></tbody></table></div>
+<div class="card"><h3>Quick check</h3><div id="gq"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="circuit"><div class="wrap">
+<span class="tag">37–44 min · How we run the mill</span>
+<h2>Send the big pieces back</h2>
+<div class="grid2">
+<div class="card"><h3>Open circuit: one pass</h3><svg class="fig" viewBox="0 0 360 90" role="img" aria-label="Feed goes to the mill, then product leaves" id="open"></svg><p style="margin:12px 0 0">Simple and cheap. But some pieces stay too big, and others become too fine. Use it for a <b>coarse product</b> and <b>small reduction ratios</b>.</p></div>
+<div class="card"><h3>Closed circuit: check and return</h3><svg class="fig" viewBox="0 0 360 150" role="img" aria-label="Feed goes to the mill, then to a screen. Fine material leaves as product and oversize returns to the mill" id="closed"></svg><p style="margin:12px 0 0">A screen or cyclone sorts the product. Big pieces go <b>back to the mill</b>. This is usually the better choice.</p></div>
+</div>
+<div class="card gap"><h3>How much returns? Fresh feed is 20 t/h</h3><div class="grid2"><div><label for="rf">Part of the mill output that is fine enough: <span id="rfO"></span>%</label><input type="range" id="rf" min="20" max="100" step="5" value="40"><div class="outs" id="rfOut"></div></div>
+<div><p><b>At steady state, product out = fresh feed in.</b> So the mill must handle more than the fresh feed:</p><div class="eqn">Mill flow = <span class="fr"><i>fresh feed</i><i>fraction fine enough</i></span></div><p class="note">This assumes the screen separates perfectly. Real screens and cyclones do not.</p></div></div></div>
+<div class="grid2 gap">
+<div class="card"><h3>Free crushing or choke feeding?</h3><table><thead><tr><th></th><th>Free</th><th>Choke</th></tr></thead><tbody><tr><td><b>Feed</b></td><td>Slow, pieces leave easily</td><td>Machine kept full</td></tr><tr><td><b>Time inside</b></td><td>Short</td><td>Long</td></tr><tr><td><b>Fines</b></td><td>Few</td><td>Many</td></tr><tr><td><b>Energy</b></td><td>Lower</td><td>High</td></tr><tr><td><b>Use it for</b></td><td>Normal work</td><td>Small amounts, one machine only</td></tr></tbody></table></div>
+<div class="card"><h3>Dry or wet?</h3><p><b>Wet grinding gives you:</b></p><ul class="l"><li>20–30% less power</li><li>More capacity</li><li>No dust and fewer fines</li></ul><p style="margin-top:12px"><b>But you pay with:</b></p><ul class="l"><li>About 20% more wear on the balls</li><li>Perhaps a dryer afterwards</li></ul><div class="word">Avoid <b>5–50% moisture</b>. In that range the powder sticks together in balls.</div></div>
+</div>
+<div class="card gap"><h3>Quick check</h3><div id="cq"></div></div>
+</div></section>
+
+<style>
+.zone{position:relative;display:grid;grid-template-columns:50fr 25fr 25fr 40fr;border-radius:8px;overflow:hidden;margin:26px 0 4px;font-size:13px;font-weight:700;text-align:center}.zone span{padding:8px 2px;background:var(--rock)}.zone span.g{background:var(--ok);color:var(--bg)}.zone span.x{background:var(--red);color:#fff}
+.zw{position:relative}.zw u{position:absolute;top:-20px;width:0;height:0;margin-left:-9px;border:9px solid transparent;border-top:14px solid var(--ink)}
+</style>
+<section class="band alt" id="ball"><div class="wrap">
+<span class="tag">44–56 min · Ball mill speed</span>
+<h2>Spin it too fast and nothing is ground</h2>
+<p class="lede">A ball mill is a turning drum, 30 to 50% full of steel or flint balls. The balls must <b>fall</b> on the feed to break it.</p>
+<div class="grid2">
+<div class="card"><h3>Run the mill</h3><svg class="fig" id="mill" viewBox="0 0 300 270" role="img" aria-label="Moving balls inside a turning ball mill"></svg>
+<div class="zw"><div class="zone"><span>Too slow</span><span class="g">Best</span><span>Fast</span><span class="x">Stuck</span></div><u id="zu"></u></div><p class="note" style="margin:0 0 10px">Best range: 50 to 75% of the critical speed.</p>
+<label for="bs">Mill speed: <span id="bsO"></span> rpm</label><input type="range" id="bs" min="5" max="80" value="25">
+<label for="bd">Mill diameter: <span id="bdO"></span> m</label><input type="range" id="bd" min="0.4" max="3" step="0.05" value="1.2">
+<label for="bb">Ball diameter: <span id="bbO"></span> mm</label><input type="range" id="bb" min="12" max="125" value="50">
+<div class="outs" id="bO"></div><p class="msg" id="bM" aria-live="polite"></p><div class="row"><button class="ghost" id="bP">Pause</button></div><p class="note" style="margin-top:8px">A simplified picture of the ball paths. Real balls also hit each other.</p></div>
+<div><div class="bridge" style="margin:0 0 16px"><p><b>Think of a bucket of water.</b> Swing it over your head slowly and you get wet. Swing it fast and the water stays in. In a mill we <b>want</b> the balls to fall, like the water in the slow bucket.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Look at a ball at the top</h3><p>Two effects: its weight pulls it down, and the spinning keeps it on the wall. At the <b>critical speed</b> they are equal:</p><div class="eqn">m ω<sub>c</sub>² (R − r) = m g</div></div></div>
+<div class="card"><div class="no">2</div><div><h3>The mass cancels</h3><p>So a heavy ball and a light ball of the same size stick at the same speed.</p><div class="eqn">ω<sub>c</sub> = <span class="rt"><span><span class="fr"><i>g</i><i>R − r</i></span></span></span></div></div></div>
+<div class="card"><div class="no">3</div><div><h3>Change to turns per second</h3><p>One turn is 2π radians.</p><div class="eqn">N<sub>c</sub> = <span class="fr"><i>1</i><i>2π</i></span><span class="rt"><span><span class="fr"><i>g</i><i>R − r</i></span></span></span></div></div></div>
+</div>
+<div class="word" style="background:var(--bg)"><b>R</b> is the <b>radius</b> of the mill and <b>r</b> is the <b>radius</b> of the ball, both in metres. If the question gives diameters, divide by 2 first.</div></div>
+</div>
+<div class="grid2 gap">
+<div class="card"><h3>Solved example: critical speed</h3><p>The mill is <b>450 mm</b> in diameter and the balls are <b>25 mm</b> in diameter. Find the critical speed.</p>
+<ol class="stp"><li><h4>Change to radius, in metres</h4><p>R = 0.450 ÷ 2 = 0.225 m<br>r = 0.025 ÷ 2 = 0.0125 m<br>R − r = <b>0.2125 m</b></p></li><li><h4>Put the numbers in</h4><p>N<sub>c</sub> = <span class="fr"><i>1</i><i>2π</i></span> × <span class="rt"><span><span class="fr"><i>9.81</i><i>0.2125</i></span></span></span> = <span class="fr"><i>6.794</i><i>6.283</i></span> = <b>1.08 turns/s</b></p></li><li><h4>Change to rpm</h4><p>1.081 × 60 = <b>65 rpm</b></p></li></ol></div>
+<div class="card"><h3>Example 6: now you try</h3><p>The mill is <b>500 mm</b> in diameter and the balls are <b>40 mm</b> in diameter. The mill runs at <b>50%</b> of its critical speed. Find the operating speed.</p><div data-ex="2"></div></div>
+</div>
+</div></section>
+
+<style>
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.job{display:grid;grid-template-columns:40px minmax(0,1fr) 240px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.job>b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff}.job select{width:100%}.job .why{grid-column:2/-1;margin:0;font-size:15px;color:var(--soft)}.job .why:empty{display:none}.job p{margin:0}
+@media(max-width:700px){.job{grid-template-columns:40px 1fr}.job select,.job .why{grid-column:1/-1}}
+</style>
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">56–70 min · Group challenge</span>
+<h2>You are the plant engineer</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer">14:00</div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><h3>Part A: choose the machine for each job</h3><p>Use each machine once. Agree as a team and be ready to give <b>one reason</b>.</p><div id="jobs"></div><div class="row" style="margin-top:16px"><button id="jChk">Check our choices</button><button class="ghost" id="jWhy">Show the reasons</button></div><p class="msg" id="jM" aria-live="polite"></p></div>
+<div class="card gap"><h3>Part B · Textbook Example 2.3: this mill is not working</h3><p>A ball mill is <b>1.2 m</b> in diameter and runs at <b>0.80 Hz</b>. The product is still coarse. What is wrong, and what speed do you suggest? The balls are small, so take r&nbsp;=&nbsp;0. For the new speed, use 60% of the critical speed.</p><div data-ex="3"></div><div id="bq"></div></div>
+</div></section>
+
+<style>
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+</style>
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol style="padding-left:20px;margin:0"><li style="margin-bottom:10px"><b>Crushing rolls.</b> Rolls of 0.8 m diameter are set 10 mm apart, with an angle of nip of 30°. The face is 0.3 m long, the speed is 1.5 Hz, the bulk density is 1600 kg/m³ and the real capacity is 15% of the theoretical. Find the largest particle diameter and the throughput in kg/s.</li><li><b>Textbook Problem 2.5.</b> Take the average product size from the screen analysis. State which energy law you chose, and why.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 5</h3><p>Chapter 3 begins: what happens when a particle moves through a fluid? We start with the drag force and Stokes’ law.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More machines in your textbook</h2>
+<div class="grid2"><div class="card"><table><thead><tr><th>Machine</th><th>What to remember</th></tr></thead><tbody id="more"></tbody></table></div>
+<div><div class="card" style="background:var(--pink)"><h3>How do you grind rubber? Freeze it.</h3><p style="margin:0">Rubber, wax and many plastics bend and do not break. In <b>cryogenic grinding</b>, liquid nitrogen at about −196 °C makes them brittle. Then they break like glass. The nitrogen is expensive, so we cut the pieces small first. Small pieces cool faster.</p></div>
+<div class="card gap"><h3>Four ways to a finer ball mill product</h3><ul class="l"><li><b>Feed more slowly</b>, so the material stays longer.</li><li><b>Use heavier balls</b>, such as a denser metal.</li><li><b>Use smaller balls</b>, if the feed is not too big.</li><li><b>Reduce the slope</b> of the mill.</li></ul><p class="note" style="margin:12px 0 0">Coulson &amp; Richardson §2.3.3.</p></div></div></div>
+</div></section>
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const plan=[['0–3','Learning objectives','objectives'],['3–9','Size decides the machine','size'],['9–20','Crushers','crushers'],['20–30','Sizing the rolls · Example 2.2','rolls'],['30–37','Grinders and cutters','grinders'],['37–44','Open and closed circuits','circuit'],['44–56','Ball mill speed · Example 6','ball'],['56–70','Group challenge · Example 2.3','challenge'],['70–75','Exit ticket','exit']];
+$('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+$('nav').innerHTML=[['objectives','Objectives'],['size','Size'],['crushers','Crushers'],['rolls','Rolls'],['grinders','Grinders'],['circuit','Circuits'],['ball','Ball mill'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']].map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+const objs=[['Use feed size, product size and reduction ratio to choose a class of machine.','size','Size decides the machine'],['Explain how jaw, gyratory and roll crushers work, and compare them.','crushers','Crushers'],['Find the largest feed and the throughput of crushing rolls.','rolls','Example 2.2'],['Match a grinder or cutter to the material and the product.','grinders','Grinders, and challenge part A'],['Compare open and closed circuits, and calculate the mill flow with recycle.','circuit','Open and closed circuits'],['Calculate the critical speed of a ball mill and choose a good operating speed.','ball','Examples 6 and 2.3']];
+$('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+$('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+$('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===6?'All 6 ticked. Well done.':`${n} of 6 ticked. Review the rest before the next lecture.`;});
+
+function quiz(el,qs){el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(el.id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+
+// size ladder (textbook Table 2.1, mm)
+const cls=[['Coarse crusher',40,1500,5,50,'1500–40 mm','50–5 mm'],['Intermediate crusher',5,50,.1,5,'50–5 mm','5–0.1 mm'],['Fine crusher (mill)',2,5,.09,.11,'5–2 mm','0.1 mm'],['Colloid mill',.18,.22,1e-5,.2,'0.2 mm','down to 0.01 µm']],lg=v=>(Math.log10(v)+5)/8.3*100;
+$('ax').innerHTML=[[1e-4,'0.1 µm'],[.01,'10 µm'],[1,'1 mm'],[100,'100 mm']].map(a=>`<span style="left:${lg(a[0])}%">${a[1]}</span>`).join('');
+function ladder(){const v=10**+$('fs').value,t=v>=10?f(v,0):f(v,1);$('fsO').textContent=t+' mm';const hit=[];
+ $('lad').innerHTML=cls.map(c=>{const on=v>=c[1]*.995&&v<=c[2]*1.005;if(on)hit.push(c[0].toLowerCase());return `<div class="${on?'on':''}"><span><b>${c[0]}</b><br><span class="note">${c[5]} → ${c[6]}</span></span><div class="tr"><i class="f" style="left:${lg(c[1])}%;width:${lg(c[2])-lg(c[1])}%"></i><i class="p" style="left:${lg(c[3])}%;width:${lg(c[4])-lg(c[3])}%"></i><u style="left:${lg(v)}%"></u></div></div>`;}).join('');
+ $('fsM').textContent=hit.length?`Start with: ${hit.join(' or ')}.`:'This size falls between the classes. Check what the machine maker allows.';}
+$('fs').addEventListener('input',ladder);ladder();
+quiz($('sq'),[{q:'A crusher takes 120 mm rock and gives 20 mm product. What is the reduction ratio?',o:['0.17','6','100'],a:1,why:'120 ÷ 20 = 6. This is normal for a crusher.'},{q:'We need 300 mm rock as 0.1 mm powder. What should we buy?',o:['One very strong crusher','One ball mill','Coarse crusher, then intermediate, then fine'],a:2,why:'A total ratio of 3000 is too much for one machine. A ball mill only takes feed up to about 50 mm.'}]);
+
+// machine drawings
+const rk='fill="var(--rock)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"',rd='fill="var(--red)"',bk='fill="var(--ink)"',wh='stroke="#fff" stroke-width="4"';
+const stone=(x,y,r)=>`<path d="M${[[-1,-.2],[-.5,-.9],[.4,-1],[1,-.3],[.8,.7],[0,1],[-.8,.7]].map(p=>(x+p[0]*r).toFixed(1)+' '+(y+p[1]*r).toFixed(1)).join('L')}z" ${rk}/>`,stones=a=>a.map(s=>stone(...s)).join('');
+const roll=(x,y,r,c)=>`<g class="mv ${c}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r}" ${rd}/><path d="M${x-r*.7} ${y}H${x+r*.7}M${x} ${y-r*.7}V${y+r*.7}" ${wh}/></g>`;
+const dust=(x,y,n)=>Array.from({length:n},(_,i)=>`<circle cx="${x+(i*37%44)-22}" cy="${y+(i*23%16)}" r="${1.4+i%3*.5}" fill="var(--soft)"/>`).join('');
+const ham=Array.from({length:6},(_,i)=>`<rect x="111" y="30" width="18" height="32" rx="3" transform="rotate(${i*60} 120 85)" ${bk}/>`).join('');
+const card=m=>`<div class="card"><svg viewBox="0 0 240 170" role="img" aria-label="${m[0]}">${m[1]}</svg><h3>${m[0]}</h3><p>${m[2]}</p><ul class="l">${m[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+$('crush').innerHTML=[
+['Jaw crusher',`<path d="M62 14h16l26 124H88z" ${bk}/><g class="mv" style="transform-origin:176px 16px"><path d="M168 14h16l-40 124h-16z" ${rd}/></g>${stones([[118,28,20],[122,66,14],[117,96,9],[112,124,5.5],[112,150,5],[126,155,4.5],[102,156,4]])}`,'A moving jaw squeezes rock against a fixed jaw, again and again.',['Takes the <b>largest feed</b>','Works in strokes, so it needs a <b>heavy flywheel</b>','Cheap to buy']],
+['Gyratory crusher',`<path d="M34 14h14l44 118H78zM206 14h-14l-44 118h14z" ${bk}/><g class="mv g" style="transform-origin:120px 4px"><path d="M113 8h14l14 118H99z" ${rd}/></g>${stones([[78,32,16],[164,34,15],[91,74,9],[152,78,9],[95,104,5],[146,106,5],[92,150,5],[110,156,4.5],[132,151,5],[148,157,4]])}`,'A cone swings in a circle inside a bowl. One side is always squeezing.',['<b>Continuous</b>, so the load is smooth','<b>High capacity</b>, less power per tonne','Expensive, so only for large plants']],
+['Crushing rolls',`${roll(66,92,48,'r')}${roll(174,92,48,'l')}${stones([[120,40,15],[104,10,11],[139,12,9],[120,136,5],[112,150,4.5],[127,153,5]])}`,'Two rolls turn towards each other and pull the rock down through the gap.',['Ratio of only about <b>4 to 1</b>','<b>Few fines</b>','Good for oil seeds and abrasive rock']]].map(card).join('');
+const jet=[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 120 85)"><path d="M132 12L98 30" stroke="var(--red)" stroke-width="6"/><path d="M92 33l12-11 5 11z" ${rd}/></g>`).join('');
+$('grind').innerHTML=[
+['Hammer mill',`<path d="M92 24V4h56v20" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M92 24A68 68 0 0 0 76 137M148 24A68 68 0 0 1 164 137" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M76 137A68 68 0 0 0 164 137" fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="5 5"/><g class="mv h" style="transform-origin:120px 85px">${ham}<circle cx="120" cy="85" r="32" ${rd}/><circle cx="120" cy="85" r="6" fill="#fff"/></g>${stones([[120,14,8]])}${dust(120,157,10)}`,'Fast hammers hit the feed until it passes the screen.',['Brittle <b>and fibrous</b> materials','The screen sets the product size','Makes a lot of fines']],
+['Roller mill',`${roll(72,88,44,'r')}${roll(168,88,44,'l3')}${stones([[120,48,9],[112,24,7],[129,22,7]])}${dust(120,134,18)}<text x="72" y="158" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">fast</text><text x="168" y="158" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">slow</text>`,'Two rolls turn at different speeds. They squeeze and tear.',['One roll is about <b>3 times faster</b>','Used for <b>flour</b> and paint pigments']],
+['Ball mill',`<circle cx="120" cy="85" r="70" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>${[[62,98],[74,114],[90,128],[107,138],[126,140],[76,92],[90,106],[106,117],[124,120],[143,132],[92,86],[108,97],[125,101],[143,113]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="8" ${rd}/>`).join('')}<path d="M96 33a58 58 0 0 1 50 0" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M154 38l-13-11-3 12z" ${bk}/>`,'A turning drum lifts balls, and they fall on the feed. They also rub it.',['Feed up to about <b>50 mm</b>','<b>Any hardness</b>, wet or dry','Safe for explosives in an inert gas']],
+['Fluid-energy mill',`<circle cx="120" cy="85" r="62" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>${jet}<circle cx="120" cy="85" r="15" ${bk}/>${dust(95,70,9)}${dust(146,98,9)}${dust(112,112,7)}`,'Jets of air or steam throw the particles at each other.',['Product of <b>1 to 10 µm</b>','Feed must already be small, about 0.5 mm','Uses the <b>most energy</b> per kg']],
+['Cutter',`<path d="M20 104h200v16H20z" ${bk}/><g fill="var(--rock)" stroke="var(--ink)" stroke-width="2.5"><path d="M20 82h104v22H20z"/><path d="M150 82h22v22h-22zM182 82h22v22h-22z"/></g><g class="mv c"><path d="M122 14h26v52l-26 12z" ${rd}/></g>`,'Sharp knives cut the sheet or the strand.',['For <b>soft or tough</b> material that bends','Gives a <b>definite size and shape</b>']]].map(card).join('')+`<div class="card" style="background:var(--pink)"><h3>You have these at home</h3><p>Each kitchen tool works like a machine:</p><ul class="l"><li><b>Blender:</b> fast blades hit the food, like a hammer mill.</li><li><b>Pepper grinder:</b> two surfaces rub and tear, like an attrition mill.</li><li><b>Nutcracker:</b> slow squeezing, like a jaw crusher.</li><li><b>Knife:</b> a cutter.</li></ul></div>`;
+$('stopA').addEventListener('click',()=>{const s=document.body.classList.toggle('still');$('stopA').textContent=s?'Start the machines':'Stop the machines';});if(still)$('stopA').hidden=true;
+const tx=(x,y,t,a='middle',w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,Arial" font-size="15" font-weight="${w}" fill="var(--ink)">${t}</text>`;
+const hj=(x,top)=>`<path d="M${x-34} 24h12l14 110h-14z" ${bk}/><path d="M${x+40} 24h14l-30 110h-14z" ${rd}/><circle cx="${top?x+47:x+17}" cy="${top?24:134}" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>${top?`<path d="M${x+32} 126h30" stroke="var(--ink)" stroke-width="4"/><path d="M${x+72} 126l-14-7v14z" ${bk}/>`:`<path d="M${x+62} 36h22" stroke="var(--ink)" stroke-width="4"/><path d="M${x+94} 36l-14-7v14z" ${bk}/>`}`;
+$('hinge').innerHTML=hj(76,1)+hj(232,0)+tx(84,160,'Blake, Stag','middle',700)+tx(84,179,'hinge at the top')+tx(250,160,'Dodge','middle',700)+tx(250,179,'hinge at the bottom');
+const JG=['Jaw','Gyratory'];quiz($('jg'),[{q:'It can take the biggest boulders.',o:JG,a:0,why:'The jaw crusher has a large opening at the top.'},{q:'It crushes all the time, so the motor load is smooth.',o:JG,a:1,why:'Some part of the cone is always squeezing.'},{q:'We have a small quarry and little money.',o:JG,a:0,why:'A gyratory crusher costs more, so it only pays off for large quantities.'},{q:'It uses less power for each tonne.',o:JG,a:1,why:'The load is smooth and continuous.'}]);
+
+// angle of nip
+function nip(){const d=+$('np').value,g=+$('ng').value,D=+$('nd').value,r1=D/2,r2=d/2,b=g/2;$('npO').textContent=d;$('ngO').textContent=f(g,1);$('ndO').textContent=D;
+ if(d<=g){$('nip').innerHTML=tx(180,150,'This particle falls through the gap.');$('nipO').innerHTML='';$('nipM').textContent='Smaller than the gap, so the rolls do not crush it.';$('nipM').style.color='var(--ink)';return;}
+ const a=Math.acos((r1+b)/(r1+r2)),deg=2*a*180/Math.PI,h=(r1+r2)*Math.sin(a),ok=deg<=32,top=h+r2*1.25,low=Math.max(22,top*.18),k=290/(top+low),X=x=>180+x*k,Y=y=>6+(top-y)*k;
+ const cx=r2*Math.cos(a),cy=h-r2*Math.sin(a),L=r2*1.5,ux=Math.sin(a),uy=Math.cos(a),yv=h-r2/Math.sin(a),hi=r2*.9,ln=s=>`<path d="M${X(0)} ${Y(yv)}L${X(s*(cx+ux*hi))} ${Y(cy+uy*hi)}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>`,ar=r2/Math.sin(a)*.42;
+ $('nip').innerHTML=`<circle cx="${X(-r1-b)}" cy="${Y(0)}" r="${r1*k}" ${rd}/><circle cx="${X(r1+b)}" cy="${Y(0)}" r="${r1*k}" ${rd}/><circle cx="180" cy="${Y(h)}" r="${r2*k}" ${rk}/>${ln(1)}${ln(-1)}<path d="M${X(-ar*ux)} ${Y(yv+ar*uy)}A${ar*k} ${ar*k} 0 0 1 ${X(ar*ux)} ${Y(yv+ar*uy)}" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="62" y="270" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Roll</text><text x="298" y="270" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Roll</text><text x="180" y="${Y(h)+6}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${d} mm</text>`;
+ $('nipO').innerHTML=`<div class="key"><b>${f(deg,1)}°</b><span>Angle of nip, 2α</span></div><div><b>${f(2*((r1+b)/Math.cos(16*Math.PI/180)-r1),0)} mm</b><span>Largest particle at 32°</span></div>`;
+ $('nipM').textContent=ok?'The rolls grip it and pull it down.':'Too big. It slips and sits on top of the rolls.';$('nipM').style.color=ok?'var(--ok)':'var(--bad)';}
+['np','ng','nd'].forEach(i=>$(i).addEventListener('input',nip));nip();
+quiz($('gq'),[{q:'We want plastic sheet as equal small cubes.',o:['Ball mill','Cutter','Jaw crusher'],a:1,why:'Plastic bends, so it must be cut. Cutting also gives a definite shape.'},{q:'Which mill gives about 5 µm?',o:['Crushing rolls','Hammer mill','Fluid-energy mill'],a:2,why:'Its range is 1 to 10 µm.'},{q:'Why are the hammers on a hinge?',o:['So they swing back if a hard piece comes','To save metal'],a:0,why:'A hard lump pushes the hammer back, so the mill is not damaged.'}]);
+
+// circuits
+const bx=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${c?'var(--red)':'var(--bg)'}" stroke="var(--red)" stroke-width="2.5"/><text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="700" fill="${c?'#fff':'var(--ink)'}">${t}</text>`,arr=(a,b,y)=>`<path d="M${a} ${y}H${b-8}" stroke="var(--ink)" stroke-width="3"/><path d="M${b} ${y}l-11-6v12z" ${bk}/>`;
+$('open').innerHTML=arr(58,134,45)+bx(136,25,88,'Mill',1)+arr(226,292,45)+tx(30,50,'Feed')+tx(326,50,'Product');
+$('closed').innerHTML=tx(24,105,'Feed')+arr(46,90,100)+bx(92,80,64,'Mill',1)+arr(158,194,100)+bx(196,80,72,'Screen')+arr(270,298,100)+tx(330,105,'Product')+`<path d="M232 80V34H124V68" fill="none" stroke="var(--red)" stroke-width="3"/><path d="M124 78l-7-13h14z" ${rd}/>`+tx(178,24,'Too big: go back');
+function rec(){const x=+$('rf').value/100,m=20/x;$('rfO').textContent=f(x*100,0);$('rfOut').innerHTML=`<div class="key"><b>${f(m,1)} t/h</b><span>The mill must handle</span></div><div><b>${f(m-20,1)} t/h</b><span>Goes back</span></div><div><b>20 t/h</b><span>Product out</span></div>`;}
+$('rf').addEventListener('input',rec);rec();
+quiz($('cq'),[{q:'Half of the mill output is fine enough. Fresh feed is 30 t/h. How much must the mill handle?',o:['15 t/h','30 t/h','60 t/h'],a:2,why:'30 ÷ 0.5 = 60 t/h. Then 30 t/h leaves and 30 t/h goes back.'},{q:'Why is a closed circuit better for a fine product?',o:['Each piece leaves when it is small enough','The mill turns faster','It needs no screen'],a:0,why:'We do not waste energy on grinding the fine pieces again.'}]);
+
+// ball mill: Davis paths when balls are thrown, a rolling bed at low speed
+const G=9.81,layers=[[1,17],[.84,14],[.68,11],[.52,8]],balls=layers.flatMap(([q,n])=>Array.from({length:n},(_,i)=>({q,p:(i+q*3)/n%1})));
+$('mill').innerHTML=`<circle cx="150" cy="135" r="122" fill="var(--bg)" stroke="var(--ink)" stroke-width="8"/><g id="lift">${Array.from({length:12},(_,i)=>`<rect x="146" y="16" width="8" height="9" ${bk} transform="rotate(${i*30} 150 135)"/>`).join('')}</g>`+balls.map(()=>`<circle r="7.5" ${rd} stroke="var(--bg)" stroke-width="1"/>`).join('');
+const dots=[...$('mill').querySelectorAll('circle')].slice(1);let turn=0,last=0,run=!still,vis=true;
+const S=()=>{const D=+$('bd').value,d=+$('bb').value/1000,n=+$('bs').value,R=D/2-d/2,wc=Math.sqrt(G/R),w=n*2*Math.PI/60;return{D,d,n,R,w,nc:wc*60/2/Math.PI,x:w/wc};};
+function paint(dt){const s=S(),{R,w}=s,px=104/R;turn+=w*dt;$('lift').setAttribute('transform',`rotate(${turn*180/Math.PI%360} 150 135)`);
+ balls.forEach((b,i)=>{const rho=R*b.q,c=s.x>=1?s.x*s.x*b.q:(.44+.56*s.x)**2*b.q**.5;let T,x,y;const pol=t=>{x=rho*Math.sin(t);y=rho*Math.cos(t);};
+  if(c>=1){T=2*Math.PI/w;b.p=(b.p+dt/T)%1;pol(b.p*2*Math.PI);}
+  else if(s.x<.5){const h=.2*R,gm=Math.acos(h/rho),be=Math.PI*(1+.1+.3*s.x),t1=2*gm/w,t2=t1*.55;T=t1+t2;b.p=(b.p+dt/T)%1;const t=b.p*T;if(t<t1)pol(be-gm+w*t);else{const k=(t-t1)/t2;pol(be+gm);const x0=x,y0=y;pol(be-gm);x=x0+(x-x0)*k;y=y0+(y-y0)*k;}}
+  else{const a=Math.acos(c),v=Math.sqrt(G*rho*c),t1=(2*Math.PI-4*a)/w,t2=4*v*Math.sin(a)/G;T=t1+t2;b.p=(b.p+dt/T)%1;const t=b.p*T;if(t<t1)pol(3*a+w*t);else{const u=t-t1;x=-rho*Math.sin(a)+v*Math.cos(a)*u;y=rho*Math.cos(a)+v*Math.sin(a)*u-G*u*u/2;}}
+  dots[i].setAttribute('cx',(150+x*px).toFixed(1));dots[i].setAttribute('cy',(135-y*px).toFixed(1));});}
+function mill(){const s=S(),p=s.x*100;$('bsO').textContent=s.n;$('bdO').textContent=f(s.D,2);$('bbO').textContent=f(s.d*1000,0);$('zu').style.left=Math.min(p,138)/140*100+'%';
+ $('bO').innerHTML=`<div class="key"><b>${f(s.nc,1)} rpm</b><span>Critical speed</span></div><div><b>${f(p,0)}%</b><span>You are at this % of critical</span></div>`;
+ const m=p<50?['Too slow. The balls only roll over each other.','bad']:p<=75?['Good. The balls fall on the feed and break it.','ok']:p<100?['Too fast. The balls hit the wall and wear it.','bad']:['Stuck. The outer balls stay on the wall, so there is little grinding.','bad'];$('bM').textContent=m[0];$('bM').style.color=`var(--${m[1]})`;if(!run)paint(0);}
+['bs','bd','bb'].forEach(i=>$(i).addEventListener('input',mill));const pb=()=>$('bP').textContent=run?'Pause':'Play';$('bP').addEventListener('click',()=>{run=!run;pb();});pb();
+const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($('mill'));
+paint(0);mill();requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)paint(dt);requestAnimationFrame(loop);});
+
+// examples: f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,Q=x=>`<span class="rt"><span>${x}</span></span>`,NC='N<sub>c</sub>',R1='r<sub>1</sub>',R2='r<sub>2</sub>';
+const EX={
+1:{u:'Use metres for the angle formula. Give the particle <b>diameter</b> in mm.',f:[['Largest particle diameter','mm',50.7,1.1],['Surface speed of the rolls','m/s',6.283,.05],['Throughput','kg/s',9.42,.15]],
+ k:[['Roll radius, '+R1,'1 m ÷ 2 = 0.5 m'],['Half gap, b','12.5 mm ÷ 2 = 6.25 mm = 0.00625 m'],['Half angle, α','31° ÷ 2 = 15.5°'],['Speed, N','2.0 turns/s'],['Width of the face','0.4 m'],['Bulk density','2500 kg/m³']],
+ s:[['Find '+R1+' + '+R2,`cos 15.5° = 0.9636<br>${R1} + ${R2} = ${F('0.5 + 0.00625','0.9636')} = <b>0.5254 m</b>`],
+ ['Find the particle size',`${R2} = 0.5254 − 0.5 = 0.0254 m = 25.4 mm<br>This is the radius. Diameter = 2 × 25.4 = <b>about 51 mm</b>`],
+ ['Find the surface speed','Speed = π D N = π × 1 × 2.0 = <b>6.28 m/s</b>'],
+ ['Find the theoretical flow','Area of the gap = 0.0125 × 0.4 = 0.005 m²<br>Flow = 0.005 × 6.283 = <b>0.0314 m³/s</b>'],
+ ['Find the real throughput','0.0314 × 0.12 × 2500 = <b>9.4 kg/s</b>'],
+ ['Check','Reduction ratio = 51 ÷ 12.5 = 4.1. Rolls normally give about 4 ✓'],
+ ['If you look in the textbook','The book gives 25 mm, which is the radius, and 3.0 kg/s. It multiplies the area by 2.0 as if the speed were 2.0 m/s. But 2.0 Hz is turns per second, so we need π D N.']]},
+2:{u:'Change diameters to radii, in metres. Multiply by 60 for rpm.',f:[['Critical speed, '+NC,'rpm',62.4,.5],['Operating speed','rpm',31.2,.3]],
+ k:[['Mill radius, R','500 mm ÷ 2 = 0.250 m'],['Ball radius, r','40 mm ÷ 2 = 0.020 m'],['Operating speed','50% of critical']],
+ s:[['Find R − r','0.250 − 0.020 = <b>0.230 m</b>'],['Find the critical speed',`${NC} = ${F('1','2π')} × ${Q(F('9.81','0.230'))} = ${F('6.531','6.283')} = <b>1.039 turns/s</b><br>1.039 × 60 = <b>62.4 rpm</b>`],['Find the operating speed','0.5 × 62.4 = <b>31.2 rpm</b>']]},
+3:{u:'Hz means turns per second. Keep the speeds in Hz.',f:[['Critical speed, '+NC,'Hz',.644,.008],['Now running at','% of critical',124.3,2],['Suggested speed','Hz',.386,.01]],
+ k:[['Mill radius, R','1.2 m ÷ 2 = 0.6 m'],['Ball radius, r','0 (small balls)'],['Speed now','0.80 Hz']],
+ s:[['Find the critical speed',`${NC} = ${F('1','2π')} × ${Q(F('9.81','0.6'))} = ${F('4.04','6.283')} = <b>0.644 Hz</b>`],['Compare with the speed now',`${F('0.80','0.644')} = 1.24, or <b>124% of critical</b><br>The balls are stuck to the wall.`],['Suggest a new speed','0.6 × 0.644 = <b>0.39 Hz</b>, about 23 rpm'],['Say it simply','Run the mill at about <b>half</b> of its present speed.']]}};
+document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4><p>${r[1]}</p></li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value)-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});
+
+// challenge
+const MA=['Ball mill','Crushing rolls','Cutter','Fluid-energy mill','Gyratory crusher','Hammer mill','Jaw crusher'];
+const jobs=[['A small quarry has boulders up to 1 m. It needs a cheap first machine.','Jaw crusher','It takes the largest feed and costs little to buy.'],['A huge copper mine crushes rock all day. It wants a smooth load and low power per tonne.','Gyratory crusher','It is continuous and has a high capacity. The large tonnage pays for the high price.'],['Oil seeds must be broken gently, with few fines.','Crushing rolls','A small reduction ratio and few fines.'],['Dry plant fibre must be torn into small pieces.','Hammer mill','Fibres need tearing. Use a screen with cutting edges.'],['An explosive solid must be ground to powder safely.','Ball mill','It can run wet or under an inert gas.'],['A medicine powder of 0.5 mm must become 5 µm.','Fluid-energy mill','Its product is 1 to 10 µm, from a feed of about 0.5 mm.'],['Plastic strands must become equal pellets.','Cutter','Plastic bends and does not break. Cutting gives one size.']];
+$('jobs').innerHTML=jobs.map((j,i)=>`<div class="job"><b>${i+1}</b><p>${j[0]}</p><select id="job${i}" aria-label="Machine for job ${i+1}"><option value="">Choose a machine</option>${MA.map(m=>`<option>${m}</option>`).join('')}</select><p class="why" id="why${i}"></p></div>`).join('');
+$('jChk').addEventListener('click',()=>{let n=0;jobs.forEach((j,i)=>{const e=$('job'+i);e.classList.remove('good','badc');if(!e.value)return;const ok=e.value===j[1];if(ok)n++;e.classList.add(ok?'good':'badc');});$('jM').textContent=n===7?'All 7 correct. Well done.':`${n} of 7 correct.`;});
+$('jWhy').addEventListener('click',()=>{const on=!$('why0').textContent;jobs.forEach((j,i)=>$('why'+i).textContent=on?`${j[1]}: ${j[2]}`:'');$('jWhy').textContent=on?'Hide the reasons':'Show the reasons';});
+quiz($('bq'),[{q:'Why is the product still coarse?',o:['The balls are too light','The balls stay on the wall and do not fall','The mill is too small'],a:1,why:'Above the critical speed the balls turn with the drum. Try 48 rpm in the simulator.'}]);
+let left=840,tick=null;const showT=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};
+$('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=840;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));showT();if(!left){stop();$('timer').textContent='Time!';}},500);});
+$('tReset').addEventListener('click',()=>{stop();left=840;showT();});
+
+quiz($('exq'),[{q:'1. In a closed circuit, what happens to the oversize?',o:['It is thrown away','It goes back to the mill','It leaves with the product'],a:1,why:'The screen or cyclone sends it back.'},{q:'2. The angle of nip is 40° on steel rolls. What happens?',o:['The particle is crushed','The particle slips'],a:1,why:'The limit for steel rolls is about 32°.'},{q:'3. A ball mill has a critical speed of 40 rpm. Choose a good speed.',o:['10 rpm','25 rpm','45 rpm'],a:1,why:'25 ÷ 40 = 63%, inside the 50 to 75% range.'},{q:'4. A bigger mill has a critical speed that is…',o:['higher','lower','the same'],a:1,why:'R is at the bottom of the formula, so a larger R gives a smaller N<sub>c</sub>.'}]);
+$('more').innerHTML=[['Edge runner mill','Heavy wheels roll in a pan. Good for clay, paint and sticky material.'],['Pin mill','Two discs with pins. Uniform fine product, down to about 20 µm.'],['Single roll crusher','A toothed roll against a plate. Used for coal.'],['Ring-roller mills','Rollers press on a ring. Used for limestone, gypsum and coal.'],['Rod mill','Rods in place of balls. Very uniform product, good for sticky feed.'],['Tube mill','A long ball mill. The material stays longer, so it is finer.'],['Hardinge mill','A cone-shaped end. Large balls meet the feed, small balls finish it.'],['Colloid mill','A very small gap and high shear. Uses a lot of power.']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

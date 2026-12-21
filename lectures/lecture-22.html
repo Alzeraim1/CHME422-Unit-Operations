@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+.seg{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:700;margin:12px 0 6px}.seg span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}.seg .a{background:var(--red);color:#fff}.seg .b{background:var(--rock);color:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-21.html">Lecture 21</a><a href="lecture-23.html">Lecture 23</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 22 · Chapter 8</p>
+<h1>From the sea to your glass</h1>
+<p>Membranes 3: reverse osmosis, desalination plants and other membrane processes (Coulson &amp; Richardson §8.7 and 8.10–8.14).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+</div></section>
+
+<section class="band alt" id="osm"><div class="wrap">
+<span class="tag">3–16 min · Osmosis</span>
+<h2>Water wants to go the wrong way</h2>
+<div class="grid2"><div class="card"><h3>Push it back</h3><svg class="fig" id="os" viewBox="0 0 360 210" role="img" aria-label="Fresh water and salt water with a membrane between them. An arrow shows the direction of the water."></svg><label for="oC">Salt in the water: <span id="oCo"></span> kg/m³</label><input type="range" id="oC" min="1" max="70" value="35"><label for="oP">Pressure on the salt water: <span id="oPo"></span> MPa</label><input type="range" id="oP" min="0" max="8" step="0.1" value="0"><div class="outs" id="oO"></div><p class="msg" id="oM" aria-live="polite"></p></div>
+<div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Osmosis</h3>
+<p>Put fresh water and salt water on two sides of a membrane that stops salt. The water flows by itself <b>into the salt water</b>.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Osmotic pressure</h3>
+<p>We can stop this flow with a pressure on the salt side. This is the osmotic pressure Π. For NaCl, which gives 2 ions:</p><div class="eqn">Π = 2 <span class="fr"><i>C</i><i>M</i></span> <b>R</b>T</div><p>With C in kg/m³, M = 58.44 kg/kmol and <b>R</b> = 8.314 kJ/kmol K, Π is in kN/m².</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Reverse osmosis</h3>
+<p>With <b>more</b> pressure than Π, the water flows from the salt side to the fresh side. The salt stays.</p>
+</div></div>
+</div>
+<div class="card gap"><h3>Your turn</h3><p>Sea water with <b>42 kg/m³</b> of salt is at 298 K. Take the salt as NaCl. We take out 40% of the water, so the brine becomes <b>70 kg/m³</b>. Find both osmotic pressures.</p>
+<div data-ex="1"></div>
+</div></div></div>
+</div></section>
+
+<section class="band" id="flux"><div class="wrap">
+<span class="tag">16–30 min · Two fluxes</span>
+<h2>Water follows pressure, salt does not</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Water flux</h3>
+<div class="eqn">J<sub>1</sub> = K<sub>1</sub> (ΔP − ΔΠ)</div>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Salt flux</h3>
+<div class="eqn">J<sub>2</sub> = K<sub>2</sub> ΔC</div><p>There is <b>no pressure</b> here. The salt goes slowly through the membrane by diffusion.</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Salt in the product</h3>
+<div class="eqn">C<sub>p</sub> = <span class="fr"><i>J<sub>2</sub></i><i>J<sub>1</sub></i></span></div><p>With more pressure, more water passes with the same salt. So the product becomes <b>cleaner</b>. This surprises many people.</p>
+</div></div>
+<div class="card"><div class="no">4</div><div><h3>Polarisation again</h3>
+<p>Salt collects at the wall, as the protein did in Lecture 21. Then ΔΠ is higher, the flux is lower, and more salt passes. A good cross-flow is important here too.</p>
+</div></div>
+</div>
+<div class="card"><h3>Change the pressure</h3><svg class="fig" id="r1" viewBox="0 0 360 220" role="img" aria-label="Water flux against pressure."></svg><svg class="fig" id="r2" viewBox="0 0 360 220" role="img" aria-label="Salt in the product against pressure, with the limit of 0.5 kg per cubic metre."></svg><label for="rP">Pressure: <span id="rPo"></span> MPa</label><input type="range" id="rP" min="0" max="8" step="0.1" value="5"><label for="rC">Salt on the feed side: <span id="rCo"></span> kg/m³</label><input type="range" id="rC" min="2" max="70" value="42"><div class="outs" id="rO"></div><p class="msg" id="rM" aria-live="polite"></p><p class="note" style="margin:0">K₁ = 0.01 m³/m² h MPa and K₂ = 1.0 × 10<sup>−4</sup> m/h, teaching numbers. T = 298 K.</p></div></div>
+</div></section>
+
+<section class="band alt" id="plant"><div class="wrap">
+<span class="tag">30–43 min · A real plant</span>
+<h2>Do not clean more water than you need</h2>
+<div class="grid2"><div class="card"><h3>Follow the water: textbook §8.11</h3><p>This plant makes drinking water for a large city in the Middle East. The well water has <b>1.4 kg/m³</b> of salt, and the limit is <b>0.5 kg/m³</b>. RO water is cleaner than we need (0.22). So a part of the well water goes <b>around</b> the RO and is mixed in at the end.</p><svg class="fig" id="pl" viewBox="0 0 360 230" role="img" aria-label="Well water splits. 51,000 goes to RO, 14,000 goes around it, 6,000 leaves as brine, 59,000 is the product."></svg><p class="note" style="margin:0">Flows in m³/day.</p></div>
+<div><div class="card"><h3>Your turn: check the plant</h3>
+<div data-ex="2"></div>
+</div><div class="card gap"><h3>Before the membrane</h3><p>Most problems of an RO plant start in the feed. So we:</p><ul class="l"><li><b>Cool</b> hot well water from about 50 °C to 30–35 °C</li><li><b>Remove</b> particles: settling, sand filters, then fine cartridge filters</li><li><b>Kill</b> microbes with chlorine</li><li><b>Stop scale</b>: change the pH and add a chemical that keeps CaSO<sub>4</sub> in solution</li></ul><p style="margin:10px 0 0">Settling, filtration, packed beds: the last weeks of the course are all in this plant.</p></div></div></div>
+</div></section>
+
+<section class="band" id="other"><div class="wrap">
+<span class="tag">43–50 min · Other membrane processes</span>
+<h2>Not only pressure</h2>
+<div class="pk" id="pk"></div>
+<div class="card"><h3>You choose</h3><div id="eqq"></div></div>
+</div></section>
+
+<section class="band alt" id="challenge"><div class="wrap">
+<span class="tag">50–69 min · Group challenge</span>
+<h2>Design a sea water plant</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>A town needs <b>10,000 m³/day</b> of drinking water, 24 h a day. The sea water has <b>42 kg/m³</b> of salt at 298 K. The recovery is <b>40%</b>: from 100 m³ of sea water we make 40 m³ of product. The pump gives <b>6.5 MPa</b>, and the permeate is at about 0 MPa gauge.</p><p style="margin:0">K<sub>1</sub> = 0.01 m³/m² h MPa, K<sub>2</sub> = 1.0 × 10<sup>−4</sup> m/h. One spiral module has <b>37 m²</b>. For ΔΠ and ΔC, use the <b>average</b> of the feed (42 kg/m³, 3.56 MPa) and the brine (70 kg/m³, 5.94 MPa). Neglect polarisation and the pressure loss in the modules. Teaching numbers.</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: the area</h3>
+<div data-ex="3"></div>
+</div><div class="card"><h3>Part B: is the water good?</h3><p>The limit is 0.5 kg/m³.</p>
+<div data-ex="4"></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: the energy</h3><p>The brine leaves at high pressure. A recovery machine gives <b>95%</b> of its energy back to the feed. Take the pump as 100% efficient.</p>
+<div data-ex="5"></div>
+</div><div class="card"><h3>Part D: decide as a team</h3><div id="chq"></div></div></div>
+</div></section>
+
+<section class="band" id="exit"><div class="wrap">
+<span class="tag">69–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Brackish water.</b> A well has 5 kg/m³ of salt at 298 K. Find Π and the lowest possible energy in kWh/m³ (this is Π/3.6, with Π in MPa). Compare with sea water of 42 kg/m³.</li><li><b>Too greedy.</b> The manager wants 50% recovery in the challenge plant at the same 6.5 MPa. Find the concentration and the osmotic pressure of the brine. What happens in the last modules?</li><li><b>More pressure.</b> Repeat Parts A and C of the challenge at 7.5 MPa, without the recovery machine. What do we win, and what do we lose?</li></ol><p class="note">Teaching numbers.</p></div>
+<div class="card" style="background:var(--pink)"><h3>Next: crystallisation</h3><p>Today we took pure <b>water</b> out of a salt solution. But what if we want the pure <b>solid</b>? We cool the solution or evaporate the water, and crystals grow. We start in Lecture 23.</p></div></div>
+</div></section>
+
+<section class="band alt" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about membranes and water</h2>
+<div class="grid2"><div class="card"><h3>The lowest possible energy</h3><p style="margin:0">To take a very small amount of water from sea water of 42 kg/m³, the least work is Π × volume: 3.56 MJ/m³, or <b>0.99 kWh/m³</b>. No machine can do better. Our plant uses about two times this value, before we add the losses in pumps and pretreatment.</p></div>
+<div class="card"><h3>Many vessels, fewer each time</h3><p style="margin:0">In the textbook plant, each stack has pressure vessels in groups of 20, then 10, then 5. The brine of one group is the feed of the next. There is less and less water, so we use fewer vessels, and the cross-flow stays fast.</p></div>
+<div class="card"><h3>What happens to the brine?</h3><p style="margin:0">The plant in the textbook sends it to evaporation ponds. Plants at the coast usually send it back to the sea, with good mixing to protect sea life. It could also become salt: evaporate, crystallise, filter, dry.</p></div></div>
+</div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by all lectures ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,dot=(x,y,r=6,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,aq='light-dark(#2c6b88,#8cc7e2)';
+// linear plot: x and y = [from, to, step], c = curves [function or points, colour, dash, from, to], ex = extra drawing
+function plot(id,o){const L=50,R=344,T=30,B=178,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T),d=s=>s%1?(s*10%1?2:1):0;let s='';
+ for(let v=y0;v<=y1+ys/9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(v)+5,f(v,d(ys)),'end');
+ for(let v=x0;v<=x1+xs/9;v+=xs)s+=tx(X(v),B+18,f(v,d(xs)));
+ if(o.under)s+=o.under(X,Y);
+ for(const [c,col,dash,a=x0,b=x1] of o.c){let p='',up=false;const P=typeof c==='function'?Array.from({length:101},(_,i)=>{const x=a+(b-a)*i/100;return [x,c(x)];}):c;for(const [x,y] of P){if(!(y>=y0-1e-9&&y<=y1*1.0001)){up=false;continue;}p+=(up?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);up=true;}s+=`<path d="${p}" fill="none" stroke="${col}" stroke-width="3.5"${dash?' stroke-dasharray="6 5"':''}/>`;}
+ $(id).innerHTML=s+`<path d="M${L} ${T-6}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(6,16,o.yl,'start')+tx(197,B+36,o.xl)+(o.ex?o.ex(X,Y):'');}
+
+setup([["0–3", "Learning objectives", "objectives"], ["3–16", "Osmosis", "osm"], ["16–30", "Two fluxes", "flux"], ["30–43", "A real plant", "plant"], ["43–50", "Other membrane processes", "other"], ["50–69", "Group challenge", "challenge"], ["69–75", "Exit ticket", "exit"]],
+[["objectives", "Objectives"], ["osm", "Osmosis"], ["flux", "Two fluxes"], ["plant", "A real plant"], ["other", "Other membrane processes"], ["challenge", "Challenge"], ["exit", "Exit ticket"], ["extra", "Extra reading"]],
+[["Explain osmosis and calculate the osmotic pressure of salt water.", "osm", "Osmosis"], ["Calculate the water flux and the salt flux, and explain why pressure improves the product.", "flux", "Two fluxes"], ["Make the water and salt balances of a desalination plant.", "plant", "Textbook §8.11"], ["Say what electrodialysis, pervaporation and gas membranes are used for.", "other", "Other processes"], ["Find the area and the energy of a sea water plant.", "challenge", "Group challenge"]]);
+
+const ik='stroke="var(--ink)" stroke-width="3" fill="none"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"',PI=c=>2*c/58.44*8.314*298/1e3;
+// ---------- osmosis cell ----------
+on(['oC','oP'],()=>{const c=+$('oC').value,P=+$('oP').value,p=PI(c),d=P-p,n=Math.round(c*.6)+2;$('oCo').textContent=c;$('oPo').textContent=f(P,1);const hs=Math.max(40,Math.min(100,70+d*8)),hf=140-hs;
+ let s=`<rect x="42" y="${40+hf*.6}" width="134" height="${150-hf*.6}" fill="light-dark(#cfe3ec,#2b4a58)"/><rect x="190" y="${40+hs*.6}" width="134" height="${150-hs*.6}" fill="light-dark(#a9cfe0,#2f5c70)"/>`;for(let i=0;i<n;i++)s+=dot(200+(i*47)%116,112+(i*31)%70,3.5);
+ s+=`<path d="M40 24V192H326V24" fill="none" stroke="var(--ink)" stroke-width="4"/>`;for(let y=24;y<192;y+=14)s+=`<rect x="178" y="${y}" width="10" height="10" fill="var(--ink)"/>`;
+ if(P>0)s+=arr(`M257 ${14}V${34+P*3}m-8-8l8 8 8-8`,'var(--red)',3+P);if(Math.abs(d)>.05){const w=2.5+Math.min(6,Math.abs(d)*1.4);s+=d>0?arr('M232 150H134m11-9l-11 9 11 9',aq,w):arr('M134 150H232m-11-9l11 9-11 9',aq,w);}
+ $('os').innerHTML=s+tx(108,18,'Fresh water')+tx(318,18,'Salt water','end');out('oO',[[f(p,2)+' MPa','osmotic pressure Π'],[f(d,2)+' MPa','P − Π'],[f(p/3.6,2)+' kWh/m³','lowest possible energy']]);const m=$('oM');m.textContent=Math.abs(d)<=.05?'No flow. The pressure is equal to Π.':d<0?'Osmosis. Fresh water goes into the salt water.':'Reverse osmosis. We make fresh water.';m.style.color=d>.05?'var(--ok)':'var(--ink)';});
+// ---------- fluxes ----------
+on(['rP','rC'],()=>{const P=+$('rP').value,c=+$('rC').value,p=PI(c),J=q=>q>p?.01*(q-p)*1e3:0,Cp=q=>{const j=.01*(q-p);return j>0?1e-4*c/(j+1e-4):NaN;};$('rPo').textContent=f(P,1);$('rCo').textContent=c;const cp=Cp(P);
+ plot('r1',{x:[0,8,2],y:[0,80,20],xl:'Pressure, MPa',yl:'Water flux, L/m² h',c:[[J,'var(--red)']],ex:(X,Y)=>arr(`M${X(p)} ${Y(0)-8}V${Y(0)+2}`,'var(--ink)',3)+tx(X(p),Y(0)-14,'Π','middle')+dot(X(P),Y(J(P)),8,aq)});
+ plot('r2',{x:[0,8,2],y:[0,2,.5],xl:'Pressure, MPa',yl:'Salt in the product, kg/m³',c:[[Cp,'var(--red)'],[()=>.5,'var(--ink)',1]],ex:(X,Y)=>tx(X(.1),Y(.5)-8,'limit 0.5','start')+(cp<=2?dot(X(P),Y(cp),8,aq):'')});
+ out('rO',[[f(J(P),1)+' L/m² h','water flux'],[P>p?f(cp,2)+' kg/m³':'–','salt in the product'],[P>p?f(100*(1-cp/c),1)+'%':'–','rejection']]);const m=$('rM');m.textContent=P<=p?'Below Π. No product at all.':cp>.5?'We make water, but it has too much salt. Increase the pressure.':'Good drinking water.';m.style.color=P>p&&cp<=.5?'var(--ok)':'var(--ink)';});
+// ---------- plant balance ----------
+{const bx=(x,y,w,h,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${c||'fill="var(--bg)" stroke="var(--ink)" stroke-width="3"'}/>`+tx(x+w/2,y+h/2+5,t);
+$('pl').innerHTML=arr('M34 96V44H130m-8-6l8 6-8 6','var(--ink)')+arr('M34 96V166H262V122m-6 8l6-8 6 8','var(--ink)')+arr('M194 44H262V82m-6-8l6 8 6-8',aq,5)+arr('M162 68V112m-6-8l6 8 6-8','var(--red)')+arr('M262 122V122','var(--ink)')+bx(6,84,62,34,'Well')+bx(130,22,64,46,'RO','fill="var(--pink)" stroke="var(--red)" stroke-width="3"')+bx(226,82,72,40,'Mix')+arr('M298 102H350m-8-6l8 6-8 6',aq,6)+tx(82,34,'51,000')+tx(228,34,'45,000')+tx(170,96,'6,000 brine','start').replace('text-anchor="start"','text-anchor="end" transform="translate(-16 0)"')+tx(148,186,'14,000 around the RO')+tx(352,140,'59,000','end')+tx(6,212,'Salt: well 1.4, RO product 0.22 kg/m³','start');}
+$('pk').innerHTML=[['Electrodialysis',`<path d="M50 14V112M84 14V112M118 14V112M152 14V112" stroke="var(--red)" stroke-width="5" stroke-dasharray="10 4"/><path d="M22 20V106M178 20V106" stroke="var(--ink)" stroke-width="8"/>${dot(66,50,7,aq)}${dot(100,80,7)}${dot(134,46,7,aq)}`,'An electric field pulls the <b>ions</b> out, not the water. For brackish water, and for table salt from the sea.'],['Dialysis',`<rect x="20" y="20" width="160" height="88" rx="10" ${cr}/><path d="M100 20V108" stroke="var(--ink)" stroke-width="5" stroke-dasharray="7 4"/>${[[40,40],[60,70],[46,92],[78,48],[76,90],[130,64]].map(p=>dot(p[0],p[1],5)).join('')}`,'Small molecules diffuse to the side with less of them. Used for patients whose kidneys do not work.'],['Pervaporation',`<path d="M20 30H92V100H20Z" fill="light-dark(#cfe3ec,#2b4a58)" stroke="var(--ink)" stroke-width="3"/><path d="M100 20V110" stroke="var(--ink)" stroke-width="6"/>${[[122,40],[140,66],[124,88],[164,50],[170,84]].map(p=>dot(p[0],p[1],5)).join('')}`,'Liquid on one side, vapour under vacuum on the other. It removes the last water from alcohol, where distillation stops.'],['Gas separation',`<rect x="14" y="40" width="172" height="46" rx="10" ${cr}/><path d="M30 63H168M30 54H168M30 72H168" stroke="var(--ink)" stroke-width="2.5"/><path d="M100 40V12m-7 8l7-8 7 8" stroke="${aq}" stroke-width="4" fill="none"/>`,'Hollow fibres let H₂O, H₂ and CO₂ pass faster than CH₄ and N₂. Used for N₂ from air, and to clean natural gas.']].map(p=>`<div class="card"><svg viewBox="0 0 200 126" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('eqq',[{q:'Remove CO<sub>2</sub> from natural gas on a platform with little space.',o:['Gas membrane','Reverse osmosis'],a:0,why:'CO<sub>2</sub> passes much faster than CH<sub>4</sub>, and hollow fibres are compact.'},{q:'Ethanol with 5% water must become almost pure.',o:['Electrodialysis','Pervaporation'],a:1,why:'Normal distillation stops at the azeotrope. A membrane does not have this limit.'},{q:'What moves through the membranes in electrodialysis?',o:['Water','Ions'],a:1,why:'So it is best when there is little salt to move.'}]);
+examples({
+1:{u:'T = 298 K. 1 MPa = 1000 kN/m².',f:[['Π of sea water','MPa',3.56,.04],['Π of the brine','MPa',5.94,.06]],k:[['Salt','NaCl, 58.44 kg/kmol, 2 ions'],['Gas constant','<b>R</b> = 8.314 kJ/kmol K']],s:[['Sea water','C/M = <span class="fr"><i>42</i><i>58.44</i></span> = 0.7187 kmol/m³<br>Π = 2 × 0.7187 × 8.314 × 298 = 3561 kN/m² = <b>3.56 MPa</b>'],['Brine','70/42 = 1.667 times more salt<br>Π = 3.56 × 1.667 = <b>5.94 MPa</b>'],['Meaning','The pump must beat the <b>brine</b>, not only the sea water. The equation is for ideal solutions, so this is an estimate.']]},
+2:{u:'flows in thousand m³/day, salt in kg/m³.',f:[['Salt in the product','kg/m³',.50,.005],['Recovery of the RO','%',88.2,.5],['Salt in the brine','kg/m³',10.25,.15]],k:[['RO feed','51 at 1.4 kg/m³'],['RO product','45 at 0.22 kg/m³, brine 6'],['Around the RO','14 at 1.4 kg/m³']],s:[['Mix the two streams','<span class="fr"><i>45 × 0.22 + 14 × 1.4</i><i>59</i></span> = <span class="fr"><i>9.9 + 19.6</i><i>59</i></span> = <b>0.50 kg/m³</b>, exactly the limit'],['Recovery','<span class="fr"><i>45</i><i>51</i></span> = <b>88.2%</b>'],['Salt balance on the RO','<span class="fr"><i>51 × 1.4 − 45 × 0.22</i><i>6</i></span> = <b>10.25 kg/m³</b><br>The brine has 7 times more salt than the well water.']]},
+3:{u:'J in m/h. 10,000 m³/day = 416.7 m³/h.',f:[['Average ΔΠ','MPa',4.75,.05],['Flux','L/m² h',17.5,.4],['Area','m²',23800,600],['Modules','',643,17]],k:[['Osmotic pressure','3.56 at the feed, 5.94 at the brine'],['Pressure','6.5 MPa'],['Membrane','K<sub>1</sub> = 0.01 m³/m² h MPa']],s:[['Average','ΔΠ = <span class="fr"><i>3.56 + 5.94</i><i>2</i></span> = <b>4.75 MPa</b>'],['Flux','J<sub>1</sub> = 0.01 × (6.5 − 4.75) = 0.0175 m/h = <b>17.5 L/m² h</b>'],['Area','<span class="fr"><i>416.7</i><i>0.0175</i></span> = <b>23,800 m²</b>, more than 3 football fields'],['Modules','<span class="fr"><i>23,800</i><i>37</i></span> = <b>643</b>']]},
+4:{u:'salt flux in kg/m² h.',f:[['Salt flux','× 10<sup>−3</sup> kg/m² h',5.6,.1],['Salt in the product','kg/m³',.32,.01]],k:[['Average salt','(42 + 70)/2 = 56 kg/m³'],['Membrane','K<sub>2</sub> = 1.0 × 10<sup>−4</sup> m/h']],s:[['Salt flux','J<sub>2</sub> = 1.0 × 10<sup>−4</sup> × 56 = <b>5.6 × 10<sup>−3</sup> kg/m² h</b>'],['Product','C<sub>p</sub> = <span class="fr"><i>5.6 × 10<sup>−3</sup></i><i>0.0175</i></span> = <b>0.32 kg/m³</b>, below 0.5'],['Rejection','1 − <span class="fr"><i>0.32</i><i>42</i></span> = 99.2%']]},
+5:{u:'1 MPa × 1 m³ = 1 MJ, and 3.6 MJ = 1 kWh.',f:[['Without recovery machine','kWh/m³',4.51,.05],['With recovery machine','kWh/m³',1.94,.04]],k:[['For 1 m³ of product','<span class="fr"><i>1</i><i>0.40</i></span> = 2.5 m³ of sea water'],['Brine','1.5 m³ at about 6.5 MPa']],s:[['Pump','2.5 × 6.5 = 16.25 MJ = <b>4.51 kWh/m³</b>'],['Energy in the brine','1.5 × 6.5 × 0.95 = 9.26 MJ'],['What we pay','16.25 − 9.26 = 6.99 MJ = <b>1.94 kWh/m³</b>'],['Meaning','The recovery machine saves 57% of the energy.']]}
+});
+timer(19);
+quiz('chq',[{q:'In summer the sea is saltier. At the same pressure, the plant makes…',o:['Less water, with more salt','The same water'],a:0,why:'Π goes up, so J<sub>1</sub> falls. The salt flux goes up. Both changes are bad.'},{q:'The flux falls by 15% in one month. What do you check first?',o:['The pretreatment and fouling','The size of the town'],a:0,why:'A slow fall is the usual sign of fouling or scale. More pressure hides the problem and makes the layer worse.'}]);
+quiz('exq',[{q:'1. Sea water has Π = 3.6 MPa. We use 3.0 MPa. We get…',o:['A little fresh water','No fresh water'],a:1,why:'The pressure must be higher than Π.'},{q:'2. We increase the pressure. The salt content of the product…',o:['Falls','Rises'],a:0,why:'More water passes, but the salt flux does not change.'},{q:'3. Why do we not take 90% of the water from sea water?',o:['The brine would need a very high pressure','The product would be too clean'],a:0,why:'The brine would have 420 kg/m³ of salt. Its Π is far above the pump pressure, and the salt would crystallise.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

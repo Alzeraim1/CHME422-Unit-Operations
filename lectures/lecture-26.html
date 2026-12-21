@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.fig .ov{font-size:12.5px}.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:130px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+.seg{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:700;margin:12px 0 6px}.seg span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}.seg .a{background:var(--red);color:#fff}.seg .b{background:var(--rock);color:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-25.html">Lecture 25</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 26 · Chapter 16</p>
+<h1>The last water is the slowest</h1>
+<p>Drying 2: the falling rate period, total drying time and choice of dryer (Coulson &amp; Richardson §16.3–16.6, and the Chapter 8 Drying slides).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+</div></section>
+
+<section class="band alt" id="fall"><div class="wrap">
+<span class="tag">3–16 min · Falling rate</span>
+<h2>Why the end takes so long</h2>
+<div class="grid2"><div class="card"><h3>How dry do you want it?</h3><svg class="fig" id="fr" viewBox="0 0 360 220" role="img" aria-label="Drying time against the final moisture. The time rises quickly near zero."></svg><label for="fX">Final free moisture X₂: <span id="fXo"></span></label><input type="range" id="fX" min="0.005" max="0.3" step="0.005" value="0.04"><label for="fA">Air speed, compared with the test: <span id="fAo"></span> ×</label><input type="range" id="fA" min="0.5" max="3" step="0.1" value="1"><div class="seg" id="fS"></div><p class="note">Red: constant rate. Grey: falling rate.</p><div class="outs" id="fO"></div><p class="msg" id="fM" aria-live="polite"></p><p class="note" style="margin:0">The slab of Lecture 25, from X₁ = 0.38, with the straight line method. In the falling period we take a rate that does not depend on the air.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The surface is no longer wet</h3>
+<p>Below X<sub>c</sub>, water must travel from the inside to the surface, by diffusion or through small pores. This is slow.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>The air loses its power</h3>
+<p>In the constant period, a stronger fan helps a lot. In the falling period it helps only a little. Then we need <b>thinner layers</b>, <b>smaller particles</b> or a <b>higher temperature</b>.</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Do not dry more than you need</h3>
+<p>To go from X = 0.04 to 0.02 takes as long as from 0.08 to 0.04. Each half takes the same time. So over-drying costs time and energy.</p>
+</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="methods"><div class="wrap">
+<span class="tag">16–38 min · Two methods</span>
+<h2>The time below the critical point</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Start from the definition</h3>
+<div class="eqn">t = <span class="fr"><i>W<sub>s</sub></i><i>A</i></span> ∫ <span class="fr"><i>dX</i><i>R</i></span></div><p>The integral goes from X<sub>2</sub> to X<sub>1</sub>. This is always correct.</p>
+</div></div>
+<div class="card"><div class="no">2</div><div><h3>Method 1: integrate the real curve</h3>
+<p>Read R from the curve at some values of X. Calculate 1/R. Find the area under the curve of 1/R against X. This is the <b>most accurate</b> method.</p>
+</div></div>
+<div class="card"><div class="no">3</div><div><h3>Method 2: straight line to the origin</h3>
+<p>If R = R<sub>c</sub>X/X<sub>c</sub>, then:</p><div class="eqn">t = <span class="fr"><i>W<sub>s</sub> X<sub>c</sub></i><i>A R<sub>c</sub></i></span> ln <span class="fr"><i>X<sub>c</sub></i><i>X<sub>2</sub></i></span></div><p>This is fast, and it needs only one point.</p>
+</div></div>
+<div class="card"><div class="no">4</div><div><h3>If the line does not go to the origin</h3>
+<div class="eqn">t = <span class="fr"><i>W<sub>s</sub>(X<sub>1</sub> − X<sub>2</sub>)</i><i>A (R<sub>1</sub> − R<sub>2</sub>)</i></span> ln <span class="fr"><i>R<sub>1</sub></i><i>R<sub>2</sub></i></span></div><p>Use it for a straight part, such as C to D.</p>
+</div></div>
+</div>
+<div><div class="card"><h3>Method 1 together: slide Example 9.7-1</h3><p>A batch has W<sub>s</sub> = <b>399 kg</b> of dry solid and A = <b>18.58 m²</b>. We dry it from X<sub>1</sub> = <b>0.38</b> to X<sub>2</sub> = <b>0.04</b>. R<sub>c</sub> = 1.51 kg/m² h and X<sub>c</sub> = 0.195.</p><svg class="fig" id="in" viewBox="0 0 360 220" role="img" aria-label="1/R against X with the area under the curve."></svg><table><thead><tr><th>X</th><th>R</th><th>1/R</th></tr></thead><tbody><tr><td>0.195</td><td>1.51</td><td>0.663</td></tr><tr><td>0.150</td><td>1.21</td><td>0.826</td></tr><tr><td>0.100</td><td>0.90</td><td>1.11</td></tr><tr><td>0.065</td><td>0.71</td><td>1.41</td></tr><tr><td>0.050</td><td>0.37</td><td>2.70</td></tr><tr><td>0.040</td><td>0.27</td><td>3.70</td></tr></tbody></table><p style="margin:12px 0 0">Area = <b>0.189</b>. Falling rate time = 21.5 × 0.189 = <b>4.06 h</b>. Constant rate time (Lecture 25) = <b>2.63 h</b>. Total = <b>6.69 h</b>.</p><p class="note" style="margin:8px 0 0">Slides 32–33 use Simpson’s rule with 4 equal steps: area 0.188, total 6.67 h. Almost the same.</p></div>
+<div class="card gap"><h3>Your turn: slide Example 9.7-2</h3><p>Do the same batch with <b>Method 2</b>: a straight line from X<sub>c</sub> to the origin.</p>
+<div data-ex="1"></div>
+</div></div></div>
+</div></section>
+
+<section class="band alt" id="dryers"><div class="wrap">
+<span class="tag">38–53 min · Dryers</span>
+<h2>Which dryer for which product?</h2>
+<div class="pk" id="pk"></div>
+<div class="grid2"><div class="card"><h3>How to choose</h3><table><thead><tr><th>Ask first</th><th>Then</th></tr></thead><tbody><tr><td>Is the feed a <b>liquid</b> or a slurry?</td><td>Spray dryer or drum dryer</td></tr><tr><td>Is it <b>damaged by heat</b>?</td><td>Freeze or vacuum dryer. A spray dryer is also possible, because it takes only seconds.</td></tr><tr><td>Small or many different batches?</td><td>Tray dryer</td></tr><tr><td>More than about 1 t/h of granules?</td><td>Rotary or fluidised bed dryer</td></tr></tbody></table><h3 style="margin-top:18px">Two ways to give heat</h3><p style="margin:0"><b>Direct:</b> hot air touches the solid. It is cheap, but much heat leaves with the air. <b>Indirect:</b> heat comes through a hot wall. This is good for solvents and dusty powders.</p></div><div class="card"><h3>You choose</h3><div id="eqq"></div></div></div>
+</div></section>
+
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">53–70 min · Group challenge · Textbook Example 16.1</span>
+<h2>One test, many answers</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>In a test, a wet solid dries from <b>25% to 10%</b> moisture in <b>15 ks</b>. The critical moisture is <b>15%</b> and the equilibrium moisture is <b>5%</b>. All are on the dry basis. How long does it take from <b>30% to 8%</b> with the same air?</p><p>We do not know A or R<sub>c</sub>, and we do not need them. The textbook puts everything we do not know into one constant, mA:</p><div class="eqn">t = <span class="fr"><i>1</i><i>mA</i></span> [ <span class="fr"><i>f<sub>1</sub> − f<sub>c</sub></i><i>f<sub>c</sub></i></span> + ln <span class="fr"><i>f<sub>c</sub></i><i>f</i></span> ]</div><p style="margin:0">f is the free moisture: f = w − w<sub>e</sub>. It is the same as X in our slides. The first part is the constant rate time, and the second part is the falling rate time.</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: learn from the test</h3>
+<div data-ex="2"></div>
+</div><div class="card"><h3>Part B: predict the new job</h3>
+<div data-ex="3"></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: the customer wants 5.5%</h3><p>Start again at 30%, but dry to <b>5.5%</b>. How long?</p>
+<div data-ex="4"></div>
+</div><div class="card"><h3>Part D: decide as a team</h3><div id="chq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Textbook Problem 16.1.</b> A wet solid dries from 25% to 10% moisture in 15 ks. The equilibrium moisture is 5% and the critical moisture is 15%. How long does it take from 25% to 8% under the same conditions?</li><li><b>Textbook Problem 16.8.</b> A wet solid dries from 40% to 8% moisture in 20 ks. The critical and equilibrium moistures are 15% and 4%. How long does it take to dry the solid from 40% to 5%? All are on the dry basis.</li><li><b>Textbook Problem 16.4.</b> 1000 kg (dry mass) of a non-porous solid dries in air at 0.75 m/s. The surface is 55 m², and the first rate is 0.3 g/m² s. How long does it take from 0.15 to 0.025 kg/kg? The critical moisture is 0.125 kg/kg. Take X* = 0. How much time do we save with air at 4.0 m/s, if surface evaporation controls all the drying?</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: your projects</h3><p>Crystallise, filter, dry: now you can make a pure dry solid. This was the last lecture. Next are the design project presentations and the final exam review. Look at the map below: can you say one sentence about each step?</p></div></div>
+<div class="card gap"><h3>The whole course on one line</h3><div class="path" style="margin:0"><span>Break it</span><span>Sort it</span><span>Settle it</span><span>Fluidise it</span><span>Filter it</span><span>Pass it through a membrane</span><span>Crystallise it</span><span>Dry it</span></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about dryers</h2>
+<div class="grid2"><div class="card"><h3>Watch the machines</h3><p>Videos from the slides:</p><ul class="l"><li><a href="https://www.youtube.com/watch?v=V3SBE41vJ64" style="color:var(--deep)">Rotary dryer</a> (slide 42)</li><li><a href="https://www.youtube.com/watch?v=80VhS6rH4WQ" style="color:var(--deep)">Vacuum dryer</a> (slide 43)</li><li><a href="https://www.youtube.com/watch?v=0o4ZCjHnaRw" style="color:var(--deep)">Spray dryer</a> (slide 44)</li></ul></div>
+<div class="card"><h3>Freeze drying</h3><p style="margin:0">The product is frozen. Then a strong vacuum (10–40 N/m²) at 240–260 K turns the ice directly into vapour. The product keeps its shape, and it dissolves fast later. It is expensive, so we use it for medicines, good coffee and some food.</p></div>
+<div class="card"><h3>Too fast can be bad</h3><p style="margin:0">If the surface dries too fast, it can shrink and become hard. Then the water inside cannot leave. Wood cracks for the same reason. The answer is humid, slower air at the start.</p></div></div>
+</div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by all lectures ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=x0;i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=y0;i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=60;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/60);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,dot=(x,y,r=6,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,aq='light-dark(#2c6b88,#8cc7e2)';
+// linear plot: x and y = [from, to, step], c = curves [function or points, colour, dash, from, to], ex = extra drawing
+function plot(id,o){const L=50,R=344,T=30,B=178,[x0,x1,xs]=o.x,[y0,y1,ys]=o.y,X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T),d=s=>s%1?(s*10%1?2:1):0;let s='';
+ for(let v=y0;v<=y1+ys/9;v+=ys)s+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(v)+5,f(v,d(ys)),'end');
+ for(let v=x0;v<=x1+xs/9;v+=xs)s+=tx(X(v),B+18,f(v,d(xs)));
+ if(o.under)s+=o.under(X,Y);
+ for(const [c,col,dash,a=x0,b=x1] of o.c){let p='',up=false;const P=typeof c==='function'?Array.from({length:101},(_,i)=>{const x=a+(b-a)*i/100;return [x,c(x)];}):c;for(const [x,y] of P){if(!(y>=y0-1e-9&&y<=y1*1.0001)){up=false;continue;}p+=(up?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);up=true;}s+=`<path d="${p}" fill="none" stroke="${col}" stroke-width="3.5"${dash?' stroke-dasharray="6 5"':''}/>`;}
+ $(id).innerHTML=s+`<path d="M${L} ${T-6}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(6,16,o.yl,'start')+tx(197,B+36,o.xl)+(o.ex?o.ex(X,Y):'');}
+
+setup([["0–3", "Learning objectives", "objectives"], ["3–16", "Falling rate", "fall"], ["16–38", "Two methods", "methods"], ["38–53", "Dryers", "dryers"], ["53–70", "Group challenge · Textbook Example 16.1", "challenge"], ["70–75", "Exit ticket", "exit"]],
+[["objectives", "Objectives"], ["fall", "Falling rate"], ["methods", "Two methods"], ["dryers", "Dryers"], ["challenge", "Challenge"], ["exit", "Exit ticket"], ["extra", "Extra reading"]],
+[["Explain why the drying rate falls below the critical moisture.", "fall", "Falling rate"], ["Find the falling rate time by integration and with the straight line method.", "methods", "Slide Examples 9.7-1 and 9.7-2"], ["Use one test to predict the total time of another drying.", "challenge", "Textbook Example 16.1"], ["Choose a dryer for a given product and explain the choice.", "dryers", "Equipment"]]);
+
+// ---------- total time with the straight line method ----------
+const K=21.5/1.51,XC=.195,tc=(x,a=1)=>K*(.38-Math.max(x,XC))/a**.8,tf=x=>x<XC?K*XC*Math.log(XC/x):0;
+on(['fX','fA'],()=>{const x=+$('fX').value,a=+$('fA').value,c=tc(x,a),d=tf(x),t=c+d;$('fXo').textContent=f(x,3);$('fAo').textContent=f(a,1);plot('fr',{x:[0,.3,.1],y:[0,16,4],xl:'Final free moisture X₂, kg/kg',yl:'Total time, h',c:[[v=>tc(v,a)+tf(v),'var(--red)',0,.004,.3]],under:(X,Y)=>`<path d="M${X(XC)} 26V178" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`,ex:(X,Y)=>tx(X(XC)+6,40,'critical point','start')+dot(X(x),Y(Math.min(16,t)),8,aq)});
+ $('fS').innerHTML=`<span class="a" style="width:${100*c/t}%">${c/t>.2?f(c,1)+' h':''}</span><span class="b" style="width:${100*d/t}%">${d/t>.2?f(d,1)+' h':''}</span>`;out('fO',[[f(t,1)+' h','total time'],[f(100*d/t)+'%','of the time is falling rate'],[f(100*Math.max(0,XC-x)/(.38-x))+'%','of the water is removed there']]);$('fM').textContent=x>=XC?'Constant rate only. The air decides everything.':d/t>.7?'Most of the time is for the last water. A stronger fan hardly helps.':'Both periods are important.';});
+// ---------- 1/R against X ----------
+const IN=[[.04,3.7],[.05,2.7],[.065,1.41],[.1,1.11],[.15,.826],[.195,.663]];plot('in',{x:[0,.2,.05],y:[0,4,1],xl:'Free moisture X, kg/kg',yl:'1/R, m² h/kg',c:[[IN,'var(--red)']],under:(X,Y)=>`<path d="M${X(.04)} ${Y(0)}${IN.map(p=>`L${X(p[0])} ${Y(p[1])}`).join('')}V${Y(0)}Z" fill="var(--pink)"/>`,ex:(X,Y)=>IN.map(p=>dot(X(p[0]),Y(p[1]),5)).join('')+tx(X(.115),Y(.35),'area = 0.189')});
+const ik='stroke="var(--ink)" stroke-width="3" fill="none"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"',bits=(x,y,w,h,n)=>Array.from({length:n},(_,i)=>`<circle cx="${x+(i*61.8)%w}" cy="${y+(i*i*7.3+i*13)%h}" r="3.5" fill="var(--red)"/>`).join('');
+$('pk').innerHTML=[['Tray and tunnel dryer',`<rect x="30" y="14" width="140" height="98" rx="6" ${cr}/><path d="M50 40H150M50 64H150M50 88H150" stroke="var(--ink)" stroke-width="6"/><path d="M6 28H28m-6-5l6 5-6 5M172 100H194m-6-5l6 5-6 5" ${ik}/>`,'Hot air flows over trays. Simple, for small batches. In a tunnel, the trays move slowly through, so it is continuous.'],['Rotary dryer',`<path d="M16 34L176 54V94L16 74Z" ${cr}/><path d="M50 32V84M140 44V96M4 40H18M176 88V112" ${ik}/>`+bits(30,52,130,14,10),'A long cylinder turns slowly at a small angle. The solid falls through the hot gas. For granules, 1 t/h and more.'],['Fluidised bed dryer',`<path d="M50 10V112H150V10" ${cr}/><path d="M50 92H150" stroke="var(--ink)" stroke-width="4" stroke-dasharray="6 4"/><path d="M76 122V104M100 122V104M124 122V104" ${ik}/>`+bits(60,44,82,42,16),'Hot air holds the particles, as in Lecture 15. Every particle touches the air, so drying is fast and even.'],['Spray dryer',`<path d="M60 14H140V70L108 112H92L60 70Z" ${cr}/><path d="M100 2V22M100 24L78 48M100 24L100 52M100 24L122 48M140 30H176" ${ik}/>`+bits(84,56,36,36,8),'A liquid becomes small drops in hot gas. It is dry powder in seconds. For milk powder and coffee.'],['Vacuum dryer',`<rect x="34" y="26" width="132" height="70" rx="34" ${cr}/><path d="M64 60H136M100 26V8H160m-6-5l6 5-6 5" ${ik}/>`+bits(60,66,80,18,8),'Low pressure, so water boils at a low temperature. The wall gives the heat. We can recover the solvent.'],['Freeze dryer',`<rect x="30" y="18" width="140" height="90" rx="8" ${cr}/><path d="M50 46H116M50 74H116" stroke="${aq}" stroke-width="7"/><path d="M134 34Q154 42 134 50T134 66T134 82T134 96" ${ik}/>`,'The ice goes directly to vapour. The best quality and the highest cost. For medicines and good coffee.']].map(p=>`<div class="card"><svg viewBox="0 0 200 126" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('eqq',[{q:'Milk with 50% water must become powder, 2 t/h.',o:['Tray dryer','Spray dryer','Rotary dryer'],a:1,why:'The feed is a liquid. The drops dry in seconds, so the milk is not damaged.'},{q:'A vaccine is destroyed above 0 °C.',o:['Freeze dryer','Fluidised bed dryer'],a:0,why:'Only freeze drying removes the water while the product stays frozen.'},{q:'20 t/h of fertiliser granules.',o:['Tray dryer','Rotary dryer'],a:1,why:'A large flow of strong granules: rotary is the common choice.'},{q:'A pharmacy makes 40 different powders, 30 kg each.',o:['Tray dryer','Rotary dryer'],a:0,why:'Small batches and easy cleaning are more important than low energy.'}]);
+examples({
+1:{u:'hours.',f:[['Falling rate time','h',4.39,.05],['Total time','h',7.02,.08]],k:[['Batch','W<sub>s</sub>/A = 399/18.58 = 21.5 kg/m²'],['Critical point','X<sub>c</sub> = 0.195, R<sub>c</sub> = 1.51 kg/m² h'],['End','X<sub>2</sub> = 0.04']],s:[['Falling rate','t = <span class="fr"><i>21.5 × 0.195</i><i>1.51</i></span> ln <span class="fr"><i>0.195</i><i>0.04</i></span> = <b>4.39 h</b>'],['Add the constant rate','2.63 + 4.39 = <b>7.02 h</b>'],['Compare with Method 1','4.39 h against 4.06 h, so 8% too long. The real curve is above the straight line for most of the way.']]},
+2:{u:'use fractions, not %. Time in ks, so mA is in 1/ks.',f:[['f<sub>1</sub>','',.20,.001],['f<sub>c</sub>','',.10,.001],['f','',.05,.001],['mA','1/ks',.113,.002]],k:[['Test','25% → 10% in 15 ks'],['Critical and equilibrium','15% and 5%']],s:[['Free moisture','f<sub>1</sub> = 0.25 − 0.05 = <b>0.20</b><br>f<sub>c</sub> = 0.15 − 0.05 = <b>0.10</b><br>f = 0.10 − 0.05 = <b>0.05</b>'],['Put in the test','15 = <span class="fr"><i>1</i><i>mA</i></span> [ <span class="fr"><i>0.20 − 0.10</i><i>0.10</i></span> + ln <span class="fr"><i>0.10</i><i>0.05</i></span> ] = <span class="fr"><i>1.693</i><i>mA</i></span>'],['The constant','mA = <b>0.113 1/ks</b>']]},
+3:{u:'ks and hours. 1 h = 3.6 ks.',f:[['Total time','ks',23.95,.25],['Constant rate part','ks',13.3,.2],['Falling rate part','ks',10.7,.2]],k:[['New job','30% → 8%'],['From Part A','mA = 0.113 1/ks, f<sub>c</sub> = 0.10']],s:[['Free moisture','f<sub>1</sub> = 0.25 and f = 0.08 − 0.05 = 0.03'],['Constant rate','<span class="fr"><i>1</i><i>0.113</i></span> × <span class="fr"><i>0.25 − 0.10</i><i>0.10</i></span> = 8.86 × 1.5 = <b>13.3 ks</b>'],['Falling rate','8.86 × ln <span class="fr"><i>0.10</i><i>0.03</i></span> = 8.86 × 1.204 = <b>10.7 ks</b>'],['Total','<b>23.9 ks</b>, or 6.65 h']]},
+4:{u:'ks.',f:[['Total time','ks',39.8,.5]],k:[['New job','30% → 5.5%'],['Constant','1/mA = 8.86 ks']],s:[['Free moisture','f = 0.055 − 0.05 = 0.005'],['Time','8.86 × (1.5 + ln <span class="fr"><i>0.10</i><i>0.005</i></span>) = 8.86 × 4.50 = <b>39.8 ks</b>, or 11.1 h'],['Compare','Only 2.5% less moisture, but 66% more time.']]}
+});
+timer(17);
+quiz('chq',[{q:'The customer asks for 5.0% with the same air. What do you answer?',o:['It takes about 60 ks','It is not possible with this air'],a:1,why:'5% is the equilibrium moisture. The time goes to infinity. Use drier or hotter air, so that X* is lower.'},{q:'We must reach 5.5% faster. Which change helps most?',o:['A stronger fan','Smaller particles'],a:1,why:'Two thirds of the time is falling rate. There the water moves inside the solid, so a shorter path helps.'}]);
+quiz('exq',[{q:'1. In the falling rate period, the rate is decided by…',o:['The air speed','Water moving inside the solid'],a:1,why:'The surface is no longer fully wet.'},{q:'2. R is a straight line to the origin. Drying from X = 0.1 to 0.05 takes 2 h. From 0.05 to 0.025 takes…',o:['1 h','2 h','4 h'],a:1,why:'The time depends on ln(X<sub>1</sub>/X<sub>2</sub>), and both steps have a ratio of 2.'},{q:'3. The feed is a liquid. Choose a…',o:['Rotary dryer','Spray dryer'],a:1,why:'A spray dryer changes liquid into powder in one step.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

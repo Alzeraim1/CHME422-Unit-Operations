@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c);--aq:light-dark(#2c6b88,#8cc7e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+.stack2{display:grid;gap:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:22px}.pk svg{width:100%;height:120px;display:block;margin-bottom:8px}.pk p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-16.html">Lecture 16</a><a href="lecture-18.html">Lecture 18</a><a href="../index.html#homework">Homework</a></nav>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 17 · Chapter 6</p>
+<h1>Put the floating bed to work</h1>
+<p>Fluidisation 3: heat transfer, catalytic cracking, combustion, drying and design (Coulson &amp; Richardson §6.5, 6.7 and 6.8).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 2</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">We use three results: ΔP = weight ÷ area (Lecture 15), v<sub>mf</sub> from Ga (Lecture 15), and u<sub>t</sub> from Ga (Lecture 16).</p>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+<span class="tag">3–13 min · Why use a floating bed?</span>
+<h2>One temperature everywhere</h2>
+<div class="grid2">
+<div class="card"><h3>A reaction that makes heat</h3><svg class="fig" id="hs" viewBox="0 0 360 300" role="img" aria-label="A reactor and its temperature against height. The fixed bed has a hot spot. The fluidised bed has one temperature."></svg><div class="row" id="hsB"></div><p id="hsT" style="margin:14px 0 0;min-height:76px" aria-live="polite"></p><p class="note" style="margin:0">Sketch, not calculated.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>The grains carry the heat</h3><p>A grain takes heat in the hot place and moves to a cold place in seconds. Solids hold about <b>1000 times</b> more heat than the same volume of gas.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Heat goes quickly into a tube</h3><p>Fresh grains touch the tube wall again and again. The heat transfer coefficient h can be about <b>100 times</b> larger than for the gas alone. Then it is as good as for a liquid.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>The solids flow like water</h3><p>We can add and remove them through a pipe, without stopping the plant.</p></div></div>
+</div></div>
+<div class="grid2 gap"><div class="card"><h3>But nothing is free</h3><table><thead><tr><th>Problem</th><th>What we do</th></tr></thead><tbody><tr><td>Gas leaves in <b>bubbles</b> without reacting</td><td>Smaller bubbles: baffles, finer grains, deeper bed</td></tr><tr><td>Fine grains <b>fly away</b></td><td>Cyclones (Lecture 8)</td></tr><tr><td>Grains <b>break</b>, and they wear the metal</td><td>Strong grains, lower velocity, hard lining</td></tr><tr><td>Mixing gives <b>side reactions</b></td><td>More than one bed in series, or a riser</td></tr></tbody></table></div><div class="card"><h3>Quick check</h3><div id="yq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="fcc"><div class="wrap">
+<span class="tag">13–27 min · Catalytic cracking</span>
+<h2>The catalyst that never stops moving</h2>
+<div class="bridge"><p><b>The problem:</b> heavy oil has large molecules, and petrol needs small ones. A catalyst breaks them. But in a few seconds or minutes the catalyst is covered with <b>coke</b> (carbon) and stops working. So we send it to a second vessel, burn the coke, and bring it back.</p></div>
+<div class="grid2">
+<div class="card"><h3>Follow the catalyst</h3><svg class="fig" id="fc" viewBox="0 0 360 330" role="img" aria-label="Two vessels. Catalyst flows from the reactor to the regenerator and back in a loop."></svg><div class="row"><button class="ghost" id="fB">Pause</button></div><p class="note" style="margin:10px 0 0">Red: hot, clean catalyst. Dark: cooler catalyst with coke.</p></div>
+<div class="stack2"><div class="card"><table><tbody><tr><th></th><th>Reactor</th><th>Regenerator</th></tr><tr><td><b>Job</b></td><td>Break large molecules. Takes heat.</td><td>Burn the coke. Makes heat.</td></tr><tr><td><b>Gas</b></td><td>Oil vapour</td><td>Air</td></tr><tr><td><b>Temperature</b></td><td>about 775 K</td><td>about 875 K</td></tr></tbody></table><ul class="l" style="margin-top:12px"><li>Large regenerator beds, 15 m wide, have the same temperature within about <b>3 K</b>.</li><li>One trip around the loop takes about <b>10 minutes</b>.</li><li>No moving parts: gas and gravity move the catalyst.</li></ul><p class="note" style="margin:10px 0 0">Textbook values (§6.8.2) for a classic plant. In modern plants most of the cracking happens in a <b>riser</b>, a tall pipe, in a few seconds, at higher temperatures.</p></div>
+<div class="card"><h3>The catalyst is also a truck for heat</h3><p style="margin:0">Heat carried = W<sub>cat</sub> C<sub>s</sub> (T<sub>regenerator</sub> − T<sub>reactor</sub>)</p></div></div></div>
+<div class="grid2 gap"><div class="card"><h3>Your turn: how much catalyst must move?</h3><p>The reactor takes <b>20 kg/s</b> of oil vapour. It needs <b>500 kJ per kg of oil</b>. The catalyst arrives at 875 K and leaves at 775 K. Its specific heat is <b>1.1 kJ/kg K</b>. One loop takes <b>600 s</b>. Find the catalyst flow, and the mass of catalyst in the plant.</p><div data-ex="1"></div><p class="note" style="margin:10px 0 0">Temperatures and loop time from the textbook. The other numbers are teaching numbers.</p></div>
+<div class="card"><h3>Discuss with your neighbour</h3><div id="fq"></div></div></div>
+</div></section>
+
+<section class="band" id="fire"><div class="wrap">
+<span class="tag">27–40 min · Combustion and other uses</span>
+<h2>Burn, dry, coat and clean</h2>
+<div class="pk" id="pk"></div>
+<div class="grid2"><div class="card"><h3>Your turn: tubes in a fluidised bed boiler</h3><p>Coal burns in a bed of ash at <b>1175 K</b>. Water boils at <b>550 K</b> inside tubes in the bed. The tubes must take <b>10 MW</b>. Take h = <b>400 W/m²K</b>, and <b>8 m² of tubes in each m³</b> of bed. The bed is <b>0.6 m</b> deep. Find the tube area and the floor area of the bed.</p><div data-ex="2"></div><p class="note" style="margin:10px 0 0">The textbook gives h = 300 to 500 W/m²K, 6 to 10 m²/m³, and a depth below 0.6 m. We neglect the resistance of the water and the tube wall.</p></div>
+<div class="card"><h3>Why burn coal at only 1175 K?</h3><ul class="l"><li>We add <b>limestone</b>. It takes the sulphur dioxide and makes a solid: CaO + SO₂ + ½O₂ → CaSO₄. This works well near this temperature.</li><li>Low temperature makes <b>less nitrogen oxides</b>.</li><li>Poor coal with much ash can burn. Less than about 5% of the bed is fuel. The rest is ash and sand that keep it hot.</li></ul><h3 style="margin-top:18px">Is this a job for a fluidised bed?</h3><div id="jq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="design"><div class="wrap">
+<span class="tag">40–53 min · Design steps</span>
+<h2>Seven steps from a grain to a blower</h2>
+<div class="grid2"><div class="card"><ol class="stp" style="margin:0"><li><h4>Know the grain and the gas</h4><p>d, ρ<sub>s</sub>, and ρ and μ at the <b>bed</b> temperature</p></li><li><h4>Find the two limits</h4><p><b>v<sub>mf</sub></b> (floats) and <b>u<sub>t</sub></b> (flies away)</p></li><li><h4>Choose the velocity</h4><p>About <b>2 v<sub>mf</sub></b> is often suitable (textbook §6.8.3)</p></li><li><h4>Find the area</h4><p>A = <span class="fr"><i>gas flow, m³/s</i><i>v<sub>c</sub></i></span>, then D = √(<span class="fr"><i>4A</i><i>π</i></span>)</p></li><li><h4>Find the depth</h4><p>Mass M = solids flow × time in the bed. L<sub>mf</sub> = <span class="fr"><i>M</i><i>ρ<sub>s</sub>(1 − e<sub>mf</sub>)A</i></span></p></li><li><h4>Find the pressure drop</h4><p>Bed: ΔP = <span class="fr"><i>Mg</i><i>A</i></span>. Distributor: at least the same (textbook §6.1.1)</p></li><li><h4>Find the blower power</h4><p>Power = <span class="fr"><i>Q ΔP<sub>total</sub></i><i>efficiency</i></span></p></li></ol></div>
+<div class="card"><h3>Try it: choose a velocity</h3><svg class="fig" id="ds" viewBox="0 0 360 258" role="img" aria-label="A scale of velocity with the fluidising point, the chosen velocity and the terminal velocity, and the vessel drawn below it."></svg><label for="dd">Grain size: <span id="ddO"></span> mm</label><input type="range" id="dd" min="0.1" max="1.5" step="0.05" value="0.5"><label for="dn">Velocity, times v<sub>mf</sub>: <span id="dnO"></span></label><input type="range" id="dn" min="0.5" max="30" step="0.5" value="2"><div class="outs" id="dOut"></div><p class="msg" id="dM" aria-live="polite"></p><p class="note" style="margin:0">Sand (2650 kg/m³) in 5 m³/s of air at 20 °C, 5000 kg in the bed, e<sub>mf</sub> = 0.45. The distributor has the same ΔP as the bed. Blower efficiency 60%.</p></div></div>
+</div></section>
+
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">53–70 min · Group challenge</span>
+<h2>Design a fluidised bed dryer for salt</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer"></div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="card"><p>A plant dries <b>1.0 kg/s</b> of salt (dry weight). The water goes from <b>0.06</b> to <b>0.01 kg per kg of dry salt</b>. Air enters at <b>120 °C</b>, and the bed and the outlet air are at <b>60 °C</b>. The salt stays in the bed for <b>20 minutes</b>.</p>
+<div class="grid2"><table><tbody><tr><td>Salt</td><td><b>d = 0.6 mm, ρ<sub>s</sub> = 2160 kg/m³</b></td></tr><tr><td>Voidage</td><td><b>e<sub>mf</sub> = 0.45</b></td></tr><tr><td>Air at 60 °C</td><td><b>1.06 kg/m³, 2.0 × 10⁻⁵ Pa·s</b></td></tr></tbody></table><table><tbody><tr><td>Specific heat of air</td><td><b>1.01 kJ/kg K</b></td></tr><tr><td>Heat to evaporate water</td><td><b>2400 kJ/kg</b></td></tr><tr><td>Air at the blower</td><td><b>1.18 kg/m³, efficiency 60%</b></td></tr></tbody></table></div><p class="note" style="margin:10px 0 0">Teaching numbers. We neglect the heat to warm the salt and the heat losses.</p></div>
+<div class="grid2 gap"><div class="card"><h3>Part A: how much air?</h3><div data-ex="3"></div></div><div class="card"><h3>Part B: which velocity?</h3><p>For e<sub>mf</sub> = 0.45 the textbook gives Re<sub>mf</sub> = 23.6 [√(1 + 9.39 × 10⁻⁵ Ga) − 1]. Take v<sub>c</sub> = 2 v<sub>mf</sub>.</p><div data-ex="4"></div></div></div>
+<div class="grid2 gap"><div class="card"><h3>Part C: the vessel and the blower</h3><p>The distributor has the same pressure drop as the bed.</p><div data-ex="5"></div></div><div class="card"><h3>Part D: decide as a team</h3><div id="chq"></div></div></div>
+</div></section>
+
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Finer salt.</b> Design the same dryer for salt of 0.4 mm. All other numbers are the same, and v<sub>c</sub> = 2 v<sub>mf</sub>. Find v<sub>c</sub>, the diameter, the depth L<sub>mf</sub>, the pressure drop of the bed and the blower power. Compare with the class design.</li><li><b>Heat of the regenerator.</b> In the cracking example, 5% of the oil becomes coke. Burning coke gives 30 MJ/kg. How much heat does the regenerator make, in MW? How much goes to the reactor? Where does the rest go?</li><li><b>Without the bed.</b> Repeat the boiler example with gas only, with h = 40 W/m²K. How much tube area do you need?</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Chapter 6 in four lines</h3><ul class="l"><li>The bed floats when <b>ΔP = weight ÷ area</b>.</li><li>In a liquid it <b>grows</b>. In a gas it <b>bubbles</b>.</li><li>Moving grains give <b>one temperature</b> and fast heat transfer.</li><li>Choose a velocity between <b>v<sub>mf</sub></b> and <b>u<sub>t</sub></b>, and always add a cyclone.</li></ul><p style="margin:12px 0 0"><b>Next: filtration.</b> Here the liquid went <b>up</b> and the bed floated. In a filter it goes through a bed of solids that <b>grows</b>, and we collect the clear liquid.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>More about fluidised beds in industry</h2>
+<div class="grid2">
+<div class="card"><h3>Too much gas is also bad for heat transfer</h3><p style="margin:0">When the gas velocity goes up, h first rises quickly, because the grains move faster. Then it reaches a maximum and falls, because bubbles cover the tube. Published equations for h can differ by <b>4 times</b> for the same sand (textbook Figure 6.23). Use them with care.</p></div>
+<div class="card"><h3>Combustion under pressure</h3><p style="margin:0">At 10 to 20 bar the same vessel can take much more air and coal, so it is smaller. The hot gas first drives a gas turbine, and then its heat makes steam. This gives a better efficiency.</p></div>
+<div class="card"><h3>Slow reactions are harder</h3><p style="margin:0">Cracking is very fast, so bubbles do little harm. For a slow reaction, gas in bubbles leaves too early. Then the choice of grain size is very important: larger grains send more gas through the emulsion, but too large grains give poor mixing.</p></div>
+<div class="card"><h3>Making larger grains</h3><p style="margin:0">Spray a liquid on a floating bed, and the grains stick together or grow in layers. This is <b>fluidised bed granulation</b>. You can read more in textbook §2.4, size enlargement.</p></div>
+</div></div></section>
+
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+<script>
+{
+// ---------- shared by Lectures 9 to 19 ----------
+const $=id=>document.getElementById(id),f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=9.81,lg=Math.log10;
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+// page set-up: plan = [minutes, title, section id], nav = [id, title], objs = [text, section id, label]
+function setup(plan,nav,objs){
+ $('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+ $('nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+ $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+ $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===objs.length?`All ${n} ticked. Well done.`:`${n} of ${objs.length} ticked. Review the rest before the next lecture.`;});
+}
+function quiz(id,qs){const el=$(id);el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+// worked examples: u = units, f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+function examples(EX){document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4><p>${r[1]}</p></li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});}
+function timer(min){let left=min*60,tick=null;const show=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};show();
+ $('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=min*60;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();$('timer').textContent='Time!';}},500);});
+ $('tReset').addEventListener('click',()=>{stop();left=min*60;show();});}
+// run draw(dt) every frame while the figure is on the screen; the button pauses it
+function animate(fig,btn,draw){let run=!still,vis=true,last=0;const b=()=>$(btn).textContent=run?'Pause':'Play';b();$(btn).addEventListener('click',()=>{run=!run;b();});
+ const seen=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;});seen.observe($(fig));draw(0);
+ requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&vis)draw(dt);requestAnimationFrame(loop);});}
+const on=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn();};
+const out=(id,a)=>$(id).innerHTML=a.map((o,i)=>`<div${i?'':' class="key"'}><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+// log-log axes: [x0,x1] and [y0,y1] are powers of ten, box is the drawing area
+function logAxes(x0,x1,y0,y1,L,T,R,B,lab){const X=v=>L+(lg(v)-x0)/(x1-x0)*(R-L),Y=v=>B-(lg(v)-y0)/(y1-y0)*(B-T);let s='';
+ for(let i=Math.ceil(x0);i<=x1;i++)s+=`<path d="M${X(10**i)} ${T}V${B}" stroke="var(--line)"/>`+tx(X(10**i),B+18,lab(i));
+ for(let i=Math.ceil(y0);i<=y1;i++)s+=`<path d="M${L} ${Y(10**i)}H${R}" stroke="var(--line)"/>`+tx(L-6,Y(10**i)+5,lab(i),'end');
+ return {X,Y,s:s+`<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`,
+  line:(fn,a,b,st)=>{let d='';for(let i=0;i<=80;i++){const v=10**(lg(a)+(lg(b)-lg(a))*i/80);d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(fn(v)).toFixed(1);}return `<path d="${d}" fill="none" ${st}/>`;}};}
+const dec=i=>i<0?(10**i).toFixed(-i):String(10**i);
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const dot=(x,y,r=5,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,arr=(d,c='var(--ink)',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// fluidisation: Galileo number, Re at v_mf (Ergun), Re at u_t (textbook 6.21), index n (textbook 6.32)
+const GA=(d,rs,r,mu)=>d**3*r*(rs-r)*g/mu**2,RMF=(G,e)=>{const a=1.75/e**3,b=150*(1-e)/e**3;return (-b+Math.sqrt(b*b+4*a*G))/(2*a);},RET=G=>(2.33*G**.018-1.53*G**-.016)**13.3,NN=G=>{const X=.043*G**.57;return (4.8+2.4*X)/(1+X);};
+// 140 grains in a column: k = height of the bed / height when packed, mode 0 rests, 1 floats, 2 is carried away
+function grains(x,w,base,h0,k,mode,t){let s='';for(let j=0;j<14;j++)for(let i=0;i<10;i++){const p=i*7.3+j*3.1;let X=x+11+(w-22)*(i+(j%2?.5:0))/9.5,Y=base-(j+.5)*h0/14*k;
+ if(mode){X+=Math.sin(t*2.1+p)*w*.03;Y+=Math.cos(t*1.7+p*1.9)*h0/14*Math.min(k-1,1.2)*.7;}
+ if(mode===2)Y=base-((base-Y+t*70+(p*37)%90)%(base-6));
+ s+=`<circle cx="${X.toFixed(1)}" cy="${Math.min(base-5,Y).toFixed(1)}" r="5" fill="${(i*5+j*3)%7?'light-dark(#c98f63,#b98256)':'var(--red)'}"/>`;}return s;}
+const column=(x,w,top,base)=>`<rect x="${x}" y="${top}" width="${w}" height="${base-top}" fill="var(--bg)"/><path d="M${x} ${top}V${base}M${x+w} ${top}V${base}" stroke="var(--ink)" stroke-width="4"/><path d="M${x} ${base+2}H${x+w}" stroke="var(--ink)" stroke-width="5" stroke-dasharray="7 4"/>`+[.2,.5,.8].map(q=>arr(`M${x+w*q} ${base+26}V${base+9}m-5 6l5-6 5 6`,'var(--aq)',3)).join('');
+
+
+setup([['0–3','Learning objectives','objectives'],['3–13','Why use a floating bed?','why'],['13–27','Catalytic cracking','fcc'],['27–40','Combustion and other uses','fire'],['40–53','Design steps','design'],['53–70','Group challenge · Salt dryer','challenge'],['70–75','Exit ticket','exit']],
+[['objectives','Objectives'],['why','Why'],['fcc','Cracking'],['fire','Combustion and more'],['design','Design steps'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']],
+[['Explain why a fluidised bed has one temperature and good heat transfer.','why','Hot spot'],['Calculate the catalyst flow between a reactor and a regenerator.','fcc','Cracking example'],['Find the tube area of a fluidised bed boiler.','fire','Boiler example'],['Choose when a fluidised bed is the right machine, and name its problems.','fire','Is this a job…'],['Design a fluidised bed: velocity, diameter, depth, pressure drop and blower.','challenge','Salt dryer']]);
+
+// ---------- hot spot sketch: T from 0 (cool) to 1 (hot) against height q ----------
+let hm=0;const TF=q=>.12+.86*Math.exp(-(((q-.28)/.17)**2))+.18*q,TB=()=>.42,hue=T=>`light-dark(hsl(${40-40*T} 78% ${74-30*T}%),hsl(${40-40*T} 62% ${62-24*T}%))`;
+function hot(){const T=hm?TB:TF,n=26,top=40,base=250;let s='';for(let i=0;i<n;i++)s+=`<rect x="40" y="${(base-(i+1)*(base-top)/n).toFixed(1)}" width="90" height="${((base-top)/n+.6).toFixed(1)}" fill="${hue(T((i+.5)/n))}"/>`;
+ for(let j=0;j<16;j++)for(let i=0;i<7;i++)s+=`<circle cx="${47+i*12.6+(j%2?3:0)+(hm?Math.sin(i*5+j*3)*4:0)}" cy="${base-7-j*13+(hm?Math.cos(i*3+j*7)*4:0)}" r="4.6" fill="var(--bg)" fill-opacity=".45" stroke="var(--ink)" stroke-opacity=".5"/>`;
+ let d='';for(let i=0;i<=60;i++){const q=i/60;d+=(i?'L':'M')+(205+T(q)*120).toFixed(1)+' '+(base-q*(base-top)).toFixed(1);}
+ s+=`<rect x="40" y="${top}" width="90" height="${base-top}" fill="none" stroke="var(--ink)" stroke-width="4"/>`+arr('M85 280V258m-6 7l6-7 6 7','var(--aq)',4)+arr('M85 34V12m-6 7l6-7 6 7','var(--aq)',4)+`<path d="M200 ${top}V${base}H344" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="4"/>`+tx(196,28,'Height','start')+tx(272,270,'Temperature')+tx(100,290,'Gas in','start');if(!hm)s+=tx(344,150,'Hot spot','end','var(--deep)');$('hs').innerHTML=s;
+ $('hsB').innerHTML=['Fixed bed','Fluidised bed'].map((n,i)=>`<button class="${i===hm?'':'ghost'}" data-i="${i}">${n}</button>`).join('');
+ $('hsT').innerHTML=hm?'The grains move all the time and share the heat. The whole bed has <b>one temperature</b>, and we can control it.':'The grains stay in place. Near the inlet the reaction is fast, and the heat cannot leave. A <b>hot spot</b> can damage the catalyst and make unwanted products.';}
+$('hsB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hm=+b.dataset.i;hot();}});hot();
+quiz('yq',[{q:'Why is the temperature the same everywhere in a fluidised bed?',o:['The gas is fast','The grains move and carry heat','The vessel is insulated'],a:1,why:'Bubbles stir the grains, and the grains hold almost all of the heat.'},{q:'What is the main danger of large bubbles in a reactor?',o:['Gas leaves without reacting','The bed becomes too cold'],a:0,why:'Gas inside a bubble meets few catalyst grains.'}]);
+
+// ---------- cracking loop ----------
+const P=[[248,222],[248,272],[241,289],[224,296],[128,296],[111,289],[104,272],[104,240],[70,190],[104,150],[140,190],[146,120],[180,96],[214,112],[226,150],[262,130],[284,180],[248,222]],SEG=P.slice(1).map((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1])),TOT=SEG.reduce((a,b)=>a+b);let ft=0;
+const at=s=>{for(let i=0;i<SEG.length;i++){if(s<=SEG[i]){const q=s/SEG[i];return [P[i][0]+(P[i+1][0]-P[i][0])*q,P[i][1]+(P[i+1][1]-P[i][1])*q,i];}s-=SEG[i];}return [...P[0],0];};
+function loop(dt){ft+=dt*42;let s=`<rect x="36" y="96" width="126" height="150" rx="26" fill="light-dark(#f8d9cf,#4a2a22)" stroke="var(--ink)" stroke-width="3.5"/><rect x="204" y="78" width="112" height="140" rx="26" fill="light-dark(#f3e6cf,#40341f)" stroke="var(--ink)" stroke-width="3.5"/>`;
+ s+=`<path d="M248 216V272Q248 296 224 296H128Q104 296 104 272V244" fill="none" stroke="var(--ink)" stroke-width="19"/><path d="M248 212V272Q248 296 224 296H128Q104 296 104 272V240" fill="none" stroke="var(--bg)" stroke-width="13"/><path d="M144 122L180 96L214 112" fill="none" stroke="var(--ink)" stroke-width="19" stroke-linejoin="round"/><path d="M136 128L180 96L222 116" fill="none" stroke="var(--bg)" stroke-width="13" stroke-linejoin="round"/>`;
+ for(let i=0;i<54;i++){const [x,y,k]=at((ft+i*TOT/54)%TOT),v=k>=7&&k<=11||k>=14,j=v?15:3.4;s+=dot((x+Math.sin(i*7.7+ft*.03)*j).toFixed(1),(y+Math.cos(i*4.3+ft*.025)*j).toFixed(1),4,k>=9&&k<=14?'var(--red)':'light-dark(#4a4040,#b9a9a4)');}
+ s+=tx(99,86,'Regenerator')+tx(262,68,'Reactor')+tx(99,236,'875 K').replace('style="','style="paint-order:stroke;stroke:light-dark(#f8d9cf,#4a2a22);stroke-width:7;')+tx(262,208,'775 K').replace('style="','style="paint-order:stroke;stroke:light-dark(#f3e6cf,#40341f);stroke-width:7;')+arr('M60 326V254m-6 7l6-7 6 7','var(--aq)',3.5)+tx(50,322,'Air','end')+arr('M182 146L202 134m-9-1l9 1-3 8','var(--aq)',3.5)+tx(196,166,'Oil','end')+arr('M44 98V52m-6 7l6-7 6 7','var(--soft)',3.5)+tx(12,42,'Flue gas','start')+arr('M300 74V40m-6 7l6-7 6 7','var(--soft)',3.5)+tx(346,30,'Products','end')+tx(176,322,'Coked catalyst')+tx(182,62,'Clean')+tx(182,78,'catalyst');$('fc').innerHTML=s;}
+animate('fc','fB',loop);
+quiz('fq',[{q:'The regenerator becomes hotter, but the catalyst flow is the same. The reactor…',o:['Also becomes hotter','Becomes colder','Does not change'],a:0,why:'Each kg of catalyst brings more heat. In a real plant, the two vessels always work together.'},{q:'Why not use a fixed bed for this job?',o:['Catalyst is too expensive','We must stop the bed often to burn the coke'],a:1,why:'The first plants did this. They needed several reactors, with one working while another was cleaned. The temperature was also uneven.'}]);
+
+const ik='stroke="var(--ink)" stroke-width="3" fill="none"',cr='fill="var(--pink)" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"',gr=(x,y,w,h,n)=>Array.from({length:n},(_,i)=>`<circle cx="${(x+(i*.754878)%1*w).toFixed(1)}" cy="${(y+(i*.56984)%1*h).toFixed(1)}" r="3.6" fill="light-dark(#b87a4b,#c08a60)"/>`).join(''),up='<path d="M80 118V104M100 118V104M120 118V104" stroke="var(--aq)" stroke-width="4"/>';
+$('pk').innerHTML=[['Boiler',`<rect x="55" y="10" width="90" height="90" ${cr}/>${gr(62,56,76,38,34)}<path d="M40 66H134V80H40" ${ik}/>${up}`,'Coal burns in hot ash. Water tubes inside the bed make steam. The bed is less than 0.6 m deep.'],
+['Dryer',`<rect x="25" y="26" width="150" height="74" rx="10" ${cr}/>${gr(34,68,132,26,44)}<path d="M10 44H34V62M166 84H192V104" ${ik}/>${up}`,'Hot air dries salt, polymer or grain. All grains have the same mild temperature, so it is good for sensitive products.'],
+['Coater and granulator',`<path d="M66 10H134V50L118 100H82L66 50Z" ${cr}/>${gr(84,52,32,42,24)}<path d="M100 8V28M100 28L84 42M100 28L116 42M100 28V44" ${ik}/>${up}`,'A spray covers tablets or makes powder grow into larger grains. Used for medicine and fertiliser.'],
+['Water filter wash',`<rect x="50" y="14" width="100" height="86" ${cr}/><path d="M52 30H148" stroke="var(--aq)" stroke-width="4"/>${gr(57,48,86,48,30)}${up}`,'Water lifts the sand and takes the dirt away. You designed this in Lecture 16.']].map(p=>`<div class="card"><svg viewBox="0 0 200 122" aria-hidden="true">${p[1]}</svg><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+quiz('jq',[{q:'A strong exothermic reaction. The product breaks above 700 K.',o:['Fluidised bed','Fixed bed'],a:0,why:'We need one temperature with no hot spot.'},{q:'A slow reaction that needs 99.9% conversion of the gas in one pass. It makes little heat.',o:['Fluidised bed','Fixed bed'],a:1,why:'Bubbles and mixing make very high conversion difficult. A fixed bed has no bubbles.'},{q:'Dry sticky clay, finer than 10 µm.',o:['Fluidised bed','Another dryer'],a:1,why:'Group C powder. It makes lumps and channels.'}]);
+
+// ---------- design tool: sand in air ----------
+on(['dd','dn'],()=>{const d=$('dd').value/1e3,N=+$('dn').value,r=1.2,mu=1.8e-5,G=GA(d,2650,r,mu),vm=RMF(G,.45)*mu/r/d,ut=RET(G)*mu/r/d,v=N*vm,A=5/v,D=Math.sqrt(4*A/Math.PI),M=5000,L=M/2650/.55/A,dP=M*g/A,Pw=5*2*dP/.6/1e3;$('ddO').textContent=f(d*1e3,2);$('dnO').textContent=f(N,1);
+ const X=u=>30+(lg(u)+2.5)/3.7*300;let s=`<rect x="30" y="52" width="${X(vm)-30}" height="18" fill="var(--rock)"/><rect x="${X(vm)}" y="52" width="${X(ut)-X(vm)}" height="18" fill="light-dark(#8fcfae,#2f6b4e)"/><rect x="${X(ut)}" y="52" width="${Math.max(0,330-X(ut))}" height="18" fill="light-dark(#efb3ae,#74342f)"/>`;
+ for(const q of[.01,.1,1,10])s+=tx(X(q),88,q);s+=tx(330,106,'Gas velocity, m/s','end')+tx(X(vm),44,'v<tspan dy="3" font-size="10">mf</tspan>')+tx(X(ut),44,'u<tspan dy="3" font-size="10">t</tspan>')+`<path d="M${X(v)} 72l-9-34h18z" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`+tx(X(v),30,'You');
+ const sc=Math.min(240/D,95/Math.max(L,.6),60),w=Math.max(4,D*sc),h=Math.max(3,L*sc);s+=`<rect x="${180-w/2}" y="${232-h}" width="${w}" height="${h}" fill="light-dark(#dcb48c,#8a6446)"/><path d="M${180-w/2} ${Math.max(118,232-h-26)}V232H${180+w/2}V${Math.max(118,232-h-26)}" fill="none" stroke="var(--ink)" stroke-width="3.5"/>`+tx(180,248,f(D,1)+' m wide, '+f(L,2)+' m deep');$('ds').innerHTML=s;
+ out('dOut',[[f(v,2)+' m/s','gas velocity'],[f(D,1)+' m','diameter'],[f(dP/1e3,1)+' kPa','ΔP of the bed'],[f(Pw)+' kW','blower']]);const m=$('dM'),b=N<1?['The bed does not float. Give more velocity.',0]:N<1.5?['Very close to the limit. A small change can stop the bed.',0]:v>ut?['Faster than u_t: the gas carries the sand away.'.replace('u_t','the terminal velocity'),0]:L>1.5*D?['Narrow and deep: danger of slugs, and a strong blower.',0]:N<=5?['A good choice.',1]:['Possible. The vessel is small, but the bubbles are large and the blower needs more power.',1];m.textContent=b[0];m.style.color=b[1]?'var(--ok)':'var(--bad)';});
+
+examples({
+1:{u:'1 MW = 1000 kJ/s. Mass in tonnes.',f:[['Heat needed','MW',10,.1],['Catalyst flow','kg/s',90.9,1],['Catalyst in the plant','t',54.5,.8]],
+ k:[['Oil','20 kg/s, 500 kJ/kg'],['Catalyst','C<sub>s</sub> = 1.1 kJ/kg K, from 875 K to 775 K'],['Loop','600 s']],
+ s:[['Heat','20 × 500 = 10,000 kJ/s = <b>10 MW</b>'],['Catalyst flow',fr('10,000','1.1 × (875 − 775)')+' = <b>90.9 kg/s</b>'],['Catalyst in the plant','90.9 × 600 = 54,500 kg = <b>54.5 t</b>'],['Look at the result','For each kg of oil, <b>4.5 kg</b> of catalyst must move. No pump or belt can do this easily with hot sand. A fluidised solid flows like water, so it is possible.']]},
+2:{u:'10 MW = 10⁷ W.',f:[['Tube area','m²',40,.5],['Bed volume','m³',5,.1],['Floor area','m²',8.33,.1]],
+ k:[['Heat','10⁷ W'],['Temperatures','1175 K and 550 K'],['Bed','h = 400 W/m²K, 8 m²/m³, 0.6 m deep']],
+ s:[['Tube area','A = '+fr('10⁷','400 × (1175 − 550)')+' = <b>40 m²</b>'],['Bed volume',fr('40','8')+' = <b>5 m³</b>'],['Floor area',fr('5','0.6')+' = <b>8.3 m²</b>, about 2.9 m × 2.9 m'],['Look at the result','10 MW leaves through the tubes in a very small bed.']]},
+3:{u:'Heat in kW. Volume flow at 60 °C.',f:[['Water removed','kg/s',.05,.001],['Heat needed','kW',120,1.5],['Air flow','kg/s',1.98,.03],['Air flow in the bed','m³/s',1.87,.03]],
+ k:[['Salt','1.0 kg/s, water 0.06 → 0.01 kg/kg'],['Air','120 °C → 60 °C, 1.01 kJ/kg K, 1.06 kg/m³'],['Heat to evaporate','2400 kJ/kg']],
+ s:[['Water removed','1.0 × (0.06 − 0.01) = <b>0.05 kg/s</b>'],['Heat','0.05 × 2400 = <b>120 kW</b>'],['Air flow',fr('120','1.01 × (120 − 60)')+' = <b>1.98 kg/s</b>'],['Volume flow',fr('1.98','1.06')+' = <b>1.87 m³/s</b>']]},
+4:{u:'Velocities in m/s.',f:[['Ga','',12123,150],['v<sub>mf</sub>','m/s',.343,.008],['v<sub>c</sub>','m/s',.686,.015],['u<sub>t</sub>','m/s',4.14,.08]],
+ k:[['Salt','d = 6 × 10⁻⁴ m, ρ<sub>s</sub> = 2160 kg/m³'],['Air at 60 °C','1.06 kg/m³, 2.0 × 10⁻⁵ Pa·s']],
+ s:[['Galileo number','Ga = '+fr('(6 × 10⁻⁴)³ × 1.06 × 2159 × 9.81','(2.0 × 10⁻⁵)²')+' = <b>1.21 × 10⁴</b>'],['Minimum fluidising velocity','Re<sub>mf</sub> = 23.6 × (√2.138 − 1) = <b>10.9</b><br>v<sub>mf</sub> = '+fr('10.9 × 2.0 × 10⁻⁵','1.06 × 6 × 10⁻⁴')+' = <b>0.343 m/s</b>'],['Choose the velocity','v<sub>c</sub> = 2 × 0.343 = <b>0.686 m/s</b>'],['Terminal velocity','Re<sub>t</sub> = (2.33 Ga<sup>0.018</sup> − 1.53 Ga<sup>−0.016</sup>)<sup>13.3</sup> = 132<br>u<sub>t</sub> = '+fr('132 × 2.0 × 10⁻⁵','1.06 × 6 × 10⁻⁴')+' = <b>4.1 m/s</b>'],['Check','0.343 < 0.686 < 4.1. The bed floats and the salt stays.']]},
+5:{u:'Pressure in Pa, power in kW.',f:[['Area','m²',2.72,.05],['Diameter','m',1.86,.03],['Depth, L<sub>mf</sub>','m',.371,.01],['ΔP of the bed','Pa',4324,80],['Blower power','kW',24.2,.7]],
+ k:[['Air','1.87 m³/s in the bed, 1.98 kg/s'],['Velocity','0.686 m/s'],['Time in the bed','20 min = 1200 s']],
+ s:[['Area and diameter','A = '+fr('1.87','0.686')+' = <b>2.72 m²</b>, D = √('+fr('4 × 2.72','π')+') = <b>1.86 m</b>'],['Salt in the bed','M = 1.0 × 1200 = <b>1200 kg</b>'],['Depth','L<sub>mf</sub> = '+fr('1200','2160 × 0.55 × 2.72')+' = <b>0.37 m</b>'],['Pressure drop of the bed',fr('1200 × 9.81','2.72')+' = <b>4320 Pa</b>'],['Blower','Total ΔP = 2 × 4320 = 8650 Pa<br>Q at the blower = '+fr('1.98','1.18')+' = 1.68 m³/s<br>Power = '+fr('1.68 × 8650','0.60')+' = 24,200 W = <b>24 kW</b>'],['Compare','The air brings 120 kW of drying heat. The blower needs another 24 kW, so the pressure drop is not a small detail.']]}
+});
+timer(17);
+quiz('chq',[{q:'The feed also has fine salt of 0.1 mm, with u<sub>t</sub> = 0.47 m/s. What do you add?',o:['A deeper bed','A cyclone on the outlet air','A second blower'],a:1,why:'0.47 is less than 0.686 m/s, so the fine salt leaves with the air. A cyclone catches it.'},{q:'The manager wants a cheaper blower. Which change helps most?',o:['Make the salt stay 10 minutes, if it still dries','Double the velocity in a smaller vessel'],a:0,why:'Half the mass gives half the pressure drop. A smaller vessel has the same weight on less area, so ΔP goes up.'},{q:'The wet feed makes lumps and part of the bed stops moving. How do you see it first?',o:['ΔP of the bed goes down','ΔP of the bed goes up'],a:0,why:'The gas does not carry the dead part, so ΔP is lower than the weight ÷ area.'}]);
+quiz('exq',[{q:'1. A fluidised bed is good for a very exothermic reaction because…',o:['It has no pressure drop','It has almost one temperature'],a:1,why:'The moving grains share the heat.'},{q:'2. In cracking, the regenerator burns coke and also…',o:['Cools the catalyst','Heats the catalyst for the reactor'],a:1,why:'The hot catalyst carries the heat for cracking.'},{q:'3. We double the diameter of the vessel, with the same mass of solids. ΔP of the bed becomes…',o:['Half','One quarter','The same'],a:1,why:'The area is 4 times larger, and ΔP = Mg/A.'}]);
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

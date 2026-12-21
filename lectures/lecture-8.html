@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHME 422 Lecture 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161213);--ink:light-dark(#1f1b1b,#f3eeee);--soft:light-dark(#5b5454,#c3b9b9);--red:#BE403E;--deep:light-dark(#8C2E2C,#f08d89);--pink:light-dark(#F7E3E2,#3a2324);--panel:light-dark(#F4F2F1,#221c1d);--line:light-dark(#E2DDDC,#3a3132);--ok:light-dark(#1d6b45,#7fd6a8);--rock:light-dark(#d4d0cf,#5a5152);--okbg:light-dark(#e3f3ea,#163024);--bad:light-dark(#a3261f,#ff9b93);--badbg:light-dark(#fbe4e2,#3b1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--panel)}
+.note{font-size:13.5px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.gap{margin-top:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);padding:0;border:0}
+label{font-weight:600;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:8px 10px;font-weight:600}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.good{background:var(--okbg)!important;color:var(--ok)!important}.badc{background:var(--badbg)!important;color:var(--bad)!important}
+.msg{font-weight:700;margin-top:10px;min-height:1.5em}
+.eqn{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;color:var(--deep);margin:8px 0 12px;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+sub{font-size:.68em;line-height:0}sup{font-size:.68em;line-height:0}
+ul.l{padding-left:20px;margin:0}ul.l li{margin:4px 0}
+.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.outs div{background:var(--panel);border-radius:10px;padding:10px 12px}.outs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.outs span{font-size:13.5px;color:var(--soft)}
+.outs .key{background:var(--red);color:#fff}.outs .key span{color:#fff}
+.q{margin:14px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.q .msg{margin-top:6px}
+.q .opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding-block:8px;text-align:left}
+.q .opts button.good{border-color:var(--ok)}.q .opts button.badc{border-color:var(--bad)}
+.fig{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:10px}
+.fig text{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}td,th{padding:6px 6px}.eqn{font-size:18px}.fr{margin:0 2px}}
+</style>
+</head>
+<body>
+<style>
+.site{background:var(--deep);background:#8C2E2C;color:#fff;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px max(5vw,16px);font-size:14.5px}
+.site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
+</style>
+<nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-7.html">Lecture 7</a><a href="lecture-9.html">Lecture 9</a><a href="../index.html#homework">Homework</a></nav>
+<style>
+header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;color:#fff;text-decoration:none;background:rgba(0,0,0,.14);border-radius:10px;padding:9px 14px}
+.plan a b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}.plan a:hover{background:rgba(0,0,0,.28)}.plan a.hot{background:#fff;color:#8C2E2C}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:8px}nav.links a:hover{background:var(--pink);color:var(--deep)}
+</style>
+<header class="top band"><div class="wrap hero"><div>
+<p style="font-weight:700;margin-bottom:10px">CHME 422 Unit Operations · Spring 2027 · Lecture 8 · Chapter 1</p>
+<h1>Let the fluid do the sorting</h1>
+<p>Classifiers, cyclones and hydrocyclones: machines that use settling velocity to separate particles (Coulson &amp; Richardson §1.5–1.6).</p>
+<p style="font-size:14px;margin-top:16px">United Arab Emirates University · College of Engineering · Dr. Ahmad Alsuwaidi · a.alsuwaidi@uaeu.ac.ae</p>
+</div><div><h3>Today’s 75 minutes</h3><div class="plan" id="plan"></div></div></div></header>
+<nav class="links" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:16px}
+.objs a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.objs a:hover{border-color:var(--red)}
+.objs b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Inter Tight",sans-serif}
+.objs em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+<section class="band alt" id="objectives"><div class="wrap">
+<span class="tag">0–3 min · Learning objectives · CLO 1</span>
+<h2>By the end of this lecture you will be able to…</h2>
+<div class="objs" id="objs"></div>
+<p class="note" style="margin-top:12px">CLO 1: calculate drag force and terminal settling velocity for single particles. Today we use the terminal velocity to design real separators.</p>
+</div></section>
+
+<style>
+.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}
+.sel select{display:block;width:100%;margin:4px 0 10px}
+</style>
+<section class="band" id="classify"><div class="wrap">
+<span class="tag">3–13 min · Classifiers</span>
+<h2>Fast particles land first</h2>
+<div class="bridge"><p><b>Think of a river that enters a lake.</b> The water slows down. Stones drop first, then sand, and the fine mud travels far. A classifier does the same thing in a tank.</p></div>
+<div class="grid2">
+<div class="card"><h3>Send two minerals through a settling tank</h3>
+<svg class="fig" id="tank" viewBox="0 0 360 250" role="img" aria-label="Side view of a settling tank with three bins. Curved paths show where each particle size lands or if it leaves with the water."></svg>
+<label class="sel" for="tm">Show<select id="tm"><option value="b">Silica and galena together</option><option value="s">Silica only, 2650 kg/m³</option><option value="g">Galena only, 7500 kg/m³</option></select></label>
+<label for="tu">Water speed: <span id="tuO"></span> mm/s</label><input type="range" id="tu" min="0.5" max="8" step="0.1" value="2">
+<div id="tT"></div><p class="msg" id="tM" aria-live="polite"></p>
+<p class="note">The tank is 3 m long and 1 m deep, with water at 0.001 N·s/m². The path is a straight line because both speeds are steady. Teaching numbers.</p></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Where does it land?</h3><p>The particle needs the time H/u<sub>t</sub> to reach the floor. In that time the water carries it a distance x:</p><div class="eqn">x = U <span class="fr"><i>H</i><i>u<sub>t</sub></i></span></div><p>U is the water speed and H is the depth. If x is longer than the tank, the particle leaves with the water.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>The problem: equal settling</h3><p>A small heavy particle and a larger light particle can have the <b>same u<sub>t</sub></b>. They land in the same place, so the tank cannot separate them.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>The equal settling rule</h3><p>Set u<sub>t</sub> of A (heavy) equal to u<sub>t</sub> of B (light):</p><div class="eqn"><span class="fr"><i>D<sub>pB</sub></i><i>D<sub>pA</sub></i></span> = <span style="font-weight:400">(</span><span class="fr"><i>ρ<sub>pA</sub> − ρ<sub>f</sub></i><i>ρ<sub>pB</sub> − ρ<sub>f</sub></i></span><span style="font-weight:400">)</span><sup style="font-size:.8em;vertical-align:14px">j</sup></div><p><b>j = 0.5</b> for Stokes, <b>j = 1</b> for Newton. Equation 1.42.</p></div></div>
+</div>
+</div>
+<div class="card gap"><h3>Which gravity classifier is it?</h3><div class="scroll"><table><thead><tr><th>Classifier</th><th>How it works</th></tr></thead><tbody>
+<tr><td><b>Settling tank</b></td><td>Water flows slowly across. Coarse lands near the inlet, fine near the exit.</td></tr>
+<tr><td><b>Spitzkasten</b></td><td>Cones in a row, each one wider than the last. Water rises in each cone, so each cone collects a finer size.</td></tr>
+<tr><td><b>Elutriator</b></td><td>A vertical tube with fluid going up. If u<sub>t</sub> is smaller than the fluid speed, the particle goes up. If larger, it falls.</td></tr>
+<tr><td><b>Rake classifier</b></td><td>A sloping tank. A rake pulls the coarse solids up. The fines leave with the water at the low end.</td></tr>
+<tr><td><b>Jig</b></td><td>Many short settling times, as in Lecture 7 Example 5. Good for a wide range of sizes.</td></tr></tbody></table></div><div id="cq"></div></div>
+</div></section>
+
+<style>
+.ans input{display:block}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{width:110px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}.stp th{padding:5px 8px}
+details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-weight:600;font-size:15px}.path span{background:var(--pink);color:var(--deep);border-radius:8px;padding:6px 12px}.path span+span::before{content:"→ "}
+@media(max-width:600px){.stp>li{padding-left:14px}.stp h4{margin:0 0 8px;padding:3px 0 0 40px;min-height:28px}}
+</style>
+<section class="band alt" id="ex1"><div class="wrap">
+<span class="tag">13–23 min · Slide Example 8</span>
+<h2>How much comes out pure?</h2>
+<div class="grid2"><div class="card"><p>A mixture of <b>silica</b> (2650 kg/m³) and <b>galena</b> (7500 kg/m³) has particles from <b>5.21 to 25 µm</b>. It is separated in water by free settling. Water: <b>998 kg/m³</b> and <b>1.005 × 10⁻³ N·s/m²</b>. Find the size range of pure galena, pure silica and the mixed part.</p>
+<div class="path"><span>check Stokes with K</span><span>largest silica</span><span>smallest galena</span></div><div data-ex="1"></div></div>
+<div class="card"><h3>Now change the fluid</h3><svg class="fig" id="dense" viewBox="0 0 360 214" role="img" aria-label="Bars of particle size for galena and silica. Part of each bar is pure and part is mixed."></svg>
+<label for="dr">Fluid density: <span id="drO"></span> kg/m³</label><input type="range" id="dr" min="998" max="2600" step="2" value="998"><p class="msg" id="dM" aria-live="polite"></p>
+<div class="word"><b>Dense medium.</b> Fine powder of a heavy solid, such as magnetite, is mixed in the water. The mixture acts like a heavier liquid. If its density is between the two solids, the light one <b>floats</b> and the heavy one <b>sinks</b>. This is how coal is cleaned.</div></div></div>
+</div></section>
+
+<section class="band" id="cyclone"><div class="wrap">
+<span class="tag">23–33 min · Gas cyclone</span>
+<h2>A centrifuge with no moving parts</h2>
+<div class="bridge"><p><b>Think of a bagless vacuum cleaner.</b> The dusty air spins in a clear cup. The dust hits the wall and drops down. The clean air leaves from the middle.</p></div>
+<div class="grid2">
+<div class="card"><h3>Run the cyclone</h3><svg class="fig" id="cyc" viewBox="0 0 360 350" role="img" aria-label="Side view of a cyclone. Large particles spiral down the wall to the dust outlet. Small ones turn into the centre and leave at the top."></svg>
+<label for="cv">Gas speed at the inlet: <span id="cvO"></span> m/s</label><input type="range" id="cv" min="1.5" max="30" step="0.5" value="1.5">
+<div class="outs" id="cOut"></div><div class="row" style="margin-top:12px"><button class="ghost" id="cP">Pause</button><span class="note" style="flex:1 1 200px">The cyclone of textbook Example 1.7. The dust is 0.5, 1, 1.5, 2.5 and 5 µm. This is the ideal theory: a real cyclone does not cut so sharply.</span></div></div>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Follow the gas</h3><ul class="l"><li>It enters at the side, along the wall. This makes it spin.</li><li>It goes <b>down</b> near the wall and <b>up</b> in the centre.</li><li>The <b>vortex finder</b> is the outlet pipe. It goes down past the inlet, so dust cannot take a short cut to the exit.</li></ul></div></div>
+<div class="card"><div class="no">2</div><div><h3>Two forces decide</h3><p>The <b>centrifugal force</b> pushes a particle to the wall. The gas moves inwards and its <b>drag</b> pulls the particle to the centre. Large particles reach the wall. Small ones leave with the gas.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Separation factor</h3><p>How many times stronger than gravity is it?</p><div class="eqn">S = <span class="fr"><i>r ω²</i><i>g</i></span> = <span class="fr"><i>v²</i><i>r g</i></span></div><p>v is the speed around the circle and r is the radius. At the same v, a <b>smaller</b> cyclone gives a <b>larger</b> S. To treat more gas, use many small cyclones in parallel: a <b>multicyclone</b>.</p></div></div>
+</div></div>
+<div class="card gap" id="cyq"></div>
+</div></section>
+
+<section class="band alt" id="ex2"><div class="wrap">
+<span class="tag">33–43 min · Textbook Example 1.7</span>
+<h2>What is the smallest dust it can catch?</h2>
+<div class="grid2">
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Balance the two forces</h3><p>The particle circles at the radius where the outward and inward forces are equal. With Stokes’ drag this gives:</p><div class="eqn">u<sub>t</sub> = <span class="fr"><i>u<sub>r</sub></i><i>v²</i></span> r g</div><p>u<sub>r</sub> is the inward gas speed. A larger u<sub>t</sub> means a larger circle, closer to the wall.</p></div></div>
+<div class="card"><div class="no">2</div><div><h3>Choose the limit</h3><p>The gas rises in a core of diameter 0.4 D<sub>o</sub>. A particle is caught if it circles <b>outside</b> this core. So we use r = 0.2 D<sub>o</sub>.</p></div></div>
+<div class="card"><div class="no">3</div><div><h3>Put in the cyclone size</h3><div class="eqn">u<sub>t</sub> = <span class="fr"><i>0.2 A<sub>i</sub> D<sub>o</sub> g</i><i>π Z D<sub>c</sub> v<sub>i</sub></i></span></div><p>This is equation 1.54 with G = A<sub>i</sub>ρv<sub>i</sub> put in. Then Stokes’ law gives the diameter.</p></div></div>
+</div>
+<div class="card"><h3>Know the symbols</h3><table><tbody><tr><td><b>A<sub>i</sub></b></td><td>Inlet area, m²</td></tr><tr><td><b>D<sub>o</sub></b></td><td>Gas outlet diameter, m (textbook d<sub>0</sub>)</td></tr><tr><td><b>D<sub>c</sub></b></td><td>Cyclone diameter, m (textbook d<sub>t</sub>)</td></tr><tr><td><b>Z</b></td><td>Cyclone height, m</td></tr><tr><td><b>v<sub>i</sub></b></td><td>Gas speed at the inlet, m/s</td></tr><tr><td><b>u<sub>t</sub></b></td><td>Terminal velocity <b>under gravity</b>, m/s (textbook u<sub>0</sub>). In the textbook, u<sub>t</sub> means the tangential speed. Here that is v.</td></tr></tbody></table>
+<div class="word" style="margin-bottom:0"><b>Read the equation:</b> to catch smaller dust, use a small inlet, a small outlet, a tall body and a high gas speed. But the pressure drop grows with v<sub>i</sub>², so energy sets the limit.</div></div></div>
+<div class="card gap"><p>A cyclone is <b>0.3 m</b> in diameter and <b>1.2 m</b> high. Its round inlet is <b>75 mm</b> in diameter, and so is its outlet. The gas enters at <b>1.5 m/s</b>. At what particle size is the theoretical cut? Air: <b>0.018 mN·s/m²</b> and <b>1.3 kg/m³</b>. Dust: <b>2700 kg/m³</b>.</p>
+<div class="path"><span>inlet area</span><span>terminal velocity</span><span>diameter</span></div><div data-ex="2"></div></div>
+</div></section>
+
+<section class="band" id="eff"><div class="wrap">
+<span class="tag">43–49 min · Collection efficiency · Textbook Example 1.5</span>
+<h2>One cyclone, different result for each size</h2>
+<div class="grid2"><div class="card"><p>A cyclone catches <b>45%</b> of the 0–5 µm dust, <b>80%</b> of the 5–10 µm dust and <b>96%</b> of the dust above 10 µm. The dust has <b>50%</b>, <b>30%</b> and <b>20%</b> of its mass in these sizes. What is the overall efficiency? What percentage of the dust that escapes is 0–5 µm?</p><div data-ex="3"></div></div>
+<div class="card"><h3>Which dust collector?</h3><div id="bars"></div><p class="note" style="margin-top:12px">Dust caught at 2 µm, density 2700 kg/m³. Textbook Table 1.5.</p><div class="word"><b>Rule:</b> below about 10 µm a cyclone is often not enough. Use it first to remove the coarse dust, then use a bag filter or an electrostatic precipitator.</div></div></div>
+</div></section>
+
+<section class="band alt" id="hydro"><div class="wrap">
+<span class="tag">49–56 min · Hydrocyclone</span>
+<h2>The same idea, now with a liquid</h2>
+<div class="grid2">
+<div class="card"><h3>What is different?</h3><table><thead><tr><th></th><th>Gas cyclone</th><th>Hydrocyclone</th></tr></thead><tbody><tr><td><b>Feed</b></td><td>Dusty gas</td><td>Slurry (solids in liquid)</td></tr><tr><td><b>Top</b></td><td>Clean gas</td><td>Overflow: fines and most of the water</td></tr><tr><td><b>Bottom</b></td><td>Dust</td><td>Underflow: thick, coarse slurry</td></tr><tr><td><b>Main job</b></td><td>Clean the gas</td><td>Sort by size, for example after a ball mill</td></tr><tr><td><b>Diameter</b></td><td>Often 0.3 m and more</td><td>20 to 500 mm</td></tr></tbody></table>
+<div class="word"><b>d<sub>50</sub>, the cut size:</b> the particle size with an equal chance to go to the underflow or the overflow. The curve of “% to underflow” against size is the <b>partition curve</b>. A steep curve is a sharp cut.</div>
+<div class="word"><b>Solids in a slurry.</b> Measure only the slurry density ρ<sub>b</sub>. The mass fraction of solids is <div class="eqn" style="margin:4px 0">x = <span class="fr"><i>ρ<sub>s</sub>(ρ<sub>b</sub> − ρ)</i><i>ρ<sub>b</sub>(ρ<sub>s</sub> − ρ)</i></span></div>ρ<sub>s</sub> is the solid and ρ is the water.</div></div>
+<div class="card"><h3>One large or many small?</h3><p>We must treat <b>240 m³/h</b> of slurry. One hydrocyclone can take</p><div class="eqn">Q = 9.5 × 10⁻³ √P · D<sub>c</sub>²</div><p class="note">Q in m³/h, P in kPa, D<sub>c</sub> in cm.</p>
+<label for="hd">Diameter, D<sub>c</sub>: <span id="hdO"></span> cm</label><input type="range" id="hd" min="8" max="50" step="1" value="25"><label for="hp">Pressure, P: <span id="hpO"></span> kPa</label><input type="range" id="hp" min="40" max="250" step="5" value="100">
+<svg class="fig" id="bank" viewBox="0 0 360 150" role="img" aria-label="Top view of the hydrocyclones that are needed."></svg><div class="outs" id="hOut"></div>
+<p class="note" style="margin-top:10px">Cut size grows with about D<sub>c</sub><sup>1.5</sup> (textbook §1.5.4). It is compared at the same pressure.</p></div></div>
+<div class="card gap"><h3>If you change this, what happens to the cut size?</h3><div class="scroll"><table><thead><tr><th>Change</th><th>d<sub>50</sub></th><th>Side effect</th></tr></thead><tbody>
+<tr><td>Smaller cyclone diameter</td><td><b>Smaller</b></td><td>Less flow in each one, so you need more of them</td></tr>
+<tr><td>Higher pressure or flow in each cyclone</td><td><b>Smaller</b></td><td>More pumping energy and more wear</td></tr>
+<tr><td>Thicker feed slurry</td><td><b>Larger</b></td><td>The cut is less sharp. Keep solids below about 30%</td></tr>
+<tr><td>Smaller apex (bottom opening)</td><td><b>Usually larger</b></td><td>Thicker underflow with less water. If it is too small, it blocks</td></tr></tbody></table></div></div>
+</div></section>
+
+<style>
+#timer{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+</style>
+<section class="band" id="challenge"><div class="wrap">
+<span class="tag">56–70 min · Group challenge · Chapter 6 slides</span>
+<h2>Find the cut size of a real hydrocyclone</h2>
+<div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><span class="note">Team timer</span><div id="timer">14:00</div></div><div class="row"><button id="tStart">Start</button><button class="ghost" id="tReset">Reset</button></div></div>
+<div class="grid2"><div class="card"><p>A hydrocyclone is fed with <b>quartz</b> (2700 kg/m³) in water (1000 kg/m³). We measured the density of the three slurries:</p><table><tbody><tr><td>Feed</td><td><b>1670 kg/m³</b></td></tr><tr><td>Underflow</td><td><b>1890 kg/m³</b></td></tr><tr><td>Overflow</td><td><b>1460 kg/m³</b></td></tr></tbody></table><p style="margin-top:12px">Then we sieved the solids from the underflow and the overflow. Find <b>d<sub>50</sub></b>.</p><div class="word"><b>Share the work:</b> one student for each stream in Part A. In Part B, each student takes two sizes.</div></div>
+<div class="card"><h3>Sieve results, % by mass</h3><div id="sieve"></div></div></div>
+<div class="card gap"><h3>Part A: how much solid goes to the underflow?</h3><p>First find x for each stream. Then use two balances: solids in = solids out, and water in = water out.</p><div data-ex="4"></div></div>
+<div class="card gap"><h3>Part B: what percentage of each size goes down?</h3><p>Do two sizes by hand. Use your U/F from Part A.</p><div class="eqn">% to underflow = <span class="fr"><i>U × %<sub>U</sub></i><i>U × %<sub>U</sub> + O × %<sub>O</sub></i></span> × 100</div><div data-ex="5"></div></div>
+<div class="card gap"><h3>Part C: read d<sub>50</sub> from the partition curve</h3><div class="grid2"><div><svg class="fig" id="part" viewBox="0 0 360 270" role="img" aria-label="Partition curve: percentage to underflow against particle size."></svg><label for="ps">Particle size: <span id="psO"></span> µm</label><input type="range" id="ps" min="89" max="870" step="1" value="500"><p class="msg" id="pM" aria-live="polite"></p></div><div id="pq"></div></div></div>
+</div></section>
+
+<style>
+.ex{border:3px dashed var(--red);border-radius:14px;padding:20px;background:var(--bg)}
+.self label{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:16px;border-bottom:1px solid var(--line);padding:6px 0}.self input{width:22px;height:22px;min-height:0;accent-color:var(--red)}.self a{color:var(--deep);font-weight:700}
+ol.hw{padding-left:20px;margin:0}ol.hw li{margin-bottom:10px}
+</style>
+<section class="band alt" id="exit"><div class="wrap">
+<span class="tag">70–75 min · Exit ticket</span>
+<h2>Before you leave</h2>
+<div class="grid2"><div class="ex"><div id="exq"></div></div>
+<div class="card"><h3>Can you do it now? Tick each one.</h3><div class="self" id="self"></div><p class="msg" id="selfMsg" aria-live="polite"></p></div></div>
+<div class="grid2 gap"><div class="card"><h3>Homework</h3><ol class="hw"><li><b>Slurry test (Chapter 6 slides).</b> A sand slurry fills a 1-litre can in 7 seconds. Its density is 1400 kg/m³. The sand is 2650 kg/m³. Find the % solids by mass, and the mass flow of dry sand in kg/h.</li><li><b>Faster gas.</b> Use the cyclone from textbook Example 1.7, but now the gas enters at 15 m/s. Find the theoretical cut size and the separation factor at the wall. How many times larger is the pressure drop? Why will a real cyclone not reach this cut size?</li><li><b>Textbook Problem 1.8.</b> Find the overall efficiency, the % of the emitted dust below 20 µm, and the mass flow of dust emitted. The book solves this as Example 1.6 and gives 90.1% for the second part. Do you agree? Show your working.</li></ol></div>
+<div class="card" style="background:var(--pink)"><h3>Next: Lecture 9</h3><p>Until now the particles moved and the fluid carried them. Next, the particles stay still in a bed and the fluid flows between them. We start Chapter 4 with the Carman–Kozeny equation.</p></div></div>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+<span class="tag">Extra reading · After class</span>
+<h2>Four things to know for industry</h2>
+<div class="grid2">
+<div class="card"><h3>Fines follow the water</h3><p>In the challenge, even the finest quartz sent 37% to the underflow. The reason is not settling. About <b>39%</b> of the feed water also leaves there, and it carries the fines with it.</p><p style="margin:0">So the partition curve does not start at zero. Engineers often correct the curve for this “bypass” before they compare two cyclones.</p></div>
+<div class="card"><h3>Textbook Example 1.4: dense medium</h3><p>Quartz (2650) and galena (7500 kg/m³), from 0.015 to 0.065 mm. What fluid density separates them completely?</p><div class="eqn"><span class="fr"><i>0.065</i><i>0.015</i></span> = <span style="font-weight:400">(</span><span class="fr"><i>7500 − ρ<sub>f</sub></i><i>2650 − ρ<sub>f</sub></i></span><span style="font-weight:400">)</span><sup style="font-size:.8em;vertical-align:14px">j</sup></div><p style="margin:0">Stokes (j = 0.5) gives <b>2377 kg/m³</b>. Newton (j = 1) gives <b>about 1196 kg/m³</b>. The real value is between them.</p></div>
+<div class="card"><h3>Two particles of the same size</h3><p>If A and B have the same diameter, the ratio of their speeds is</p><div class="eqn"><span class="fr"><i>u<sub>t,A</sub></i><i>u<sub>t,B</sub></i></span> = <span style="font-weight:400">(</span><span class="fr"><i>ρ<sub>pA</sub> − ρ<sub>f</sub></i><i>ρ<sub>pB</sub> − ρ<sub>f</sub></i></span><span style="font-weight:400">)</span><sup style="font-size:.8em;vertical-align:14px">n</sup></div><p style="margin:0"><b>n = 1</b> for Stokes and <b>n = ½</b> for Newton. For galena and silica in water with Stokes, galena is 3.9 times faster.</p></div>
+<div class="card"><h3>Why a real cyclone misses the theory</h3><ul class="l"><li>Some small particles stick together and are caught as one large particle.</li><li>Some large particles bounce off the wall or are caught by swirls, and escape.</li><li>If the gas is too fast, turbulence lifts the dust again.</li><li>The dust outlet must be sealed. The pressure in the centre is low, and leaking air pulls dust back up.</li></ul></div>
+</div>
+</div></section>
+<footer class="band" style="background:var(--red);color:#fff"><div class="wrap"><p style="margin:0">United Arab Emirates University · College of Engineering · Department of Chemical and Petroleum Engineering · CHME 422 Unit Operations</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–',still=matchMedia('(prefers-reduced-motion:reduce)').matches,G=9.81;
+const plan=[['0–3','Learning objectives','objectives'],['3–13','Classifiers and equal settling','classify'],['13–23','Example 8 · silica and galena','ex1'],['23–33','Gas cyclone','cyclone'],['33–43','Example 1.7 · cut size','ex2'],['43–49','Collection efficiency','eff'],['49–56','Hydrocyclone','hydro'],['56–70','Group challenge · find d<sub>50</sub>','challenge'],['70–75','Exit ticket','exit']];
+$('plan').innerHTML=plan.map(p=>`<a href="#${p[2]}"${p[2]==='challenge'?' class="hot"':''}><b>${p[0]}</b><span>${p[1]}</span></a>`).join('');
+$('nav').innerHTML=[['objectives','Objectives'],['classify','Classifiers'],['ex1','Example 8'],['cyclone','Cyclone'],['ex2','Example 1.7'],['eff','Efficiency'],['hydro','Hydrocyclone'],['challenge','Challenge'],['exit','Exit ticket'],['extra','Extra reading']].map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+const objs=[['Explain how a classifier sorts particles by terminal velocity.','classify','Classifiers'],['Use the equal settling rule to find the pure and mixed size ranges.','ex1','Slide Example 8'],['Explain how a cyclone works and calculate its separation factor.','cyclone','Gas cyclone'],['Calculate the smallest particle a gas cyclone can catch.','ex2','Textbook Example 1.7'],['Calculate the overall efficiency from the efficiency of each size.','eff','Textbook Example 1.5'],['Find the cut size d<sub>50</sub> of a hydrocyclone from slurry densities and sieve results.','challenge','Group challenge']];
+$('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0]}<em>${o[2]}</em></span></a>`).join('');
+$('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
+$('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===6?'All 6 ticked. Well done.':`${n} of 6 ticked. Review the rest before the next lecture.`;});
+function quiz(el,qs){el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(el.id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
+const tx=(x,y,t,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+
+// settling tank: 3 m long, 1 m deep, drawn 270 by 130
+function tank(){const U=+$('tu').value,m=$('tm').value,X=x=>50+x*90,Y=y=>50+y*130,P=[];
+ for(const [k,n,r,c] of [['s','Silica',2650,'var(--ink)'],['g','Galena',7500,'var(--red)']])if(m==='b'||m===k)for(const d of [60,40,20]){const u=(d*1e-6)**2*(r-1000)*G/.018*1e3;P.push({n,c,d,u,x:U/u});}
+ $('tuO').textContent=f(U,1);
+ const col=P.map(p=>{const out=p.x>3,ex=out?3:p.x,ey=out?3/p.x:1;return `<path d="M${X(0)} ${Y(0)}L${X(ex)} ${Y(ey)}" stroke="${p.c}" stroke-width="2.5" fill="none" ${p.n==='Silica'?'':'stroke-dasharray="7 4"'}/><circle cx="${X(ex)}" cy="${Y(ey)}" r="${3+p.d/9}" fill="${p.c}" stroke="var(--bg)" stroke-width="1.5"/>`;}).join('');
+ $('tank').innerHTML=`<path d="M50 50H320V180L290 214H260L230 180L200 214H170L140 180L110 214H80L50 180Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="3"/><path d="M8 40H46M324 50H352" stroke="var(--soft)" stroke-width="3"/><path d="M50 50l-12-16v12zM358 50l-10-6v12z" fill="var(--soft)"/>${tx(8,30,'Feed','start')}${tx(352,38,'Water out','end')}${tx(95,236,'Bin 1')}${tx(185,236,'Bin 2')}${tx(275,236,'Bin 3')}${col}`;
+ $('tT').innerHTML=`<table style="margin-top:10px"><thead><tr><th>Particle</th><th>u<sub>t</sub>, mm/s</th><th>Lands in</th></tr></thead><tbody>${P.map(p=>`<tr><td><b style="color:${p.n==='Galena'?'var(--deep)':'inherit'}">${p.n}</b> ${p.d} µm</td><td>${f(p.u,2)}</td><td>${p.x>3?'leaves with water':'bin '+(Math.floor(Math.min(p.x,2.999))+1)}</td></tr>`).join('')}</tbody></table>`;
+ $('tM').textContent=m==='b'?'Look at silica 40 µm and galena 20 µm. They always land together.':'';$('tM').style.color='var(--deep)';}
+['tu','tm'].forEach(i=>$(i).addEventListener('input',tank));tank();
+quiz($('cq'),[{q:'Water rises in an elutriator at 2 mm/s. A particle has u<sub>t</sub> = 3 mm/s. Where does it go?',o:['Up, at 5 mm/s','Down, at 1 mm/s','It stays still'],a:1,why:'It falls at 3 mm/s relative to the water, and the water rises at 2 mm/s. So it goes down at 1 mm/s.'}]);
+
+// pure and mixed bands
+function dense(){const r=+$('dr').value,k=Math.sqrt((7500-r)/(2650-r)),lo=5.21,hi=25,gp=Math.max(lo,hi/k),sp=Math.min(hi,lo*k),X=d=>24+(d-0)/27*320,full=k>=hi/lo;
+ $('drO').textContent=r;
+ const bar=(y,a,b,c,t)=>b-a>.05?`<rect x="${X(a)}" y="${y}" width="${X(b)-X(a)}" height="38" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/>${X(b)-X(a)>46?`<text x="${(X(a)+X(b))/2}" y="${y+24}" text-anchor="middle" style="fill:${c==='var(--red)'?'#fff':c==='var(--ink)'?'var(--bg)':'var(--ink)'}">${t}</text>`:''}`:'';
+ $('dense').innerHTML=`${tx(24,24,'Galena (heavy)','start')}${full?bar(32,lo,hi,'var(--red)','Pure'):bar(32,lo,gp,'var(--rock)','Mixed')+bar(32,gp,hi,'var(--red)','Pure')}${tx(24,98,'Silica (light)','start')}${full?bar(106,lo,hi,'var(--ink)','Pure'):bar(106,lo,sp,'var(--ink)','Pure')+bar(106,sp,hi,'var(--rock)','Mixed')}<path d="M24 160H350" stroke="var(--ink)" stroke-width="2"/>${[5,10,15,20,25].map(d=>`<path d="M${X(d)} 156v8" stroke="var(--ink)" stroke-width="2"/>${tx(X(d),181,d)}`).join('')}${tx(187,204,'Particle size, µm')}`;
+ $('dM').innerHTML=full?'Complete separation: no mixed part.':`Pure galena above ${f(gp,1)} µm. Pure silica below ${f(sp,1)} µm.`;$('dM').style.color=full?'var(--ok)':'var(--ink)';}
+$('dr').addEventListener('input',dense);dense();
+
+// gas cyclone
+const cutU=v=>.2*Math.PI/4*.075**2*.075*G/(Math.PI*1.2*.3*v),cut=v=>Math.sqrt(18*1.8e-5*cutU(v)/(G*(2700-1.3)))*1e6;
+const R=y=>y<130?60:60-48*(y-130)/160;let cRun=!still,cVis=true,last=0,ck=0;
+$('cyc').innerHTML=`<path d="M36 64H120V60H240V130L192 290V306H168V290L120 130V96H36Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><g id="cpt"></g><path d="M163 150V24M197 150V24" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M180 20V6" stroke="var(--ink)" stroke-width="3"/><path d="M180 0l-6 10h12z" fill="var(--ink)"/>${tx(206,22,'Clean gas','start')}${tx(8,56,'Dusty gas in','start')}${tx(250,92,'Cylinder','start')}${tx(236,216,'Cone','start')}${tx(204,322,'Dust out','start')}<path d="M197 140L252 140" stroke="var(--soft)" stroke-width="1.5"/>${tx(256,145,'Vortex finder','start')}`;
+const dust=[.5,1,1.5,2.5,5].flatMap((d,i)=>[0,.33,.66].map((o,j)=>({d,o:(o+i*.071)%1,a:i*1.3+j*2.1})));
+function draw(){const c=cut(+$('cv').value);$('cpt').innerHTML=dust.map(p=>{const s=(ck*.16+p.o)%1,big=p.d>c;let x,y,z=1;
+  if(s<.1){x=36+s/.1*92;y=80;}
+  else{const q=(s-.1)/.9,a=p.a+q*26;let r;
+   if(big){y=82+q*222;r=y>290?4:R(y)-6;}
+   else if(q<.6){const w=q/.6;y=82+w*140;r=Math.min(R(y)-8,52-w*40);}
+   else{y=222-(q-.6)/.4*212;r=9;}
+   x=180+r*Math.cos(a);z=Math.sin(a)>0?1:.45;}
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2+p.d*.9).toFixed(1)}" fill="${big?'var(--red)':'var(--ink)'}" opacity="${z}"/>`;}).join('');}
+function cyc(){const v=+$('cv').value,c=cut(v),n=[.5,1,1.5,2.5,5].filter(d=>d>c);$('cvO').textContent=f(v,1);
+ const S=v*v/(.15*G),dp=(v/1.5)**2;
+ $('cOut').innerHTML=`<div class="key"><b>${f(c,2)} µm</b><span>Theoretical cut size</span></div><div><b>${n.length} of 5</b><span>sizes caught (red)</span></div><div><b>${f(S,S<10?1:0)} × g</b><span>Separation factor at the wall</span></div><div><b>${f(dp,dp<10?1:0)} ×</b><span>Pressure drop, compared with 1.5 m/s</span></div>`;draw();}
+$('cv').addEventListener('input',cyc);const cb=()=>$('cP').textContent=cRun?'Pause':'Play';$('cP').addEventListener('click',()=>{cRun=!cRun;cb();});cb();
+const seen=new IntersectionObserver(e=>{cVis=e[e.length-1].isIntersecting;});seen.observe($('cyc'));cyc();
+requestAnimationFrame(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(cRun&&cVis){ck+=dt;draw();}requestAnimationFrame(loop);});
+quiz($('cyq'),[{q:'We double the gas speed. The separation factor becomes…',o:['2 times larger','4 times larger','The same'],a:1,why:'S has v² at the top. But the pressure drop is also 4 times larger.'},{q:'Two cyclones have the same gas speed. One is 0.2 m wide and the other is 1 m. Which one gives the stronger separation?',o:['The 0.2 m cyclone','The 1 m cyclone'],a:0,why:'S = v²/(rg). A radius 5 times smaller gives a force 5 times larger.'}]);
+
+// collectors at 2 um
+$('bars').innerHTML='<style>.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:15px;margin:10px 0}.bar i{grid-column:1/-1;height:12px;border-radius:4px;background:var(--rock);overflow:hidden}.bar u{display:block;height:100%;background:var(--red)}</style>'+[['Medium-efficiency cyclone',14],['High-efficiency cyclone',46],['Spray tower',87],['Electrostatic precipitator',95],['Fabric (bag) filter',99.5]].map(b=>`<div class="bar"><span>${b[0]}</span><b>${b[1]}%</b><i><u style="width:${b[1]}%"></u></i></div>`).join('');
+
+// bank of hydrocyclones
+function bank(){const D=+$('hd').value,P=+$('hp').value,q=.0095*Math.sqrt(P)*D*D,n=Math.ceil(240/q-1e-9);$('hdO').textContent=D;$('hpO').textContent=P;
+ let c=n;for(let k=1;k<=n;k++)if(k*Math.floor(130/(340/k))>=n){c=k;break;}
+ const s=Math.min(340/c,130),r=Math.min(s*.42,60),rows=Math.ceil(n/c);
+ $('bank').innerHTML=Array.from({length:n},(_,i)=>{const w=Math.floor(i/c),m=w===rows-1?n-w*c:c;return `<circle cx="${180+(i%c-(m-1)/2)*s}" cy="${75+(w-(rows-1)/2)*s}" r="${r}" fill="var(--pink)" stroke="var(--red)" stroke-width="${Math.max(1.2,r/9)}"/><circle cx="${180+(i%c-(m-1)/2)*s}" cy="${75+(w-(rows-1)/2)*s}" r="${r*.3}" fill="var(--red)"/>`;}).join('');
+ $('hOut').innerHTML=`<div class="key"><b>${n}</b><span>${n===1?'cyclone':'cyclones'} needed</span></div><div><b>${f(q,q<10?1:0)} m³/h</b><span>through each one, at most</span></div><div><b>${f((D/25)**1.5,2)} ×</b><span>Cut size, compared with a 25 cm cyclone</span></div>`;}
+['hd','hp'].forEach(i=>$(i).addEventListener('input',bank));bank();
+
+// challenge data
+const SV=[['Above 1168',14.7,0,0],['589–1168',21.8,0,878.5],['295–589',25,5.9,442],['208–295',7.4,9,251.5],['147–208',6.3,11.7,177.5],['104–147',4.8,11.2,125.5],['74–104',2.9,7.9,89],['Below 74',17.1,54.3,0]],UF=.652,pc=r=>100*UF*r[1]/(UF*r[1]+(1-UF)*r[2]);
+$('sieve').innerHTML=`<table><thead><tr><th>Size, µm</th><th>Underflow</th><th>Overflow</th></tr></thead><tbody>${SV.map(r=>`<tr><td>${r[0]}</td><td>${f(r[1],1)}</td><td>${f(r[2],1)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>100</b></td><td><b>100</b></td></tr></tbody></table>`;
+const PT=SV.filter(r=>r[3]).map(r=>[r[3],pc(r)]).reverse(),lg=Math.log10,at=d=>{for(let i=1;i<PT.length;i++)if(d<=PT[i][0]){const [a,p]=PT[i-1],[b,q]=PT[i];return p+(q-p)*(lg(d)-lg(a))/(lg(b)-lg(a));}return 100;};
+function part(){const d=+$('ps').value,p=at(d),X=v=>48+(lg(v)-lg(70))/(lg(1000)-lg(70))*294,Y=v=>214-v*1.84,hit=Math.abs(p-50)<.8;
+ $('psO').textContent=d;
+ $('part').innerHTML=`${[0,50,100].map(v=>`<path d="M48 ${Y(v)}H342" stroke="${v===50?'var(--deep)':'var(--line)'}" stroke-width="${v===50?2:1.5}" ${v===50?'stroke-dasharray="6 5"':''}/>${tx(42,Y(v)+5,v,'end')}`).join('')}<path d="M48 ${Y(100)}V214H342" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${[100,200,500,1000].map(v=>`<path d="M${X(v)} 214v6" stroke="var(--ink)" stroke-width="2"/>${tx(X(v)-(v===1000?6:0),236,v)}`).join('')}<path d="${PT.map((q,i)=>`${i?'L':'M'}${X(q[0])} ${Y(q[1])}`).join('')}" fill="none" stroke="var(--red)" stroke-width="4"/>${PT.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/>`).join('')}<path d="M${X(d)} 214V${Y(p)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${X(d)}" cy="${Y(p)}" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>${tx(195,260,'Particle size, µm (log scale)')}${tx(48,18,'% to underflow','start')}`;
+ $('pM').textContent=hit?`${f(p,0)}% goes to the underflow. You found the cut size.`:`${f(p,0)}% goes to the underflow.${p>50?' Try a smaller size.':' Try a larger size.'}`;$('pM').style.color=hit?'var(--ok)':'var(--ink)';}
+$('ps').addEventListener('input',part);part();
+quiz($('pq'),[{q:'What is d<sub>50</sub>?',o:['About 90 µm','About 177 µm','About 440 µm'],a:1,why:'At 177 µm, half of the particles go down and half go up.'},{q:'The curve never goes below 37%. What does this tell you?',o:['The cut is perfect','Many fine particles leave with the underflow water','There are no fine particles'],a:1,why:'The underflow carries water, and the water carries fines. See Extra reading.'},{q:'We want a smaller d<sub>50</sub> with the same total flow. What can we try?',o:['Close some cyclones of the bank','Use a larger cyclone','Use a thicker slurry'],a:0,why:'Then each open cyclone gets more flow and a higher pressure, so the cut is finer. It costs more pumping energy.'}]);
+
+// examples: f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,U='u<sub>t</sub>',D='D<sub>p</sub>';
+const EX={
+1:{u:'Densities in kg/m³. The ratio has no units, so you can keep the sizes in µm.',f:[['K, largest galena','',.995,.02],['Smallest pure galena','µm',12.6,.15],['Largest pure silica','µm',10.33,.15]],
+ k:[['Galena, A','7500 kg/m³'],['Silica, B','2650 kg/m³'],['Water','998 kg/m³, 1.005 × 10⁻³ N·s/m²'],['Sizes','5.21 to 25 µm']],
+ s:[['Check that Stokes’ law is valid',`Use the fastest particle, the largest galena:<br>K = ${D} [${F('g ρ<sub>f</sub> (ρ<sub>p</sub> − ρ<sub>f</sub>)','µ²')}]<sup>1/3</sup> = 25 × 10⁻⁶ [${F('9.81 × 998 × 6502','(1.005 × 10⁻³)²')}]<sup>1/3</sup><br>K = <b>1.0</b>. This is below 2.6, so Stokes applies to all particles ✓`],
+ ['Find the ratio for equal settling',`${F('D<sub>pB</sub>','D<sub>pA</sub>')} = (${F('7500 − 998','2650 − 998')})<sup>0.5</sup> = <b>1.98</b><br>So silica must be 1.98 times larger than galena to settle at the same speed.`],
+ ['Pure galena',`The largest silica is 25 µm. It settles like galena of 25 ÷ 1.984 = <b>12.6 µm</b>.<br>Galena above 12.6 µm is faster than <b>all</b> the silica.<br>Pure galena: <b>12.6 to 25 µm</b>`],
+ ['Pure silica',`The smallest galena is 5.21 µm. It settles like silica of 5.21 × 1.984 = <b>10.3 µm</b>.<br>Silica below 10.3 µm is slower than <b>all</b> the galena.<br>Pure silica: <b>5.21 to 10.3 µm</b>`],
+ ['The mixed part','Galena from <b>5.21 to 12.6 µm</b>, together with silica from <b>10.3 to 25 µm</b>.']]},
+2:{u:'Change mm to m and mN·s/m² to N·s/m². Give the terminal velocity in mm/s and the last answer in µm.',f:[['Inlet area','cm²',44.2,.5],['Terminal velocity','mm/s',.383,.006],['Cut size','µm',2.17,.04]],
+ k:[['Cyclone','D<sub>c</sub> = 0.3 m, Z = 1.2 m'],['Inlet and outlet','0.075 m each'],['Gas speed','v<sub>i</sub> = 1.5 m/s'],['Air','1.8 × 10⁻⁵ N·s/m², 1.3 kg/m³'],['Dust','2700 kg/m³']],
+ s:[['Find the inlet area',`A<sub>i</sub> = ${F('π','4')} × 0.075² = <b>4.42 × 10⁻³ m²</b>, or 44.2 cm²`],
+ ['Find the terminal velocity of the smallest particle caught',`${U} = ${F('0.2 × 4.42 × 10⁻³ × 0.075 × 9.81','π × 1.2 × 0.3 × 1.5')} = <b>3.83 × 10⁻⁴ m/s</b>`],
+ ['Use Stokes’ law to find the diameter',`${D} = √${F('18 µ u<sub>t</sub>','g (ρ<sub>p</sub> − ρ<sub>f</sub>)')} = √${F('18 × 1.8 × 10⁻⁵ × 3.83 × 10⁻⁴','9.81 × (2700 − 1.3)')}<br>${D} = <b>2.17 × 10⁻⁶ m = 2.17 µm</b>`],
+ ['Compare the forces',`At the wall: S = ${F('1.5²','0.15 × 9.81')} = <b>1.5</b>. This is weak.<br>Near the core, r = 0.015 m. The gas spins faster there, v = 1.5 √(0.15 ÷ 0.015) = 4.7 m/s, and S = <b>153</b>.`],
+ ['Think about it','1.5 m/s is very slow. A typical inlet speed is about 30 m/s. Go back to the cyclone above and move the slider.']]},
+3:{u:'Start with 100 kg of dust. All answers are in %.',f:[['Overall efficiency','%',65.7,.3],['Escaped dust that is 0–5 µm','%',80.2,.5]],
+ k:[['Mass in each size','50, 30 and 20 kg'],['Efficiency','45%, 80% and 96%']],
+ s:[['Make a table',`<table><thead><tr><th>Size, µm</th><th>In, kg</th><th>Caught, kg</th><th>Escaped, kg</th></tr></thead><tbody><tr><td>0–5</td><td>50</td><td>22.5</td><td>27.5</td></tr><tr><td>5–10</td><td>30</td><td>24.0</td><td>6.0</td></tr><tr><td>Above 10</td><td>20</td><td>19.2</td><td>0.8</td></tr><tr><td><b>Total</b></td><td><b>100</b></td><td><b>65.7</b></td><td><b>34.3</b></td></tr></tbody></table>`],
+ ['Overall efficiency','65.7 ÷ 100 = <b>65.7%</b>'],['The dust that escapes','27.5 ÷ 34.3 = <b>80%</b>. The dust that escapes is mostly the fine dust, and this is the most dangerous dust to breathe.']]},
+4:{u:'x and U/F are fractions between 0 and 1. Use three digits.',f:[['x, feed','',.637,.004],['x, underflow','',.748,.004],['x, overflow','',.5,.004],['U/F','',.65,.008]],
+ k:[['Quartz','ρ<sub>s</sub> = 2700 kg/m³'],['Slurry densities','1670, 1890 and 1460 kg/m³'],['F, U, O','dry solids in the feed, underflow and overflow']],
+ s:[['Find x for each stream',`Feed: x = ${F('2700 × 670','1670 × 1700')} = <b>0.637</b><br>Underflow: x = ${F('2700 × 890','1890 × 1700')} = <b>0.748</b><br>Overflow: x = ${F('2700 × 460','1460 × 1700')} = <b>0.500</b>`],
+ ['Find the water for each kg of solids',`Water per kg of solids = ${F('1 − x','x')}<br>Feed: <b>0.57</b> &nbsp; Underflow: <b>0.34</b> &nbsp; Overflow: <b>1.00</b>`],
+ ['Write the two balances','Solids: O = F − U<br>Water: 0.57 F = 0.34 U + 1.00 (F − U)'],
+ ['Solve',`${F('U','F')} = ${F('1.00 − 0.57','1.00 − 0.34')} = <b>0.652</b><br>So 65.2% of the solids go down and 34.8% go up. Without rounding you get 0.649.`]]},
+5:{u:'U = 0.652 and O = 0.348. Answers are in %.',f:[['208–295 µm','%',60.5,1.2],['147–208 µm','%',50.1,1]],
+ k:[['208–295 µm','7.4% of the underflow, 9.0% of the overflow'],['147–208 µm','6.3% of the underflow, 11.7% of the overflow']],
+ s:[['208–295 µm',`${F('0.652 × 7.4','0.652 × 7.4 + 0.348 × 9.0')} = ${F('4.82','4.82 + 3.13')} = <b>61%</b>`],
+ ['147–208 µm',`${F('0.652 × 6.3','0.652 × 6.3 + 0.348 × 11.7')} = ${F('4.11','4.11 + 4.07')} = <b>50%</b>`],
+ ['All the sizes',`<table><thead><tr><th>Size, µm</th><th>Middle, µm</th><th>% to underflow</th></tr></thead><tbody>${SV.map(r=>`<tr><td>${r[0]}</td><td>${r[3]||'–'}</td><td><b>${f(pc(r),0)}</b></td></tr>`).join('')}</tbody></table>`]]}};
+document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p><details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4>${r[1].startsWith('<table')?r[1]:`<p>${r[1]}</p>`}</li>`).join('')}</ol></details>`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value.replace(/[ ,]/g,''))-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});
+let left=840,tick=null;const showT=()=>$('timer').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`,stop=()=>{clearInterval(tick);tick=null;$('tStart').textContent='Start';};
+$('tStart').addEventListener('click',()=>{if(tick){stop();return;}if(!left)left=840;const end=Date.now()+left*1000;$('tStart').textContent='Pause';tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));showT();if(!left){stop();$('timer').textContent='Time!';}},500);});
+$('tReset').addEventListener('click',()=>{stop();left=840;showT();});
+quiz($('exq'),[{q:'1. Small galena and larger silica land in the same bin. Why?',o:['They have the same mass','They have the same terminal velocity','They have the same density'],a:1,why:'A classifier only sees the terminal velocity.'},{q:'2. In a cyclone, where does the coarse dust leave?',o:['At the bottom','Through the vortex finder','Through the inlet'],a:0,why:'It moves to the wall and slides down. The clean gas leaves through the vortex finder.'},{q:'3. We make the inlet gas 4 times faster. The theoretical cut size becomes…',o:['4 times smaller','2 times smaller','2 times larger'],a:1,why:'u<sub>t</sub> is 4 times smaller, and D<sub>p</sub> depends on √u<sub>t</sub>.'},{q:'4. For a particle of size d<sub>50</sub>, the chance to go to the underflow is…',o:['0%','50%','100%'],a:1,why:'This is the definition of the cut size.'}]);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
