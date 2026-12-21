@@ -47,6 +47,7 @@ sub,sup{line-height:0;font-size:.72em}
 footer{background:var(--panel);padding-block:24px;font-size:14.5px;color:var(--soft)}footer p{margin:0}
 @media(max-width:640px){header .wrap{grid-template-columns:1fr;padding-block:28px 0}header svg{display:none}header p{margin-bottom:26px}.lec{grid-template-columns:64px 1fr}.tabs a{padding-inline:11px}.lec div{padding:12px 16px}.outl{font-size:14.5px}.outl td,.outl th{padding:8px 6px}.outl .clo{display:none}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}}
 @media print{:root{color-scheme:light}header,.tabs,footer,button{display:none}main{padding:0}.two{grid-template-columns:1fr 1fr}th{color:#000;background:#eee}}
+.fb{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.fbf{width:100%;height:640px;border:1px solid var(--line);border-radius:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@ footer{background:var(--panel);padding-block:24px;font-size:14.5px;color:var(--s
 <p>CHME 422 · Spring 2027 · Dr. Ahmad Alsuwaidi<br>United Arab Emirates University, Chemical and Petroleum Engineering</p></div>
 <svg viewBox="0 0 250 190" aria-hidden="true"><g fill="#fff"><circle cx="70" cy="22" r="17"/><circle cx="118" cy="26" r="14"/><circle cx="168" cy="20" r="19"/><circle cx="62" cy="80" r="9"/><circle cx="92" cy="83" r="7"/><circle cx="126" cy="79" r="10"/><circle cx="158" cy="83" r="7"/><circle cx="187" cy="80" r="9"/><g id="f"></g></g><g stroke="#fff" stroke-width="5" fill="none"><path d="M30 8V190M220 8V190"/><path d="M30 46H220" stroke-dasharray="17 12"/><path d="M30 96H220" stroke-dasharray="9 7"/><path d="M30 140H220" stroke-dasharray="4 4"/></g></svg>
 </div></header>
-<nav class="tabs" aria-label="Course pages"><div class="wrap"><a href="#lectures">Lectures</a><a href="#syllabus">Syllabus</a><a href="#homework">Homework</a></div></nav>
+<nav class="tabs" aria-label="Course pages"><div class="wrap"><a href="#lectures">Lectures</a><a href="#syllabus">Syllabus</a><a href="#homework">Homework</a><a href="#feedback">Feedback</a></div></nav>
 <main class="wrap">
 
 <section id="lectures">
@@ -150,12 +151,24 @@ footer{background:var(--panel);padding-block:24px;font-size:14.5px;color:var(--s
 <table><thead><tr><th>Mesh</th><th class="n">Mass fraction, x<sub>i</sub></th><th class="n">Average diameter, D<sub>i</sub> (mm)</th></tr></thead><tbody><tr><td>4/6</td><td class="n">0.0312</td><td class="n">4.013</td></tr><tr><td>6/8</td><td class="n">0.0985</td><td class="n">2.845</td></tr><tr><td>8/10</td><td class="n">0.1840</td><td class="n">2.007</td></tr><tr><td>10/14</td><td class="n">0.2655</td><td class="n">1.409</td></tr><tr><td>14/20</td><td class="n">0.2130</td><td class="n">1.001</td></tr><tr><td>20/28</td><td class="n">0.1045</td><td class="n">0.711</td></tr><tr><td>28/35</td><td class="n">0.0480</td><td class="n">0.503</td></tr><tr><td>35/48</td><td class="n">0.0235</td><td class="n">0.356</td></tr><tr><td>48/65</td><td class="n">0.0128</td><td class="n">0.252</td></tr><tr><td>65/100</td><td class="n">0.0082</td><td class="n">0.178</td></tr><tr><td>100/150</td><td class="n">0.0049</td><td class="n">0.126</td></tr><tr><td>150/200</td><td class="n">0.0027</td><td class="n">0.089</td></tr><tr><td>Pan</td><td class="n">0.0032</td><td class="n">–</td></tr></tbody></table>
 </div>
 </section>
+
+<section id="feedback">
+<h2>Feedback</h2>
+<p class="due"><b>Anonymous.</b> The form does not ask for your name or email, and only Dr. Alsuwaidi reads the answers.</p>
+<div class="two" style="margin-top:0">
+<div><p>Tell me what helps you learn and what does not. Short notes are fine. You can write in English or Arabic.</p>
+<h3 style="margin-top:22px">Some ideas</h3>
+<ul><li>Which lecture or example was confusing?</li><li>Which part helped you most?</li><li>Is the pace too fast, too slow, or about right?</li><li>What should I add or change on this website?</li></ul>
+<p style="margin-top:22px"><a class="fb" href="https://form.jotform.com/263544671273057" target="_blank" rel="noopener">Open the feedback form ↗</a></p></div>
+<iframe class="fbf" src="https://form.jotform.com/263544671273057" title="Anonymous feedback form" loading="lazy"></iframe>
+</div>
+</section>
 </main>
 <footer><div class="wrap"><p>CHME 422 Unit Operations · College of Engineering, United Arab Emirates University</p></div></footer>
 <script>
 let g='';for(let i=0;i<14;i++)g+=`<circle cx="${42+i*12.8}" cy="${128+i*7%5}" r="${3.4+i%3*.6}"/>`;for(let i=0;i<54;i++)g+=`<circle cx="${40+i%27*6.6}" cy="${172+(i>26)*8+i*3%4}" r="2"/>`;document.getElementById('f').innerHTML=g;
 document.documentElement.classList.add('js');
-const ids=['lectures','syllabus','homework'];
+const ids=['lectures','syllabus','homework','feedback'];
 function show(top){const h=location.hash.slice(1),id=ids.includes(h)?h:ids[0];
  for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id===id);
  for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
