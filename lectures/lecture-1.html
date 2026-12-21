@@ -129,7 +129,7 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--pink);color:var(--d
 </div>
 <div class="grid2">
 <div>
-<h3>Eight topics, in this order</h3>
+<h3>Ten topics, in this order</h3>
 <div class="topics" id="topics"></div>
 <h3 style="margin-top:22px">You will be able to…</h3>
 <ol id="clos" style="padding-left:20px;margin:0"></ol>
@@ -137,7 +137,7 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--pink);color:var(--d
 <div>
 <h3>How you are graded</h3>
 <div id="grades"></div>
-<p class="note">Quizzes: best 7 of 9, no make-up. Homework: 9 assignments. Midterm date to be announced. Project in Weeks 13–15.</p>
+<p class="note">Quizzes: best 7 of 9, no make-up. Homework: 9 assignments. Midterm: Wednesday 17 February 2027, Lectures 1–12. Project in Weeks 13–15.</p>
 <h3 style="margin-top:18px">Rules that matter</h3>
 <p>Missing <b>15%</b> of classes means an <b>FA</b> grade. Always cite your sources: plagiarism penalties go up to dismissal (UAEU bylaws 136–146).</p>
 <div class="card" style="background:var(--panel)">
@@ -637,7 +637,7 @@ $('selfck').innerHTML=objs.map((o,i)=>`<label style="display:flex;gap:10px;align
 $('selfck').addEventListener('change',()=>{const n=objs.filter((_,i)=>$('ob'+i).checked).length;$('selfMsg').textContent=n===objs.length?'All 7 — you are ready for Lecture 2.':`${n} of ${objs.length} ticked. Review the rest before next lecture.`;$('selfMsg').style.color=n===objs.length?'var(--ok)':'var(--ink)';});
 
 // syllabus
-const topics=['Particulate solids','Size reduction','Particles in a fluid','Packed beds','Sedimentation','Fluidisation','Filtration','Size enlargement'];
+const topics=['Particulate solids','Size reduction','Particles in a fluid','Packed beds','Sedimentation','Fluidisation','Filtration','Membranes','Crystallisation','Drying'];
 $('topics').innerHTML=topics.map((t,i)=>`<div${i===0?' class="now"':''}><b>${i+1}</b>${t}${i===0?' · today':''}</div>`).join('');
 const clos=['Calculate drag force and terminal settling velocity for single particles.','Design fluidised and packed bed operations.','Analyse particle characterisation parameters and the equipment to measure them — today.','Estimate size reduction energy and select and size equipment.','Analyse filtration data and calculate the filtration area needed.'];
 $('clos').innerHTML=clos.map(c=>`<li style="margin-bottom:6px">${c}</li>`).join('');
