@@ -38,7 +38,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr i{font-style:normal}.fr i:first-child{border-bottom:2px solid currentColor;padding:0 4px}
 sub{font-size:.68em;line-height:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:600px){table{font-size:13px}td,th{padding:6px 6px}}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px 6px}.eqn{font-size:16px}.fr{margin:0 2px}}
 </style>
 </head>
 <body>
@@ -47,6 +47,7 @@ sub{font-size:.68em;line-height:0}
 .site a{color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.site a:hover{text-decoration:underline}.site a:focus-visible{outline:3px solid #fff;outline-offset:-2px}.site a:first-child{margin-right:auto}
 </style>
 <nav class="site" aria-label="Course site"><a href="../index.html#lectures">← CHME 422</a><a href="lecture-2.html">Lecture 2</a><a href="lecture-4.html">Lecture 4</a><a href="../index.html#homework">Homework</a></nav>
+
 <style>
 header.top{background:var(--red);color:#fff}header.top h1{font-size:clamp(34px,5vw,56px)}header.top p{color:#fbe3e2}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center}
@@ -99,9 +100,23 @@ nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font
 <div>
 <h3>Four reasons to reduce size</h3>
 <ul style="padding-left:20px;margin-top:0"><li>The material is <b>too large to use</b> as it is.</li><li>To <b>separate</b> parts, such as a mineral locked inside rock.</li><li>To <b>react, dissolve or dry faster</b>, because there is more surface.</li><li>To <b>reduce bulk</b> for easier handling and waste disposal.</li></ul>
-<div class="card" style="background:var(--panel)"><h3>Guess first</h3><p>Of the energy a crusher uses, how much really creates new surface?</p>
-<label for="eff">My guess: <span id="effOut">25</span>%</label><input type="range" id="eff" min="0" max="100" value="25"><button id="effBtn">Reveal</button><p class="msg" id="effMsg" aria-live="polite"></p></div>
-<p class="gap"><b>An ideal crusher</b> has a large capacity, uses little power per tonne, and gives one product size. Real crushers give a mixture of sizes.</p>
+<div class="card" style="background:var(--panel)"><h3>You pay for 100 units of energy. How many break the rock?</h3>
+<p>Each square is 1 unit of electricity going into the crusher. Move the slider to colour the units you think make <b>new surface</b>.</p>
+<div id="units" role="img" aria-label="100 squares, one for each unit of energy"></div>
+<label for="eff">My guess: <span id="effOut">25</span> of 100</label><input type="range" id="eff" min="0" max="100" value="25"><button id="effBtn">Show the real answer</button>
+<div id="effRes" aria-live="polite" hidden><div class="split"><div class="one"><b>About 1</b>makes new surface. This is the useful part.</div><div class="lost"><b>About 99</b>become heat and noise. This part is lost.</div></div>
+<p style="margin:12px 0 0"><b>Like money:</b> you pay 100 dirhams and get 1 dirham of crushing. <span id="effMsg"></span></p>
+<h3 style="margin-top:18px">Why is so much lost?</h3>
+<ol style="padding-left:20px;margin:0"><li><b>The rock bends before it breaks.</b> A crusher squeezes the whole rock, but only a thin crack makes new surface. When the rock snaps, the squeezing energy turns into heat and noise.</li><li><b>Things rub.</b> Rock rubs on rock and on the machine, and that makes heat.</li><li><b>The machine uses energy too.</b> Its parts bend, shake and turn in their bearings.</li></ol>
+<p style="margin:12px 0 0"><b>Try it:</b> bend a dry stick until it snaps. You push hard on the whole stick, but it breaks in only one place.</p></div></div>
+<style>
+#units{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:14px 0}#units i{aspect-ratio:1;border-radius:3px;background:var(--bg);border:1px solid var(--rock)}
+#units i.g{background:var(--soft);border-color:var(--soft)}#units i.r{background:var(--red);border-color:var(--red)}#units i.h{background:var(--rock)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.split div{border-radius:10px;padding:12px 14px;font-size:15px}.split b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px}.one{background:var(--red);color:#fff}.lost{background:var(--rock)}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:12px}.prod svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:8px}.prod p{margin:0;font-size:15px}
+</style>
+</div></div>
+<div class="card gap"><h3>What comes out of the crusher?</h3><div class="prod"><div><svg viewBox="0 0 240 90" role="img" aria-label="Eight pieces, all the same size" id="pIdeal"></svg><p><b>Ideal crusher:</b> all pieces have one size. It also handles a lot of rock with little power.</p></div><div><svg viewBox="0 0 240 90" role="img" aria-label="Pieces of many sizes, from large to dust" id="pReal"></svg><p><b>Real crusher:</b> a mixture, from big pieces to dust. That is why we need a screen analysis.</p></div></div>
 </div></div></div></section>
 
 <style>
@@ -112,32 +127,87 @@ nav.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font
 <span class="tag">10–17 min · How particles break</span>
 <h2>Four ways to break a particle</h2>
 <div class="flip" id="forces"></div>
-<div class="grid2"><div class="card"><h3>Names by product size</h3><table><thead><tr><th>Product size</th><th>We call it</th></tr></thead><tbody id="names"></tbody></table><p class="note" style="margin-top:10px">A fifth method, <b>cutting</b>, gives pieces of a definite size and shape, such as plastic cubes.</p></div>
+<style>.bridge{background:var(--pink);border-radius:14px;padding:18px 20px;margin:0 0 22px;font-size:18px}.bridge p{margin:0}.bridge b{color:var(--deep)}#cost{display:block;width:100%;max-width:460px;height:auto;margin-top:14px}.q svg.pic{display:block;width:100%;max-width:380px;height:auto;background:var(--panel);border-radius:10px;margin:0 0 10px}.q .opts button.ico{flex:1 1 90px;max-width:150px;padding:8px;text-align:center;font-size:15px}@media(max-width:600px){.q .opts button.ico{padding:8px 2px;font-size:13.5px}}.ico svg{display:block;width:100%;height:56px;margin-bottom:4px}#names td{vertical-align:middle}#names svg{display:block;width:34px;height:34px}#names small{display:block;font-size:13px;color:var(--soft)}</style>
+<div class="bridge"><p><b>Now we know how a particle breaks. Which way should we choose?</b> It depends on how small the product must be. Big rocks are squeezed. Fine powder is made by rubbing.</p></div>
+<div class="grid2"><div class="card"><h3>From big rock to fine powder</h3><table><thead><tr><th colspan="2">Product size</th><th>We call it</th><th>Mostly by</th></tr></thead><tbody id="names"></tbody></table><p class="note" style="margin-top:10px">A fifth method, <b>cutting</b>, gives pieces of a definite size and shape, such as plastic cubes. The stones are not drawn to scale.</p></div>
 <div class="card"><h3>Quick check</h3><div id="mq"></div></div></div>
+<div class="bridge" style="margin:22px 0 0"><p><b>Each step down costs more energy.</b> Making powder needs far more than breaking a big rock. So next we ask where that energy goes.</p><svg id="cost" viewBox="0 0 380 112" role="img" aria-label="Breaking a big rock takes little energy; making fine powder takes much more"></svg><p class="note">The bolts only show “more energy”. They are not a measured ratio.</p></div>
 </div></section>
 
-<style>
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0}
-.flow div{padding:16px;border-radius:12px;background:var(--panel)}.flow div:nth-child(2){background:var(--pink)}.flow div:nth-child(3){background:var(--red);color:#fff}.flow b{display:block;font-family:"Inter Tight",sans-serif;font-size:20px}
-</style>
 <section class="band" id="eta"><div class="wrap">
 <span class="tag">17–25 min · Efficiency and power</span>
 <h2>Where does the energy go?</h2>
-<div class="flow"><div><b>1. Into the machine, W</b>Total energy input per unit mass</div><div><b>2. Into the solid, W<sub>n</sub></b>The rest is lost to friction in bearings and moving parts</div><div><b>3. Into new surface</b>The rest of W<sub>n</sub> becomes heat</div></div>
-<div class="grid3">
-<div class="card"><h3>Mechanical efficiency</h3><div class="eqn">η<sub>m</sub> = <span class="fr"><i>W<sub>n</sub></i><i>W</i></span></div><p>From step 1 to step 2.</p></div>
-<div class="card"><h3>Crushing efficiency</h3><div class="eqn">η<sub>c</sub> = <span class="fr"><i>e<sub>s</sub>(A<sub>wb</sub> − A<sub>wa</sub>)</i><i>W<sub>n</sub></i></span></div><p>From step 2 to step 3.</p></div>
-<div class="card"><h3>Energy input</h3><div class="eqn">W = <span class="fr"><i>e<sub>s</sub>(A<sub>wb</sub> − A<sub>wa</sub>)</i><i>η<sub>m</sub> η<sub>c</sub></i></span></div><p>Power P = W ṁ.</p></div>
+<p class="lede">We can group the losses into two: <b>in the machine</b>, and <b>in the rock</b>.</p>
+<style>
+.trip{display:grid;gap:6px;margin:18px 0 8px}.trip .st{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}.trip svg{width:72px;height:72px;display:block;background:var(--panel);border-radius:12px}
+.trip .bar{height:34px;border-radius:8px;background:var(--rock);overflow:hidden;max-width:820px}.trip .bar i{display:block;height:100%;background:var(--red)}.trip .st b{font-size:18px}.trip .st p{margin:0 0 6px}
+.trip .loss{margin-left:88px;color:var(--soft);font-size:15.5px;padding:4px 0 4px 14px;border-left:3px dashed var(--red)}.trip .loss b{color:var(--deep)}
+.word{background:var(--panel);border-radius:10px;padding:10px 14px;margin:10px 0}.word b{color:var(--deep)}
+@media(max-width:600px){.trip .st{grid-template-columns:52px 1fr;gap:12px}.trip svg{width:52px;height:52px}.trip .loss{margin-left:64px}}
+</style>
+<div class="trip">
+<div class="st"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M40 8L18 42h14l-6 24 28-36H38l8-22z" fill="var(--red)"/></svg><div><p><b>1. Energy into the machine, W</b></p><p>This is what we pay for.</p></div></div>
+<div class="loss"><b>Loss in the machine.</b> The machine’s own bearings and moving parts rub and get hot.</div>
+<div class="st"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M16 36l8-18 18-4 14 12 2 20-14 12-22-2z" fill="var(--rock)" stroke="var(--ink)" stroke-width="3"/></svg><div><p><b>2. Energy into the rock, W<sub>n</sub></b></p><p>Only this part can break the rock.</p></div></div>
+<div class="loss"><b>Loss in the rock.</b> The rock is squeezed, then the energy becomes heat and noise.</div>
+<div class="st"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 36l8-18 14-3-4 14 8 8-6 18-12-1z" fill="var(--rock)" stroke="var(--ink)" stroke-width="3"/><path d="M42 14l14 10 4 20-14 12-5-1 5-18-8-8z" fill="var(--rock)" stroke="var(--ink)" stroke-width="3"/><path d="M34 15l-4 14 8 8-6 18M42 14l-4 15 8 8-5 18" fill="none" stroke="var(--red)" stroke-width="4"/></svg><div><p><b>3. Energy in the new surface</b></p><p>This is the useful part, and it is very small.</p></div></div>
 </div>
-<div class="card gap"><h3>Put in the surface area from Chapter 1</h3><p>The area per unit mass is A<sub>w</sub> = 6/(Φ ρ<sub>p</sub> D̄<sub>s</sub>), so the power is:</p>
-<div class="eqn scroll">P = <span class="fr"><i>6 ṁ e<sub>s</sub></i><i>η<sub>c</sub> η<sub>m</sub> ρ<sub>p</sub></i></span> ( <span class="fr"><i>1</i><i>Φ<sub>b</sub> D̄<sub>sb</sub></i></span> − <span class="fr"><i>1</i><i>Φ<sub>a</sub> D̄<sub>sa</sub></i></span> )</div>
-<p class="note"><b>a = feed, b = product.</b> e<sub>s</sub>: surface energy per unit area · A<sub>w</sub>: area per unit mass · Φ: sphericity · ρ<sub>p</sub>: particle density · ṁ: feed rate · D̄<sub>s</sub>: volume-surface (Sauter) mean diameter, 1/Σ(x<sub>i</sub>/D<sub>pi</sub>), from Lecture 2.</p></div>
-<p class="gap">The problem: e<sub>s</sub> and η<sub>c</sub> are hard to measure. So engineers use <b>three simple laws</b> with a constant found from one test.</p>
+<h3 class="gap">How do we know? Two simple tests</h3>
+<p>Each test looks at one loss. <b>Test 1</b> asks how much energy reaches the rock. <b>Test 2</b> asks what happens to it inside the rock.</p>
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.two svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:10px;margin-bottom:8px}.two p{margin:0;font-size:15px}.two b{font-size:22px;font-family:"Inter Tight",sans-serif;display:block}
+.cmp{margin:10px 0}.cmp p{margin:0 0 4px}.cmp .bar{height:30px;border-radius:6px;background:var(--panel)}.cmp .bar i{display:block;height:100%;border-radius:6px;background:var(--rock)}</style>
+<div class="grid2">
+<div class="card"><h3>Test 1: run the crusher with no rock</h3>
+<div class="like"><svg viewBox="0 0 120 80" role="img" aria-label="A parked car with the engine on"><path d="M12 54V42l14-4 12-16h34l14 16 20 4v12z" fill="var(--red)"/><path d="M42 27h13v11H33zM60 27h10l9 11H60z" fill="var(--bg)"/><circle cx="34" cy="56" r="9" fill="var(--ink)"/><circle cx="86" cy="56" r="9" fill="var(--ink)"/><g fill="var(--rock)"><circle cx="8" cy="60" r="4"/><circle cx="4" cy="50" r="3"/></g><path d="M4 67h112" stroke="var(--ink)" stroke-width="3"/></svg><p><b>Think of a parked car with the engine on.</b> It goes nowhere, but it still burns fuel. A crusher is the same: it uses power even when it is empty.</p></div>
+<div class="two"><div><svg id="mE" viewBox="0 0 200 130" role="img" aria-label="Empty crusher"></svg><p><b>10 kW</b>Empty: only the machine</p></div><div><svg id="mF" viewBox="0 0 200 130" role="img" aria-label="Crusher full of rock"></svg><p><b>400 kW</b>Full: the machine and the rock</p></div></div>
+<div class="sum"><div><b>400</b>total</div><i>−</i><div><b>10</b>machine</div><i>=</i><div class="key"><b>390 kW</b>left for the rock</div></div>
+<div class="word"><b>Loss in the machine: 10 kW.</b></div><p class="note" style="margin:0">Numbers from Example 5. You will use the same 390 there.</p></div>
+<div class="card"><h3>Test 2: crush salt and measure the new surface</h3>
+<div class="like"><svg viewBox="0 0 120 80" role="img" aria-label="A hammer hitting a nut"><path d="M58 22l54-14" stroke="var(--ink)" stroke-width="7"/><rect x="38" y="4" width="26" height="36" rx="4" transform="rotate(-15 51 22)" fill="var(--red)"/><ellipse cx="54" cy="56" rx="17" ry="12" fill="var(--rock)" stroke="var(--ink)" stroke-width="3"/><path d="M54 44l-4 8 7 6-4 9" stroke="var(--red)" stroke-width="3" fill="none"/><path d="M26 42l-12-7M25 56H10M84 46l12-5M84 58h14" stroke="var(--ink)" stroke-width="3"/><path d="M4 70h112" stroke="var(--ink)" stroke-width="3"/></svg><p><b>Think of hitting a nut with a hammer.</b> You hear a loud bang and the table shakes. Only a little of your energy really opens the nut.</p></div>
+<p>To make 1 m² of new salt surface:</p>
+<div class="cmp"><p><b>90 J</b> is what we used</p><div class="bar"><i style="width:100%"></i></div></div>
+<div class="cmp"><p><b>0.08 J</b> is what the new surface holds</p><div class="bar"><i style="width:.089%;min-width:3px;background:var(--red)"></i></div></div>
+<div class="sum"><div><b>90</b>used</div><i>−</i><div><b>0.08</b>surface</div><i>=</i><div class="key"><b>89.92 J</b>lost</div></div>
+<div class="word"><b>Loss in the rock: almost everything.</b></div><p class="note" style="margin:0">Coulson &amp; Richardson §2.2.3.</p></div>
+</div>
+<style>.like{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:var(--pink);border-radius:12px;padding:12px 14px;margin-bottom:14px}.like svg{width:100%;height:auto;display:block}.like p{margin:0}
+.sum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.sum div{background:var(--panel);border-radius:10px;padding:8px 12px;text-align:center;font-size:14px}.sum b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px}.sum i{font-style:normal;font-size:26px;font-weight:700}.sum .key{background:var(--red);color:#fff}
+@media(max-width:600px){.like{grid-template-columns:84px 1fr}.sum{gap:5px}.sum div{padding:8px;font-size:13px}.sum b{font-size:20px}.sum i{font-size:20px}}</style>
+<div class="bridge" style="margin:22px 0 0"><p><b>How are the two tests related?</b> They follow the same energy, one step after the other.</p>
+<div class="link"><div>Energy in<b>W</b></div><i>→</i><div class="t">Test 1<b>Machine loss</b></div><i>→</i><div>Into the rock<b>W<sub>n</sub></b></div><i>→</i><div class="t">Test 2<b>Rock loss</b></div><i>→</i><div>Useful<b>New surface</b></div></div>
+<p class="note">These are two separate experiments: rock in a crusher, and salt in a laboratory. So we connect the ideas, but we do not add or subtract their numbers.</p></div>
+<style>.link{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}.link div{flex:1 1 130px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;text-align:center}.link div b{display:block;font-size:17px;color:inherit}.link .t{background:var(--red);color:#fff}.link i{font-style:normal;font-size:22px;font-weight:700}
+@media(max-width:700px){.link{flex-direction:column;align-items:stretch;gap:4px}.link div{flex:none}.link i{transform:rotate(90deg);align-self:center;line-height:1}}</style>
+<h3 class="gap">Two losses, so two efficiencies</h3>
+<div class="grid2">
+<div class="card"><h3>Mechanical efficiency, η<sub>m</sub>: how good is the machine?</h3><p>Of the energy we pay for, how much reaches the rock?</p><div class="eqn">η<sub>m</sub> = <span class="fr"><i>energy into the rock</i><i>energy into the machine</i></span> = <span class="fr"><i>W<sub>n</sub></i><i>W</i></span></div><div class="word"><b>From test 1:</b> 390 ÷ 400 = 0.975, or <b>97.5%</b>. This counts only the empty-crusher loss, so the real value is lower.</div></div>
+<div class="card"><h3>Crushing efficiency, η<sub>c</sub>: how well does the rock use it?</h3><p>Of the energy in the rock, how much makes new surface?</p><div class="eqn">η<sub>c</sub> = <span class="fr"><i>energy in new surface</i><i>energy into the rock</i></span> = <span class="fr"><i>e<sub>s</sub>(A<sub>wb</sub> − A<sub>wa</sub>)</i><i>W<sub>n</sub></i></span></div><div class="word"><b>From test 2:</b> 0.08 ÷ 90 = 0.0009, or about <b>0.1%</b></div></div>
+</div>
+<div class="grid2 gap">
+<div class="card"><h3>What is e<sub>s</sub>(A<sub>wb</sub> − A<sub>wa</sub>)?</h3><p>It is the energy stored in the new surface:</p><ul style="padding-left:20px;margin:0"><li><b>A<sub>wa</sub></b>: surface of 1 kg of feed, before crushing</li><li><b>A<sub>wb</sub></b>: surface of 1 kg of product, after crushing</li><li><b>A<sub>wb</sub> − A<sub>wa</sub></b>: the new surface we made, in m²/kg</li><li><b>e<sub>s</sub></b>: energy for each 1 m² of new surface, in J/m²</li></ul><p style="margin:10px 0 0">Remember the cube: 6 cm² before, 12 cm² after, so 6 cm² is new.</p></div>
+<div class="card"><h3>Now go backwards: how much must we pay?</h3><p>We know the new surface we want. Divide by both efficiencies to get the energy input:</p><div class="eqn">W = <span class="fr"><i>e<sub>s</sub>(A<sub>wb</sub> − A<sub>wa</sub>)</i><i>η<sub>m</sub> η<sub>c</sub></i></span></div><div class="word"><b>In words:</b> both losses count, so we multiply the two efficiencies. Low efficiencies in the bottom line make W large. That is why crushing is expensive.</div><p style="margin:0">W is for 1 kg. For the whole plant, multiply by the feed rate: <b>power P = W ṁ</b>.</p></div>
+</div>
+<div class="card gap"><h3>Quick check</h3><div id="etaq"></div></div>
+<h3 class="gap">From energy to power, in three steps</h3>
+<style>.bld{display:grid;gap:12px}.bld .card{display:grid;grid-template-columns:44px 1fr;gap:14px}.bld .no{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.bld h3{margin:9px 0 6px}.bld p{margin:0 0 4px}.bld .eqn{margin:8px 0 4px}
+.parts{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}.parts>div{flex:1 1 260px;border-radius:12px;padding:14px 16px;background:var(--panel)}.parts>div:last-child{background:var(--pink)}.parts>i{align-self:center;font-style:normal;font-size:26px;font-weight:700}.parts p{margin:0}@media(max-width:700px){.parts{flex-direction:column}.parts>div{flex:none}}</style>
+<div class="bld">
+<div class="card"><div class="no">1</div><div><h3>Power is energy per kg, times kg per second</h3><p>W is the energy for 1 kg. ṁ is how many kg we crush each second.</p><div class="eqn">P = W ṁ</div></div></div>
+<div class="card"><div class="no">2</div><div><h3>Put in W from the box above</h3><p>New surface on top, the two efficiencies below.</p><div class="eqn">P = <span class="fr"><i>ṁ e<sub>s</sub>(A<sub>wb</sub> − A<sub>wa</sub>)</i><i>η<sub>m</sub> η<sub>c</sub></i></span></div></div></div>
+<div class="card"><div class="no">3</div><div><h3>Change area into size</h3><p>Area is hard to measure. Size is easy: we use sieves. From Chapter 1:</p><div class="eqn">A<sub>w</sub> = <span class="fr"><i>6</i><i>Φ ρ<sub>p</sub> D̄<sub>s</sub></i></span></div><p><b>Why 6?</b> A cube has 6 faces, so surface ÷ volume = 6/L. A sphere gives the same: 6/D.</p><p><b>Why is D̄<sub>s</sub> at the bottom?</b> Smaller pieces have more surface.</p></div></div>
+</div>
+<div class="card gap"><h3>The result: P = part 1 × part 2</h3>
+<div class="parts"><div><div class="eqn" style="margin-top:0"><span class="fr"><i>6 ṁ e<sub>s</sub></i><i>η<sub>c</sub> η<sub>m</sub> ρ<sub>p</sub></i></span></div><p><b>Part 1: the machine and the material.</b> How much we feed, and how good the machine is.</p></div><i>×</i><div><div class="eqn" style="margin-top:0">( <span class="fr"><i>1</i><i>Φ<sub>b</sub> D̄<sub>sb</sub></i></span> − <span class="fr"><i>1</i><i>Φ<sub>a</sub> D̄<sub>sa</sub></i></span> )</div><p><b>Part 2: the size change.</b> Product (b) minus feed (a).</p></div></div>
+<p>So a <b>finer product needs more power</b>: D̄<sub>sb</sub> is smaller, so 1/D̄<sub>sb</sub> is bigger.</p>
+<table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td>a, b</td><td>a = feed, before crushing. b = product, after.</td></tr><tr><td>D̄<sub>s</sub></td><td>Average size (Sauter mean, Lecture 2)</td></tr><tr><td>Φ</td><td>Shape: 1 for a ball, less for other shapes (Lecture 1)</td></tr><tr><td>ρ<sub>p</sub></td><td>Density of the solid</td></tr><tr><td>e<sub>s</sub></td><td>Energy for 1 m² of new surface</td></tr></tbody></table></div>
+<div class="bridge" style="margin:22px 0 0"><p><b>You don’t need to calculate with this long equation.</b> e<sub>s</sub> and η<sub>c</sub> are hard to measure. So engineers put the fixed things together into <b>one constant, K</b>, and find K from one test. That is the idea behind the next three laws.</p></div>
 </div></section>
 
 <style>
 .law .card{border-top:6px solid var(--red)}
 .ans{margin-top:12px}.ans input{width:120px;display:block;margin-top:4px}
+.units{background:var(--pink);border-radius:8px;padding:8px 12px;font-size:15px;max-width:none}.ans{margin:0 0 12px;gap:12px 18px}.ans .in{display:flex;align-items:center;gap:8px;margin-top:4px}.ans .in input{margin:0;width:104px}.ans em{font-style:normal;font-weight:600;color:var(--deep);font-size:14.5px}
+.stp p b{white-space:nowrap}.stp{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;display:grid;gap:10px}.stp li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px 12px 54px;position:relative}.stp li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.stp h4{margin:2px 0 6px;font:700 17px/1.3 "Inter Tight",Inter,sans-serif}.stp p{margin:0;line-height:2;max-width:none}.stp .fr{line-height:1.3}.stp td{padding:5px 8px 5px 0}
 details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
 </style>
 <section class="band alt" id="laws"><div class="wrap">
@@ -147,6 +217,7 @@ details.sol{margin-top:12px}details.sol summary{cursor:pointer;font-weight:700;c
 <div class="card"><h3>Rittinger (1867): energy follows new surface</h3><div class="eqn"><span class="fr"><i>P</i><i>ṁ</i></span> = K<sub>r</sub> ( <span class="fr"><i>1</i><i>D̄<sub>sb</sub></i></span> − <span class="fr"><i>1</i><i>D̄<sub>sa</sub></i></span> )</div><p><b>Best for fine grinding</b>, where a lot of new surface is made.</p><p class="note">It comes from the power equation when Φ, η<sub>c</sub> and η<sub>m</sub> stay constant: K<sub>r</sub> = 6e<sub>s</sub>/(η<sub>c</sub> η<sub>m</sub> ρ<sub>p</sub> Φ).</p></div>
 <div class="card"><h3>Kick (1885): energy follows the size ratio</h3><div class="eqn"><span class="fr"><i>P</i><i>ṁ</i></span> = K<sub>k</sub> ln <span class="fr"><i>D̄<sub>sa</sub></i><i>D̄<sub>sb</sub></i></span></div><p><b>Best for coarse crushing</b> of large particles.</p><p class="note">50 → 25 mm costs the same as 12 → 6 mm, because both ratios are 2.</p></div>
 </div>
+<div class="card gap"><h3>Where do the units of K come from?</h3><div class="scroll"><table><thead><tr><th>Quantity</th><th>Unit</th><th>Why</th></tr></thead><tbody><tr><td>P/ṁ</td><td><b>kW·h/t</b></td><td>kW divided by t/h. It is the energy for 1 tonne.</td></tr><tr><td>1/D̄<sub>sb</sub> − 1/D̄<sub>sa</sub></td><td><b>per mm</b></td><td>One divided by a size in mm.</td></tr><tr><td>K<sub>r</sub>, Rittinger</td><td><b>kW·h·mm/t</b></td><td>kW·h/t divided by “per mm”.</td></tr><tr><td>K<sub>k</sub>, Kick</td><td><b>kW·h/t</b></td><td>ln of mm/mm has no unit, so nothing changes.</td></tr></tbody></table></div></div>
 <div class="grid2 gap">
 <div class="card"><h3>Example 1: Rittinger</h3><p>A crusher takes a feed of 19 mm and gives a product of 5 mm (volume-surface mean diameters). It needs <b>7.5 kW for 15 t/h</b>. What power does it need at <b>12 t/h</b>?</p><div data-ex="1"></div></div>
 <div class="card"><h3>Homework · Example 2: Kick</h3><p>Limestone goes from 2 cm to 0.5 cm at 1.2 × 10⁴ kg/h using <b>10 hp</b>. Now we want 0.4 cm at 1.0 × 10⁴ kg/h. Find the power with Kick’s law. (1 kW = 1.34102 hp)</p><div data-ex="2"></div></div>
@@ -235,7 +306,7 @@ $('objs').innerHTML=objs.map((o,i)=>`<a href="#${o[1]}"><b>${i+1}</b><span>${o[0
 $('self').innerHTML=objs.map((o,i)=>`<label><input type="checkbox" id="ob${i}"><span>${o[0]}</span><a href="#${o[1]}">Review</a></label>`).join('');
 $('self').addEventListener('change',()=>{const n=document.querySelectorAll('#self input:checked').length;$('selfMsg').textContent=n===6?'All 6 ticked. Well done.':`${n} of 6 ticked. Review the rest before the next lecture.`;});
 
-function quiz(el,qs){el.innerHTML=qs.map((q,i)=>`<div class="q"><b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
+function quiz(el,qs){el.innerHTML=qs.map((q,i)=>`<div class="q">${q.pic||''}<b>${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}"${q.ico?' class="ico"':''}>${q.ico?`<svg viewBox="0 0 200 120" aria-hidden="true">${q.ico[j]}</svg>`:''}${o}</button>`).join('')}</div><p class="msg" id="${el.id}m${i}" aria-live="polite"></p></div>`).join('');
  el.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=qs[+b.dataset.q],ok=+b.dataset.o===q.a;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('good','badc'));b.classList.add(ok?'good':'badc');const m=$(el.id+'m'+b.dataset.q);m.innerHTML=(ok?'Correct. ':'Not quite. ')+q.why;m.style.color=ok?'var(--ok)':'var(--bad)';});}
 
 // cube
@@ -243,8 +314,12 @@ function cube(){const n=+$('cut').value,a=110,dx=46,dy=46,x0=52,y0=100;let g=`<g
  for(let i=1;i<n;i++){const t=i/n;g+=`<path fill="none" d="M${x0+a*t} ${y0+a}v${-a}l${dx} ${-dy}M${x0} ${y0+a*t}h${a}l${dx} ${-dy}M${x0+dx*t} ${y0-dy*t}h${a}v${a}"/>`;}
  $('cube').innerHTML=g+'</g>';$('cutO').textContent=n;$('cutOut').innerHTML=`<div><b>${f(10/n,n>1?1:0)} mm</b><span>Edge of each piece</span></div><div><b>${(n**3).toLocaleString('en')}</b><span>Pieces</span></div><div class="key"><b>${6*n} cm²</b><span>Total surface</span></div>`;}
 $('cut').addEventListener('input',cube);cube();
-$('eff').addEventListener('input',()=>$('effOut').textContent=$('eff').value);
-$('effBtn').addEventListener('click',()=>{$('effMsg').textContent=`Only about 1%. You guessed ${$('eff').value}%. The other 99% becomes heat and noise. For salt crystals the textbook reports about 0.1% (§2.2.3).`;});
+let shown=false;
+function units(){const g=+$('eff').value;$('effOut').textContent=g;$('units').innerHTML=Array.from({length:100},(_,i)=>`<i class="${shown?(i?'h':'r'):i<g?'g':''}"></i>`).join('');$('effRes').hidden=!shown;$('effBtn').textContent=shown?'Guess again':'Show the real answer';$('effMsg').textContent=`You guessed ${g}.`;}
+$('eff').addEventListener('input',()=>{shown=false;units();});$('effBtn').addEventListener('click',()=>{shown=!shown;units();});units();
+const stone=(x,y,r)=>`<path d="M${[[-1,-.2],[-.5,-.9],[.4,-1],[1,-.3],[.8,.7],[0,1],[-.8,.7]].map(p=>(x+p[0]*r).toFixed(1)+' '+(y+p[1]*r).toFixed(1)).join('L')}z" fill="var(--rock)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+$('pIdeal').innerHTML=[40,93,146,199].flatMap(x=>[stone(x,26,14),stone(x,64,14)]).join('');
+$('pReal').innerHTML=[[42,45,30],[104,30,18],[100,70,11],[140,62,14],[148,24,8],[172,42,9],[170,72,5],[190,22,5],[196,58,6],[210,38,3.5],[214,74,3],[222,54,2.5],[126,14,3],[72,82,3],[206,14,2.5],[184,82,2.5]].map(a=>stone(...a)).join('');
 
 // breakage
 const rk='fill="var(--rock)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"',st='fill="var(--red)"';
@@ -253,20 +328,51 @@ const forces=[['Compression','Squeezed slowly between two hard surfaces. Gives c
 ['Attrition','Particles rub on each other or on a wall. Gives very fine product.','Attrition mill, ball mill',`<circle cx="74" cy="56" r="27" ${rk}/><circle cx="128" cy="66" r="27" ${rk}/><path d="M52 20q22-14 44 0M150 104q-22 12-44 0" stroke="var(--red)" stroke-width="4" fill="none"/><g ${st}><circle cx="100" cy="88" r="3"/><circle cx="94" cy="98" r="2.5"/><circle cx="105" cy="31" r="3"/><circle cx="112" cy="24" r="2.5"/><circle cx="90" cy="108" r="2"/></g>`],
 ['Shear','Opposite forces slide one part of the particle past the other.','Fluid-energy mill, with attrition',`<path d="M50 58l10-26 54-4 20 30z" ${rk}/><path d="M66 64h86l-12 28-50 6z" ${rk}/><path d="M128 22h40M72 106H32" stroke="var(--red)" stroke-width="5"/><path d="M180 22l-14-9v18zM20 106l14-9v18z" ${st}/>`]];
 $('forces').innerHTML=forces.map(x=>`<div class="card"><svg viewBox="0 0 200 120" role="img" aria-label="${x[0]}">${x[3]}</svg><h3>${x[0]}</h3><p>${x[1]}</p><p class="note"><b>Machine:</b> ${x[2]}</p></div>`).join('');
-$('names').innerHTML=[['1–0.1 m','Coarse crushing'],['0.1 m','Crushing'],['1 cm','Fine crushing, coarse grinding'],['1 mm','Intermediate grinding, milling'],['100 µm','Fine grinding'],['10 µm','Ultrafine grinding']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-quiz($('mq'),[{q:'A jaw crusher breaks rock mainly by…',o:['Impact','Compression','Attrition'],a:1,why:'The two jaws squeeze the rock.'},{q:'You need a very fine powder. Which method fits best?',o:['Compression','Cutting','Attrition'],a:2,why:'Rubbing produces very fine particles.'}]);
+$('names').innerHTML=[['1–0.1 m','a desk to a fist','Coarse crushing','Squeezing',16],['0.1 m','a fist','Crushing','Squeezing',13],['1 cm','a chickpea','Fine crushing, coarse grinding','Squeezing or a blow',9.5],['1 mm','a grain of coarse sand','Intermediate grinding, milling','A blow',6.5],['100 µm','a thick hair','Fine grinding','A blow and rubbing',4],['10 µm','cement powder','Ultrafine grinding','Rubbing',2]].map(r=>`<tr><td><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="${r[4]}" fill="var(--rock)" stroke="var(--ink)" stroke-width="1.5"/></svg></td><td><b>${r[0]}</b><small>${r[1]}</small></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const mach=full=>`<path d="M46 14l13-4 14 96H56z" fill="var(--ink)"/><path d="M152 14l-13-4-44 96h16z" ${st}/>${full?`<path d="M72 18l14-10 22 4 12 16-8 18-22 5-14-12z" ${rk}/><path d="M74 60l10-8 16 4 2 13-10 9-14-4z" ${rk}/><g ${rk}><circle cx="80" cy="92" r="6"/><circle cx="79" cy="118" r="5"/><circle cx="93" cy="121" r="5"/></g>`:''}`;$('mE').innerHTML=mach(0);$('mF').innerHTML=mach(1);
+const cutI=`<path d="M40 70h120v34H40z" ${rk}/><path d="M80 70v34M120 70v34" stroke="var(--ink)" stroke-width="3"/><path d="M92 12h56v30l-28 26-28-26z" ${st}/>`;
+const jaw=`<svg class="pic" viewBox="0 -8 320 190" role="img" aria-label="Jaw crusher: rock falls between a fixed jaw and a moving jaw and small pieces leave at the bottom"><path d="M96 40l14-4 12 118h-16z" fill="var(--ink)"/><path d="M226 40l-14-4-64 118h18z" ${st}/><path d="M128 40l16-12 20 4 10 18-8 18-24 4-14-14z" ${rk}/><path d="M124 88l12-10 18 4 4 14-12 12-18-4z" ${rk}/><path d="M124 122l10-6 12 4 0 10-12 6-8-4z" ${rk}/><g ${rk}><circle cx="124" cy="160" r="5"/><circle cx="139" cy="163" r="5"/><circle cx="152" cy="159" r="4"/></g><g font-family="Inter,Arial" font-size="15" font-weight="600" fill="var(--ink)"><text x="88" y="90" text-anchor="end">Fixed jaw</text><text x="214" y="104">Moving jaw</text><text x="150" y="17" text-anchor="middle">Big rock in</text><text x="166" y="166">Small pieces out</text></g></svg>`;
+let dust='';for(let r=0;r<9;r++)for(let c=0;c<=r*4+2;c++)dust+=`<circle cx="${(160+(c-(r*4+2)/2)*6.2+(c*7%3)-1).toFixed(1)}" cy="${46+r*10+(c*5%4)}" r="${1.6+(c*3+r)%3*.5}"/>`;
+const powder=`<svg class="pic" viewBox="0 24 320 150" role="img" aria-label="A pile of very fine powder"><g fill="var(--soft)">${dust}</g><path d="M60 140h200" stroke="var(--ink)" stroke-width="3"/><text x="160" y="162" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="600" fill="var(--ink)">About 10 µm, like cement</text></svg>`;
+quiz($('mq'),[{q:'A jaw crusher breaks rock mainly by…',pic:jaw,ico:[forces[1][3],forces[0][3],forces[2][3]],o:['Impact','Compression','Attrition'],a:1,why:'The two jaws squeeze the rock.'},{q:'You need a very fine powder. Which method fits best?',pic:powder,ico:[forces[0][3],cutI,forces[2][3]],o:['Compression','Cutting','Attrition'],a:2,why:'Rubbing produces very fine particles.'}]);
+const bolt=x=>`<path d="M${x+12} 30l-14 26h10l-6 22 18-30h-11l8-18z" ${st}/>`;
+$('cost').innerHTML=`<path d="M22 54l10-24 26-6 22 18 2 24-22 16-28-2z" ${rk}/>${bolt(104)}<path d="M150 14v80" stroke="var(--line)" stroke-width="2"/><g fill="var(--soft)">${[[36],[28,40],[20,32,44],[14,25,36,47],[8,20,31,42,54]].flatMap((r,y)=>r.map(x=>`<circle cx="${x+172}" cy="${40+y*9}" r="3"/>`)).join('')}</g>${[244,270,296,322,348].map(bolt).join('')}<g font-family="Inter,Arial" font-size="14" font-weight="600" fill="var(--ink)"><text x="70" y="104" text-anchor="middle">Break a big rock</text><text x="268" y="104" text-anchor="middle">Make fine powder</text></g>`;
 
-// examples: [label, answer, tolerance]
-const EX={1:{f:[['K<sub>r</sub>, kW·h·mm/t',3.393,.02],['Power, kW',6,.05]],s:'7.5/15 = K<sub>r</sub>(1/5 − 1/19), so 0.5 = K<sub>r</sub> × 0.1474 and K<sub>r</sub> = 3.39.<br>P = 12 × 3.39 × 0.1474 = <b>6.0 kW</b>.<br>The sizes did not change, so power simply follows the feed rate: 7.5 × 12/15 = 6.'},
-2:{f:[['K<sub>k</sub>, kW·h/t',.4483,.004],['Power, kW',7.21,.06]]},
-3:{f:[['D<sub>pa</sub>, mm',50.8,.1],['D<sub>pb</sub>, mm',3.175,.01],['Power, kW',169.6,1.2]],s:'W<sub>i</sub> for limestone = 12.74 kWh/t.<br>P = 100 × 0.3162 × 12.74 × (1/√3.175 − 1/√50.8) = 402.8 × (0.5612 − 0.1403) = <b>169.6 kW</b>.'},
-4:{f:[['Feed rate, t/h',60.6,.5],['New power, kW',155.8,1.3]]},
-5:{f:[['Σ(x/D) product 1, mm⁻¹',1.1664,.006],['Σ(x/D) product 2, mm⁻¹',2.2413,.011],['K<sub>r</sub>, kW·h·mm/t',3.092,.02],['(a) Rittinger total, kW',765.6,4],['K<sub>k</sub>, kW·h/t',.8686,.006],['(b) Kick total, kW',462.4,3]],
- s:'D̄<sub>sb1</sub> = 1/1.1664 = 0.857 mm and D̄<sub>sb2</sub> = 1/2.2413 = 0.446 mm. Net power = 400 − 10 = 390 kW, so P/ṁ = 390/110 = 3.545 kWh/t.<br><b>Rittinger:</b> K<sub>r</sub> = 3.545/(1.1664 − 1/50.8) = 3.092. P = 110 × 3.092 × (2.2413 − 1/50.8) = 755.6. Total = 755.6 + 10 = <b>766 kW</b>.<br><b>Kick:</b> K<sub>k</sub> = 3.545/ln(50.8/0.857) = 0.8686. P = 110 × 0.8686 × ln(50.8/0.446) = 452.4. Total = 452.4 + 10 = <b>462 kW</b>.<br>If you got K<sub>r</sub> = 3.04, you left out the feed term 1/50.8.'},
-6:{f:[['K<sub>R</sub>, kW·mm per MN/m²',.01308,.0002],['Σ(x/D), mm⁻¹',7.953,.03],['Power, kW',10.18,.1]],s:'Limestone: 9 = K<sub>R</sub> × 70 × (1/0.1 − 1/6), so K<sub>R</sub> = 0.01308.<br>Dolomite: Σ(x/D) = 0.2/0.25 + 0.6/0.125 + 0.2/0.085 = 7.953.<br>P = 0.01308 × 100 × (7.953 − 1/6) = <b>10.2 kW</b>.'}};
+quiz($('etaq'),[{q:'We oil the bearings, so there is less friction in the machine. Which efficiency improves?',o:['Mechanical efficiency','Crushing efficiency'],a:0,why:'The loss was inside the machine, between step 1 and step 2.'},{q:'A crusher takes in 200 units and 150 reach the rock. What is the mechanical efficiency?',o:['50%','75%','133%'],a:1,why:'150 ÷ 200 = 0.75. An efficiency can never be more than 100%.'}]);
+
+// examples: f = [name, unit, answer, tolerance], k = known values, s = [step title, working]
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,DA='D̄<sub>sa</sub>',DB='D̄<sub>sb</sub>',KR='K<sub>r</sub>',KK='K<sub>k</sub>',WI='W<sub>i</sub>',PM=F('P','ṁ');
+const EX={
+1:{u:'Use mm for size, t/h for feed rate and kW for power.',f:[[KR,'kW·h·mm/t',3.393,.02],['New power, P','kW',6,.05]],
+ k:[['Feed size, '+DA,'19 mm'],['Product size, '+DB,'5 mm'],['First run','P = 7.5 kW, ṁ = 15 t/h'],['New run','P = ?, ṁ = 12 t/h']],
+ s:[['Find the size part (same in both runs)',`${F('1','5 mm')} − ${F('1','19 mm')} = 0.2000 − 0.0526 = <b>0.1474 per mm</b>`],
+ ['Use the first run to find '+KR,`${PM} = ${F('7.5 kW','15 t/h')} = 0.5 kW·h/t<br>${KR} = ${F('0.5','0.1474')} = <b>3.39 kW·h·mm/t</b>`],
+ ['Use '+KR+' for the new run',`P = ṁ × ${KR} × size part<br>P = 12 × 3.39 × 0.1474 = <b>6.0 kW</b>`],
+ ['Check',`The sizes did not change, so power follows the feed rate: 7.5 × ${F('12','15')} = 6.0 kW ✓`]]},
+2:{u:'Change first: cm to mm, kg/h to t/h, hp to kW.',f:[[KK,'kW·h/t',.4483,.004],['New power, P','kW',7.21,.06]]},
+3:{u:'Change inches to mm first. Bond’s law with 0.3162 works only in mm.',f:[['Feed, D<sub>pa</sub>','mm',50.8,.1],['Product, D<sub>pb</sub>','mm',3.175,.01],['Power, P','kW',169.6,1.2]],
+ k:[['Feed rate, ṁ','100 t/h'],['Feed, 80% passes','2 in × 25.4 = 50.8 mm'],['Product, 80% passes','1/8 in = 0.125 × 25.4 = 3.175 mm'],['Work index, '+WI,'12.74 kWh/t (limestone, from the table)']],
+ s:[['Find the size part',`${F('1','√3.175')} − ${F('1','√50.8')} = 0.5612 − 0.1403 = <b>0.4209</b>`],
+ ['Find the energy for 1 tonne',`${PM} = 0.3162 × 12.74 × 0.4209 = <b>1.696 kWh/t</b>`],
+ ['Multiply by the feed rate','P = 100 t/h × 1.696 kWh/t = <b>169.6 kW</b>']]},
+4:{u:'Change cm to mm first.',f:[['Feed rate, ṁ','t/h',60.6,.5],['New power, P','kW',155.8,1.3]]},
+5:{u:'Use mm for size, t/h for feed rate and kW for power.',f:[['Σ(x/D), product 1','per mm',1.1664,.006],['Σ(x/D), product 2','per mm',2.2413,.011],[KR,'kW·h·mm/t',3.092,.02],['(a) Rittinger, total','kW',765.6,4],[KK,'kW·h/t',.8686,.006],['(b) Kick, total','kW',462.4,3]],
+ k:[['Feed size, '+DA,'2 in = 50.8 mm'],['Feed rate, ṁ','110 t/h'],['Total power, first run','400 kW'],['Empty mill','10 kW']],
+ s:[['Average size of each product',`Turn each % into a fraction (3.1% = 0.031), divide by D, then add.<br>Product 1: Σ(x/D) = 1.1664 per mm, so ${DB} = ${F('1','1.1664')} = <b>0.857 mm</b><br>Product 2: Σ(x/D) = 2.2413 per mm, so ${DB} = ${F('1','2.2413')} = <b>0.446 mm</b>`],
+ ['Take away the empty mill',`400 − 10 = <b>390 kW</b> for the rock<br>${PM} = ${F('390 kW','110 t/h')} = <b>3.545 kW·h/t</b>`],
+ ['(a) Rittinger: find '+KR,`Size part = 1.1664 − ${F('1','50.8')} = 1.1664 − 0.0197 = 1.1467 per mm<br>${KR} = ${F('3.545','1.1467')} = <b>3.092 kW·h·mm/t</b>`],
+ ['(a) Rittinger: product 2','Size part = 2.2413 − 0.0197 = 2.2216 per mm<br>P = 110 × 3.092 × 2.2216 = 755.6 kW<br>Add the empty mill: 755.6 + 10 = <b>766 kW</b>'],
+ ['(b) Kick: find '+KK,`ln ${F('50.8 mm','0.857 mm')} = 4.082<br>${KK} = ${F('3.545','4.082')} = <b>0.8686 kW·h/t</b>`],
+ ['(b) Kick: product 2',`ln ${F('50.8 mm','0.446 mm')} = 4.735<br>P = 110 × 0.8686 × 4.735 = 452.4 kW<br>Add the empty mill: 452.4 + 10 = <b>462 kW</b>`],
+ ['Common mistake',`If you got ${KR} = 3.04, you left out the feed term, 1/50.8.`]]},
+6:{u:'Use mm for size, MN/m² for strength and kW for power.',f:[['K<sub>R</sub>','kW·mm per MN/m²',.01308,.0002],['Σ(x/D)','per mm',7.953,.03],['Power, P','kW',10.18,.1]],
+ k:[['Feed size, both rocks','6 mm'],['Limestone','f<sub>c</sub> = 70 MN/m², product 0.1 mm, 9 kW'],['Dolomite','f<sub>c</sub> = 100 MN/m², mixed product']],
+ s:[['Limestone: find K<sub>R</sub>',`Size part = ${F('1','0.1')} − ${F('1','6')} = 10 − 0.1667 = 9.833 per mm<br>K<sub>R</sub> = ${F('9','70 × 9.833')} = <b>0.01308</b>`],
+ ['Dolomite: find Σ(x/D)',`${F('0.2','0.25')} + ${F('0.6','0.125')} + ${F('0.2','0.085')} = 0.8 + 4.8 + 2.353 = <b>7.953 per mm</b>`],
+ ['Dolomite: find the power','Size part = 7.953 − 0.1667 = 7.786 per mm<br>P = 0.01308 × 100 × 7.786 = <b>10.2 kW</b>']]}};
 document.querySelectorAll('[data-ex]').forEach(el=>{const k=el.dataset.ex,x=EX[k];
- el.innerHTML=`<div class="row ans" style="align-items:end">${x.f.map((a,i)=>`<label>${a[0]}<input id="x${k}a${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}<button>Check</button></div><p class="msg" aria-live="polite"></p>${x.s?`<details class="sol"><summary>Show the solution</summary><p>${x.s}</p></details>`:""}`;
- el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value)-a[1])<=a[2];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});
+ el.innerHTML=`<p class="units"><b>Units:</b> ${x.u}</p><div class="row ans">${x.f.map((a,i)=>`<label>${a[0]}<span class="in"><input id="x${k}a${i}" inputmode="decimal" autocomplete="off"><em>${a[1]}</em></span></label>`).join('')}</div><button>Check</button><p class="msg" aria-live="polite"></p>${x.s?`<details class="sol"><summary>Show the solution step by step</summary><ol class="stp"><li><h4>Write what we know</h4><table><tbody>${x.k.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></li>${x.s.map(r=>`<li><h4>${r[0]}</h4><p>${r[1]}</p></li>`).join('')}</ol></details>`:""}`;
+ el.querySelector('button').addEventListener('click',()=>{let r=0;x.f.forEach((a,i)=>{const e=$(`x${k}a${i}`),ok=Math.abs(parseFloat(e.value)-a[2])<=a[3];e.classList.remove('good','badc');if(e.value.trim())e.classList.add(ok?'good':'badc');if(ok)r++;});const m=el.querySelector('.msg'),all=r===x.f.length;m.textContent=all?'All correct.':`${r} of ${x.f.length} correct.`;m.style.color=all?'var(--ok)':'var(--ink)';});});
 
 // work index
 $('wi').innerHTML=[['Clay',6.3],['Gypsum rock',6.73],['Bauxite',8.78],['Phosphate rock',9.92],['Cement raw mat.',10.51],['Limestone',12.74],['Iron ore',12.84],['Coal',13],['Cement clinker',13.45],['Quartz',13.57],['Slate',14.3],['Coke',15.13],['Granite',15.13],['Shale',15.87],['Gravel',16.06],['Trap rock',19.32]].map(r=>`<div class="wi${/Lime|Trap/.test(r[0])?' hi':''}"><span>${r[0]}</span><i style="width:${r[1]/19.32*100}%"></i><span>${r[1].toFixed(2)}</span></div>`).join('');
